@@ -115,7 +115,8 @@ sequenceDiagram
   participant N as NGINX :8080
   participant V as vLLM (GPU 0 / GPU 1)
   S->>W: POST /api/submit (lines[], urgent)
-  W->>DB: BEGIN · ตรวจ G1 G2 G3 · นับ P (G6) · INSERT QUEUED · COMMIT
+  W->>W: ตรวจ G1 G2 G3 (ยังไม่แตะ DB)
+  W->>DB: BEGIN · advisory lock · นับ P (G6) · INSERT QUEUED · COMMIT
   W-->>S: 201 (หรือ 400 / 429 + Retry-After)
   S->>W: GET /items/:id (EventSource /api/items/:id/stream)
   D->>DB: หยิบตาม G4 · seq · PROCESSING
@@ -128,7 +129,7 @@ sequenceDiagram
     W-->>S: SSE event: reply-draft ยาวขึ้น
   end
   V-->>N: data: [DONE] (usage.completion_tokens)
-  D->>DB: แปลง JSON → answer · conf_pct · rules.ts → status
+  D->>DB: แปลง JSON → answer · conf_pct · rules.ts → status (JSON ผิด → ERROR ทันที)
   W-->>S: SSE event: final status
 ```
 
@@ -146,13 +147,15 @@ stateDiagram-v2
   STREAMING --> ALERT: rules = ALERT
   STREAMING --> INVALID: R4
   PROCESSING --> QUEUED: ล้ม · attempts < 3
-  STREAMING --> QUEUED: สตรีมขาด / JSON ผิด · attempts < 3
+  STREAMING --> QUEUED: สตรีมขาดก่อน DONE · attempts < 3
   PROCESSING --> ERROR: ล้ม · attempts = 3
-  STREAMING --> ERROR: ล้ม · attempts = 3
-  OK --> WARN: override (reviewer · reason ≥ 10)
-  WARN --> OK: override
-  ALERT --> WARN: override
-  INVALID --> OK: override
+  STREAMING --> ERROR: ล้ม · attempts = 3 หรือ JSON แปลงไม่ได้ (ทันที)
+  note right of ALERT
+    override โดย reviewer1 (reason ≥ 10 ตัวอักษร)
+    เปลี่ยนจาก OK WARN ALERT INVALID
+    ไปสถานะใดก็ได้ในกลุ่มเดียวกัน
+    original_status ไม่เปลี่ยน
+  end note
   OK --> [*]
   WARN --> [*]
   ALERT --> [*]
@@ -274,32 +277,50 @@ server {
 - `proxy_connect_timeout 2s` ทำให้เมื่อ `docker compose stop mock-ai-1` คำขอย้ายไป `mock-ai-0` เร็ว (V16)
 - `X-Upstream` ในโหมดจำลองเป็น IP:พอร์ตของ container · `upstream-row` ได้ 2 แถวตามที่ V15 ต้องการ
 
+
+### 5.7 สคริปต์วัดผลและ loadgen (รันบนเครื่องที่เช่า · ไม่ผ่าน Dispatcher)
+- **ยิงผ่าน NGINX เสมอ** `http://127.0.0.1:8080/v1/chat/completions` พร้อม Bearer · ห้ามเรียก upstream ตรง · prompt ชุดเดียวกับ `results/train/prompt.md` · `temperature 0` · `max_tokens 256` · `logprobs true` · `top_logprobs 1`
+- `run_eval.py` · ลำดับ `ORDER` · 1 คำขอต่อ 1 รายการ · ส่งพร้อมกัน 4 · timeout 60 วิ · **ไม่ลองซ้ำ ไม่ตัดทิ้ง**
+- 1 บรรทัดต่อ 1 `id` ครบตาม `manifest.csv` · ฟิลด์: `tag` `id` `model` (`baseline`/`trained`) `request_id` `x_upstream` `t_send` `t_recv` (ISO 8601 UTC มิลลิวินาที) `status` (HTTP · 0 เมื่อเชื่อมต่อไม่ได้/timeout) `raw` `answer` `error` · `val_predictions.jsonl` เพิ่ม `truth` (`category` `intent` จาก Dataset)
+- `request_id` `x_upstream` อ่านจาก header ของคำตอบตามที่ได้รับ (ไม่มี → `null`) · หลายที่อยู่คั่นจุลภาคให้บันทึกตามจริง
+- `raw` = `{"text": ข้อความเต็ม, "logprobs": [{"token","logprob"}… เฉพาะ token ของค่า category ตามลำดับ], "completion_tokens": n}` · `answer` คำนวณซ้ำจาก `raw` ได้ (K9)
+- ล้มเหลว (HTTP ≠ 200 · timeout · JSON แปลงไม่ได้) → `answer: null` · `error` = สาเหตุ (`http_<code>` · `timeout` · `connect` · `bad_json`) · `raw` เก็บเท่าที่ได้ (ข้อความดิบช่วยวิเคราะห์ใน COMPARE.md)
+- ไม่สตรีมก็ได้สำหรับ eval (`stream: false`) แต่ต้องได้ logprobs ชุดเดียวกัน · เขียนไฟล์ตรงลง `~/hw/results/quality/` ขณะรัน
+- `loadgen.py` · `stream: true` · `stream_options: {"include_usage": true}` · `loadgen_raw.jsonl` 1 บรรทัดต่อทุกคำขอ: `tag` `request_id` `x_upstream` `status` `error` `config` `n` `run` `user` `item_id` `level_start` `t_start` `t_first` (chunk แรกที่มีข้อความ) `t_end` `completion_tokens` `stream_broken` · error = HTTP ≠ 200 · timeout · สตรีมขาดก่อน `[DONE]` · `completion_tokens < 2`
+
 ---
 
 ## 6. Outbox และ Dispatcher (G3 · G4 · G5 · G6)
 
 ### 6.1 รับชุด (G1 G2 G3 G6)
 1. แยก `submit-text` ตาม `\n` (ตัด `\r`) · ตัดบรรทัดว่าง**ท้ายสุด**ที่เกิดจากการกด Enter ครั้งสุดท้ายเท่านั้น · บรรทัดว่างแทรกกลาง → ปฏิเสธ
-2. ต่อบรรทัด: ตัดส่วนนำ `^\[\[[A-Za-z_]+:\d{1,3}:\d{1,4}\]\] ?` (โหมดจำลอง) → trim → L · ตรวจ G2 (1 ≤ L ≤ 500) · G1 (1–30) · G3 (ด่วน ≤ 5)
+2. ต่อบรรทัด: trim หัวท้าย → ตัดส่วนนำ `^\[\[[A-Za-z_]+:\d{1,3}:\d{1,4}\]\] ?` (โหมดจำลอง) → trim อีกครั้ง → L · ตรวจ G2 (1 ≤ L ≤ 500) · G1 (1–30) · G3 (ด่วน ≤ 5)
+   - regex ส่วนนำเก็บไว้ที่เดียว `hw/app/shared/mock_prefix.json` (`{"pattern": "…"}`) · `web/lib/text.ts` และ `mock-ai/server.py` อ่านไฟล์นี้ทั้งคู่ · มีเทสหน่วยทั้ง 2 ฝั่งด้วยข้อความชุดเดียวกัน (TEST-DATA ส่วน 2) ว่าได้ L และ category/conf/len ตรงกัน
+   - ข้อความที่ส่งให้ upstream = บรรทัดหลัง trim (รวมส่วนนำ) · `data-item` = ลำดับบรรทัดในชุด เริ่มที่ 1
 3. `BEGIN` · `pg_advisory_xact_lock(42)` · ชุดปกติ: P + n > 200 → `ROLLBACK` · 429 + `Retry-After = max(60, ceil((P+n-200)/8)*60)` · ผ่าน → INSERT → `COMMIT` → 201
 
 ### 6.2 เลือกรายการ (G4)
 ใน transaction ที่ถือ `pg_advisory_xact_lock(43)`:
 ```text
 if มีด่วนรอ and (ไม่มีปกติรอ or urgent_streak < 4): เลือกด่วนเก่าสุด · streak += 1
-elif มีปกติรอ: เลือกปกติเก่าสุด · streak = 0
+elif มีปกติที่ถึงเวลา (next_try_at ≤ now): เลือกปกติเก่าสุด · streak = 0
+else: ไม่มีงานรอบนี้ (ครบด่วน 4 แล้วแต่ปกติที่รอยังไม่ถึงเวลาลองใหม่ · รอสูงสุด 1 วิ)
 UPDATE status='PROCESSING', attempts+1, seq = COALESCE(seq, next_seq++)
 ```
+- "มีด่วนรอ" = QUEUED ด่วนที่ `next_try_at ≤ now` · "มีปกติรอ" = QUEUED ปกติทุกแถว (รวมที่รอลองใหม่) ตามความหมาย "เมื่อมีรายการปกติรออยู่" ของ G4
 - worker พร้อมกัน 10 ตัว (mock สตรีม ~1.2 วิ/รายการ → 30 รายการ ≈ 4 วิ + คิว)
-- `paused` / `reset` ผ่าน Test API
+- `paused=true` → ไม่เลือกงาน · `reset` → ล้าง items · batches · overrides · upstream_stats · ตั้ง `next_seq=1` · `urgent_streak=0` · `paused=false` · คงตาราง users (รายการแรกหลัง reset ได้ `data-seq=1`)
 
 ### 6.3 ลองซ้ำ (G5)
-- ล้มเหลว = HTTP ≠ 200 · ไม่ได้ `[DONE]` ภายใน 60 วิ · สตรีมขาด · JSON แปลงไม่ได้
+- ล้มเหลวที่ลองซ้ำ = HTTP ≠ 200 · ไม่ได้ `[DONE]` ภายใน 60 วิ · สตรีมขาดก่อน `[DONE]`
+- **JSON แปลงไม่ได้** (สตรีมครบแต่ไม่ใช่ JSON ที่มี `category` `intent` `reply`) → `ERROR` ทันที `answer = null` ไม่ลองซ้ำ (ไฟล์โจทย์หัวข้อ 4)
 - `attempts < 3` → `QUEUED` (`reply_partial` ล้าง · `next_try_at = now + 1s`) · `attempts = 3` → `ERROR` · `answer = null`
 - mock: `fail2` → 500 เมื่อ `X-Attempt ≤ 2` · `poison` → 500 ทุกครั้ง
 
 ### 6.4 `/telemetry`
-- เหมือนแทร็ก A: `upstream_stats` จาก `X-Upstream` (หลายที่อยู่ = ที่อยู่ก่อนหน้าล้ม) · `down` เมื่อคำขอล่าสุดที่ส่งไปล้ม หรือไม่มีคำตอบใน 30 วิ ขณะที่ upstream อื่นมี · `data-count` = จำนวนคำตอบตั้งแต่ reset
+- อัปเดต `upstream_stats` จาก `X-Upstream` ทุกคำตอบ: ค่าหลายที่อยู่ (`a, b`) = ที่อยู่ก่อนหน้าล้ม ที่อยู่สุดท้ายตอบ · คำตอบ 200 → `count_ok+1` `last_ok_at=now` `last_failed=false` · ที่อยู่ที่ล้ม → `last_fail_at=now` `last_failed=true`
+- `data-state` = `down` เมื่อ `last_failed=true` หรือ (`last_ok_at` เก่ากว่า 30 วิ และ upstream อื่นมี `last_ok_at` ภายใน 30 วิ) · อื่น ๆ `up`
+- `data-count` = `count_ok` ตั้งแต่ reset
 - หน้า `/telemetry` ไม่แสดงข้อความลูกค้า (US-16)
 
 ---
@@ -326,7 +347,7 @@ docker compose up -d --build
 | `admin1` | ผู้ดูแลระบบ | — |
 
 ### ส่วนที่ 3 · ตัวประมวลผลจำลองและ API ทดสอบ
-- contract เดียวกับข้อ 5 (สตรีม SSE · logprobs) · ผลจากส่วนนำ `[[<CATEGORY>:<conf_pct>:<reply_len>]]` · ไม่มีส่วนนำ = `ORDER` / 90 / 120 · intent = เจตนาแรกของหมวด (`ACCOUNT→create_account` `ORDER→cancel_order` `REFUND→check_refund_policy` `CONTACT→contact_customer_service` `INVOICE→check_invoice` `PAYMENT→check_payment_methods` `FEEDBACK→complaint` `DELIVERY→delivery_options` `SHIPPING→change_shipping_address` `SUBSCRIPTION→newsletter_subscription` `CANCEL→check_cancellation_fee` · หมวดนอกรายการ → `unknown`)
+- contract เดียวกับข้อ 5 (สตรีม SSE · logprobs) · ผลจากส่วนนำ `[[<CATEGORY>:<conf_pct>:<reply_len>]]` · ไม่มีส่วนนำ = `ORDER` / 90 / 120 · intent = เจตนาแรกของหมวด (`ACCOUNT→create_account` `ORDER→cancel_order` `REFUND→check_refund_policy` `CONTACT→contact_customer_service` `INVOICE→check_invoice` `PAYMENT→check_payment_methods` `FEEDBACK→complaint` `DELIVERY→delivery_options` `SHIPPING→change_shipping_address` `SUBSCRIPTION→newsletter_subscription` `CANCEL→check_cancellation_fee` · หมวดนอกรายการ → `unknown` ซึ่งเป็น **การตัดสินใจของทีม** โจทย์ไม่กำหนด และไม่มีผลต่อสถานะเพราะ R4 ตัดสินเป็น `INVALID` อยู่แล้ว)
 - สตรีม reply เป็น `x` × `reply_len` แบ่ง chunk ละ 10 ตัว ห่าง 100 ms · หน่วงก่อนเริ่ม `MOCK_DELAY_MS`
 - `poison` → 500 ทุกครั้ง · `fail2` → 500 ใน 2 ครั้งแรก แล้วปกติครั้งที่ 3
 - `POST /api/test/reset` · `POST /api/test/dispatcher {"paused": bool}` · ต้อง `ENABLE_TEST_API=1` และ `X-Test-Key: hw-test-key`
@@ -343,13 +364,30 @@ docker compose up -d --build
 | สถานะระบบ | `/telemetry` | `telemetry-pending` · `upstream-row` |
 | ทุกหน้า | — | `build-stamp` |
 
-| องค์ประกอบ | แอตทริบิวต์ |
-|---|---|
-| `result-row` | `data-item` (ลำดับข้อความในชุด เริ่ม 1) · `data-unit` · `data-urgent` · `data-status` · `data-original-status` · `data-seq` · `data-attempts` · `data-upstream` · `data-request-id` · (มีลิงก์ไป `/items/:id`) |
-| `report-row` | `data-unit` · `data-ok-rate` · `data-alert` · `data-total` · `data-n-ok` · `data-n-warn` · `data-n-alert` · `data-n-invalid` · `data-n-error` |
-| `upstream-row` | `data-upstream` · `data-state` · `data-count` |
+| องค์ประกอบ | แอตทริบิวต์ | ความหมาย (คัดจากโจทย์กลาง) |
+|---|---|---|
+| `result-row` (มีลิงก์ไป `/items/:id`) | `data-item` | ลำดับของข้อความในชุด เริ่มที่ 1 |
+| | `data-unit` | `U1` / `U2` |
+| | `data-urgent` | `true` / `false` |
+| | `data-status` | สถานะปัจจุบัน (หลังแก้ผล): `QUEUED` `PROCESSING` `OK` `WARN` `ALERT` `INVALID` `ERROR` |
+| | `data-original-status` | สถานะจากโมเดล+กติกาก่อนแก้ผล (ว่างจนกว่าจะได้สถานะสุดท้าย) |
+| | `data-seq` | เลขลำดับที่ Dispatcher หยิบครั้งแรก เริ่มที่ 1 เพิ่มทีละ 1 ทั้งระบบ · ว่างเมื่อยังไม่ถูกหยิบ · ไม่เปลี่ยนเมื่อลองซ้ำ |
+| | `data-attempts` | จำนวนครั้งที่ส่ง 0–3 |
+| | `data-upstream` | ค่า `X-Upstream` ของคำตอบล่าสุด |
+| | `data-request-id` | ค่า `X-Request-Id` ของคำตอบล่าสุด |
+| `report-row` (1 แถวต่อทีม) | `data-unit` | `U1` / `U2` |
+| | `data-ok-rate` | เช่น `90.0` หรือ `NA` (G9) |
+| | `data-alert` | `red` / `none` (G10) |
+| | `data-total` | จำนวนรายการที่ได้สถานะสุดท้ายแล้ว = OK + WARN + ALERT + INVALID + ERROR (ไม่นับ QUEUED/PROCESSING) |
+| | `data-n-ok` `data-n-warn` `data-n-alert` `data-n-invalid` `data-n-error` | จำนวนแต่ละสถานะ (หลังแก้ผล) ของวันที่เลือก |
+| `upstream-row` (1 แถวต่อ upstream) | `data-upstream` | ค่าเดียวกับ `X-Upstream` |
+| | `data-state` | `up` / `down` · `down` เมื่อคำขอล่าสุดที่ส่งไป upstream นี้ล้มเหลว หรือไม่มีคำตอบจาก upstream นี้ใน 30 วินาทีล่าสุดขณะที่ upstream อื่นมี (§6.4) |
+| | `data-count` | จำนวนคำตอบที่ได้จาก upstream นี้ตั้งแต่ reset |
+| `telemetry-pending` | ข้อความ | จำนวนรายการ **ปกติ** ที่ `QUEUED` + `PROCESSING` (ค่าเดียวกับ P ของ G6) |
+| `reply-draft` | ข้อความ + `data-ttft-ms` | คำตอบร่างที่ยาวขึ้นระหว่างสตรีม (SSE) · `data-ttft-ms` = มิลลิวินาทีจาก Dispatcher ส่งคำขอถึง chunk แรกที่มีข้อความ (จำนวนเต็ม > 0) |
+| `build-stamp` | ข้อความ | `STUDENT_TAG` · `AI_MODE` · รหัส commit แบบสั้น · เวลา UTC ของเซิร์ฟเวอร์ · (โหมด GPU) instance id ของ Vast.ai |
 
-- `/results` ไม่แบ่งหน้า ≥ 300 แถว ใหม่อยู่บน · `/report` เปิดมาเป็นวันนี้ (Asia/Bangkok)
+- `/results` ไม่แบ่งหน้า ≥ 300 แถว ใหม่อยู่บน · `/report` เปิดมาเป็นวันนี้ (Asia/Bangkok) · `total` = OK+WARN+ALERT+INVALID+ERROR
 - ปฏิเสธ → `submit-error` / `override-error` ไม่บันทึกรายการใด · G6 → 429 + `Retry-After`
 - ไม่มีสิทธิ์ → `/login` หรือ 403
 

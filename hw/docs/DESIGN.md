@@ -211,7 +211,7 @@ Header ของคำตอบ: `X-Upstream: 127.0.0.1:8002` · `X-Request-Id: 
 - หน้า `/items/:id`: `<div data-testid="reply-draft" data-ttft-ms="<int>">` ข้อความเพิ่มขึ้นตาม event
 - `reply_partial` = ส่วนของค่า `reply` ที่ได้แล้ว (ตัด JSON ส่วนหน้าออก) · โหมดจำลองได้ `x` เพิ่มทีละ 10 ตัว ทุก 100 ms
 
-### 5.5 NGINX
+### 5.5 NGINX โหมด GPU (เครื่องที่เช่า · `hw/app/ai/serve/nginx.conf`)
 ```nginx
 log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-76b-g4jy8g';
 access_log /root/hw/results/serving/nginx_access.log hw;
@@ -232,11 +232,47 @@ server {
     proxy_http_version 1.1;
     proxy_buffering off;
     proxy_next_upstream error timeout non_idempotent;
+    proxy_connect_timeout 2s;
     proxy_read_timeout 60s;
   }
 }
 ```
-ค่าที่บทเรียนใช้ (รายงานค่าจริงใน `SERVING.md`): `--max-num-seqs 256` · `--gpu-memory-utilization 0.90` · `max_fails=1 fail_timeout=30s`
+- `hw_key.conf` สร้างบนเครื่องที่เช่าเท่านั้น (ค่าจาก `AI_API_KEY_B`) · **ไม่ commit** · ไฟล์ `nginx.conf` · `nginx_c1.conf` · `nginx_c2.conf` ที่ commit ลง `results/serving/` ใช้ `<AI_API_KEY>` แทนค่าจริง
+- ค่าที่บทเรียนใช้ (รายงานค่าจริงใน `SERVING.md`): `--max-num-seqs 256` · `--gpu-memory-utilization 0.90` · `max_fails=1 fail_timeout=30s`
+
+### 5.6 NGINX โหมดจำลอง (container `nginx` · `hw/app/nginx/templates/default.conf.template`)
+ต้องเปิดได้ทันทีหลัง `cp .env.example .env && docker compose up -d --build` **โดยไม่มีไฟล์ที่ไม่ได้ commit** จึงอ่าน key จาก env แทนไฟล์ include
+- ใช้ image `nginx:1.27-alpine` · วาง template ที่ `/etc/nginx/templates/default.conf.template` · entrypoint ของ image แทน `${AI_API_KEY}` จาก env ตอนเริ่ม (แทนเฉพาะตัวแปร env ที่มีอยู่ ตัวแปรของ NGINX เช่น `$request_id` ไม่ถูกแทน)
+- compose: service `nginx` ได้ `AI_API_KEY` จาก `.env` · `depends_on: [mock-ai-0, mock-ai-1]` (ให้ resolve ชื่อได้ตอนเริ่ม) · mount `./logs:/var/log/hw`
+- `.env.example` มี `AI_API_KEY=mock-key` และ `AI_BASE_URL=http://nginx:8080` (web ใช้ค่าเดียวกันส่ง Bearer)
+```nginx
+log_format hw '$request_id|$msec|$upstream_addr|$upstream_response_time|$request_time|$status|$request_method|$uri|hw-76b-g4jy8g';
+access_log /var/log/hw/nginx_access.log hw;     # → hw/app/logs/nginx_access.log
+error_log  /var/log/hw/nginx_error.log warn;
+upstream llm {
+  least_conn;
+  server mock-ai-0:8000 max_fails=1 fail_timeout=30s;
+  server mock-ai-1:8000 max_fails=1 fail_timeout=30s;
+}
+server {
+  listen 8080;
+  client_max_body_size 32m;
+  add_header X-Request-Id $request_id always;
+  add_header X-Upstream   $upstream_addr always;
+  location /v1/ {
+    if ($http_authorization != "Bearer ${AI_API_KEY}") { return 401; }
+    proxy_pass http://llm;
+    proxy_http_version 1.1;
+    proxy_buffering off;
+    proxy_next_upstream error timeout non_idempotent;
+    proxy_connect_timeout 2s;
+    proxy_read_timeout 60s;
+  }
+}
+```
+- `proxy_buffering off` ทำให้ chunk ของสตรีมถึง Dispatcher ทันที (TC-SSE-1 ต้องเห็นข้อความยาวขึ้นทีละช่วง)
+- `proxy_connect_timeout 2s` ทำให้เมื่อ `docker compose stop mock-ai-1` คำขอย้ายไป `mock-ai-0` เร็ว (V16)
+- `X-Upstream` ในโหมดจำลองเป็น IP:พอร์ตของ container · `upstream-row` ได้ 2 แถวตามที่ V15 ต้องการ
 
 ---
 
@@ -277,7 +313,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 - `GET http://127.0.0.1:3430/api/health` → 200 `{"status":"ok"}` ภายใน 600 วินาที
-- `.env.example`: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-76b-g4jy8g`
+- `.env.example`: `AI_MODE=mock` · `ENABLE_TEST_API=1` · `TEST_KEY=hw-test-key` · `BUG_MODE=0` · `MOCK_DELAY_MS=200` · `STUDENT_TAG=hw-76b-g4jy8g` · `AI_BASE_URL=http://nginx:8080` · `AI_API_KEY=mock-key` (ค่าสำหรับโหมดจำลองเท่านั้น · ไฟล์ที่ต้องใช้ทั้งหมดอยู่ใน repo ไม่มี include ไฟล์ที่ไม่ commit)
 - service: `web` · `db` · `nginx` · `mock-ai-0` · `mock-ai-1` · log ที่ `hw/app/logs/nginx_access.log`
 - ชุด 30 รายการได้สถานะสุดท้ายครบภายใน 60 วินาที
 
@@ -342,7 +378,7 @@ docker compose up -d --build
 hw/app/
 ├── docker-compose.yml · .env.example
 ├── web/        Next.js (app/ · app/items/[id] · app/api/items/[id]/stream · lib/rules.ts · lib/parse.ts · dispatcher/ · db/schema.sql)
-├── nginx/      nginx.conf (mock) · hw_key.conf.example
+├── nginx/      templates/default.conf.template (โหมดจำลอง · §5.6 · key จาก env)
 ├── mock-ai/    server.py (FastAPI · SSE · logprobs · fail2/poison)
 ├── logs/
 ├── dashboard/

@@ -1,0 +1,41 @@
+PASS  A1 ≥ 15 user stories                                  17 เรื่อง
+PASS  A1 ทุกเรื่องมี Must/Should/Could                      
+PASS  A1 ผู้ใช้เป็น 1 ใน 3 บทบาท                            
+PASS  A1 ทุกเรื่องอ้างบทสัมภาษณ์                            
+PASS  A2a BR G1–G12 R1–R4 ครบ 16                            
+PASS  A2a ค่าขอบตรงโจทย์ครบ                                 
+PASS  A2b NFR ≥ 6                                           8 ข้อ
+PASS  A2b SLO + เกณฑ์คุณภาพตรงโจทย์                         
+PASS  A2c ทุก Must อยู่ในตาราง Story → Req                  
+PASS  A3a Mermaid 4 ภาพ (Architecture ER Sequence State)    
+PASS  A3b API contract + G3 G4 G5 G6                        
+PASS  A3c ข้อกำหนดของเว็บ 5 ส่วน                            
+PASS  A3c data-testid ครบ                                   
+PASS  A4 TEST-DATA มีค่าขอบ R1–R4 ครบ (TC ขั้นต่ำของโจทย์)  
+PASS  A4 BUGS-SECRET 3 บั๊ก                                 
+PASS  G8 'แก้ผลด่วน' ยาว 9                                  
+PASS  G8 'แก้ผลด่วนจ' ยาว 10                                
+PASS  G8 'แก้ผลด่วนจร' ยาว 11                               
+PASS  G8 'abcdefghi' ยาว 9                                  
+PASS  G8 'abcdefghij' ยาว 10                                
+PASS  G8 'abcdefghijk' ยาว 11                               
+PASS  L ของ TC-R1-1                                         
+PASS  L ของ TC-R1-2                                         
+PASS  L ของ TC-R1-3                                         
+PASS  L ของ TC-R1-4                                         
+PASS  L ของ TC-R1-5                                         
+PASS  L ของ TC-R2-1                                         
+PASS  L ของ TC-R2-2                                         
+PASS  L ของ TC-R2-3                                         
+PASS  L ของ TC-R3-1                                         
+PASS  L ของ TC-R3-2                                         
+PASS  L ของ TC-R3-3                                         
+PASS  L ของ TC-R4-1                                         
+PASS  L ของ TC-R4-2                                         
+PASS  L ของ TC-R4-3                                         
+PASS  L ของ TC-R4-4                                         
+PASS  L ของ TC-PRI-1                                        
+PASS  L ของ TC-PRI-2                                        
+PASS  L ของ TC-SSE-1                                        
+
+แทร็ก B: 39/39 PASS

@@ -1,0 +1,24 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+*storage*state*.json
+*state.json.bak
+vast_state.json
+
+# hidden eval inputs (commit only manifest.csv)
+hidden_eval/
+!hw/results/quality/manifest.csv
+
+# model weights (attached to Release hw-final instead)
+weights/
+*.pt
+*.safetensors
+adapter.tar.gz
+
+# build / deps
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.DS_Store

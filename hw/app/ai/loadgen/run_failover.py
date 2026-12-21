@@ -14,6 +14,20 @@ def utc():
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
 
+def kill_gpu1_processes():
+    """fuser only kills the API listener; vLLM EngineCore children keep GPU 1 memory. Kill every compute PID on GPU index 1."""
+    try:
+        gpus = subprocess.run(["nvidia-smi", "--query-gpu=index,uuid", "--format=csv,noheader"], capture_output=True, text=True, check=False).stdout.splitlines()
+        uuid1 = next(line.split(",")[1].strip() for line in gpus if line.split(",")[0].strip() == "1")
+        apps = subprocess.run(["nvidia-smi", "--query-compute-apps=pid,gpu_uuid", "--format=csv,noheader"], capture_output=True, text=True, check=False).stdout.splitlines()
+        for line in apps:
+            pid, uuid = [x.strip() for x in line.split(",")]
+            if uuid == uuid1:
+                subprocess.run(["kill", "-9", pid], check=False)
+    except (StopIteration, ValueError, OSError):
+        pass
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--n-users", type=int, required=True)
@@ -37,6 +51,7 @@ def main():
                             "c3", wall_start, rows, lock) for u in range(args.n_users)]
         time.sleep(max(0, 30 - (time.monotonic() - t0)))
         subprocess.run(["fuser", "-k", "8002/tcp"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+        kill_gpu1_processes()
         entry["stop_utc"] = utc()
         time.sleep(max(0, 90 - (time.monotonic() - t0)))
         entry["restart_utc"] = utc()

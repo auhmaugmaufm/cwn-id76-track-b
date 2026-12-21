@@ -1,0 +1,59 @@
+{
+  "levels": [
+    {
+      "config": "c1",
+      "n": 1,
+      "run": 1,
+      "requests": 55,
+      "errors": 0,
+      "p95_ttft_ms": 54.61573600769043,
+      "p5_speed_tps": 71.36721042714073,
+      "throughput_rps": 0.9166666666666666,
+      "tokens_per_s": 69.55,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c1",
+      "n": 2,
+      "run": 1,
+      "requests": 55,
+      "errors": 0,
+      "p95_ttft_ms": 1229.456901550293,
+      "p5_speed_tps": 70.78615511603961,
+      "throughput_rps": 0.9166666666666666,
+      "tokens_per_s": 68.7,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c1",
+      "n": 4,
+      "run": 1,
+      "requests": 55,
+      "errors": 0,
+      "p95_ttft_ms": 3649.7814655303955,
+      "p5_speed_tps": 70.72517186157016,
+      "throughput_rps": 0.9166666666666666,
+      "tokens_per_s": 69.66666666666667,
+      "error_rate": 0.0,
+      "pass": false
+    },
+    {
+      "config": "c1",
+      "n": 8,
+      "run": 1,
+      "requests": 55,
+      "errors": 0,
+      "p95_ttft_ms": 7830.194711685181,
+      "p5_speed_tps": 70.87434719196173,
+      "throughput_rps": 0.9166666666666666,
+      "tokens_per_s": 68.6,
+      "error_rate": 0.0,
+      "pass": false
+    }
+  ],
+  "capacity": {
+    "c1": 2
+  }
+}

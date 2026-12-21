@@ -1,0 +1,26 @@
+{
+  "tag": "hw-76b-g4jy8g",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "method": "LoRA",
+  "lora_rank": 16,
+  "epochs": 1.2,
+  "batch_size": 8,
+  "learning_rate": 0.0002,
+  "per_device_batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "dtype": "bf16",
+  "seed": 1313586036,
+  "max_steps": 1200,
+  "warmup_steps": 50,
+  "target_modules": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj"
+  ],
+  "prompt": "prompt.md",
+  "elapsed_seconds": 2315.66
+}

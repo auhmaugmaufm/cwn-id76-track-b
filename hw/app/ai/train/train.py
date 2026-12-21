@@ -42,7 +42,7 @@ def main():
     def encode(row):
         text=f"<|system|>\n{Path(__file__).with_name('prompt.md').read_text()}\n<|user|>\n{row.get('instruction') or row.get('text','')}\n<|assistant|>\n{target(row)}{tokenizer.eos_token}"
         tok=tokenizer(text,truncation=True,max_length=2048); tok["labels"]=tok["input_ids"].copy(); return tok
-    train_ds=Dataset.from_list([encode(r) for r in train_rows]); eval_ds=Dataset.from_list([encode(r) for r in val_rows]) if val_rows else None
+    train_ds=Dataset.from_list([encode(r) for r in train_rows]); eval_ds=Dataset.from_list([encode(r) for r in val_rows[:100]]) if val_rows else None  # eval on a 100-row val subset every 100 steps (full 800-row eval took ~60 s each)
     def val_macro_f1(model_):
         """val_metric = macro-F1 of the category on a val subset (<=40 rows), greedy decode of the category token(s)."""
         sub=val_rows[:40]
@@ -59,6 +59,11 @@ def main():
             tp=sum(g==c and p==c for g,p in zip(gold,pred)); fp=sum(g!=c and p==c for g,p in zip(gold,pred)); fn=sum(g==c and p!=c for g,p in zip(gold,pred))
             f1s.append(0.0 if tp==0 else 2*tp/(2*tp+fp+fn))
         model_.train(); return round(sum(f1s)/len(f1s),4)
+    def collate(features):
+        m=max(len(f["input_ids"]) for f in features); pad=tokenizer.pad_token_id
+        return {"input_ids":torch.tensor([f["input_ids"]+[pad]*(m-len(f["input_ids"])) for f in features]),
+                "attention_mask":torch.tensor([[1]*len(f["input_ids"])+[0]*(m-len(f["input_ids"])) for f in features]),
+                "labels":torch.tensor([f["labels"]+[-100]*(m-len(f["labels"])) for f in features])}
     start=time.monotonic(); stamps={"step":0,"epoch":0}
     class LogCallback(TrainerCallback):
         t_train=None
@@ -74,8 +79,8 @@ def main():
                 with (a.output/"train-log.csv").open("a",newline="",encoding="utf-8") as f: csv.DictWriter(f,fieldnames=TRAIN_FIELDS).writerow({"tag":TAG,"ts_utc":utc(),"step":step,"epoch":stamps["epoch"],"train_loss":logs["loss"],"lr":logs.get("learning_rate", ""),"gpu_mem_mb":torch.cuda.max_memory_allocated()/1048576 if torch.cuda.is_available() else 0})
             if "eval_loss" in logs:
                 with (a.output/"val-log.csv").open("a",newline="",encoding="utf-8") as f: csv.DictWriter(f,fieldnames=VAL_FIELDS).writerow({"tag":TAG,"ts_utc":utc(),"epoch":stamps["epoch"],"step":step,"val_loss":logs["eval_loss"],"val_metric":val_macro_f1(kwargs["model"])})
-    args=TrainingArguments(output_dir=str(a.output/"hf-checkpoints"),max_steps=a.max_steps,warmup_steps=max(1,min(50,a.max_steps//20)),per_device_train_batch_size=1,gradient_accumulation_steps=8,learning_rate=2e-4,lr_scheduler_type="constant_with_warmup",bf16=bf16,fp16=False,logging_steps=1,eval_strategy="steps" if eval_ds else "no",eval_steps=20,save_steps=100,save_total_limit=2,seed=SEED,data_seed=SEED,report_to=[],remove_unused_columns=False,per_device_eval_batch_size=1)
-    trainer=Trainer(model=model,args=args,train_dataset=train_ds,eval_dataset=eval_ds,data_collator=DataCollatorForLanguageModeling(tokenizer,mlm=False),callbacks=[LogCallback()])
+    args=TrainingArguments(output_dir=str(a.output/"hf-checkpoints"),max_steps=a.max_steps,warmup_steps=max(1,min(50,a.max_steps//20)),per_device_train_batch_size=1,gradient_accumulation_steps=8,learning_rate=2e-4,lr_scheduler_type="constant_with_warmup",bf16=bf16,fp16=False,logging_steps=1,eval_strategy="steps" if eval_ds else "no",eval_steps=100,save_steps=100,save_total_limit=2,seed=SEED,data_seed=SEED,report_to=[],remove_unused_columns=False,per_device_eval_batch_size=1)
+    trainer=Trainer(model=model,args=args,train_dataset=train_ds,eval_dataset=eval_ds,data_collator=collate,callbacks=[LogCallback()])
     trainer.train(); adapter.mkdir(parents=True,exist_ok=True); trainer.model.save_pretrained(adapter); tokenizer.save_pretrained(adapter)
     with (a.output/"prompt.md").open("w",encoding="utf-8") as f: f.write(Path(__file__).with_name("prompt.md").read_text())
     (a.output/"train-config.json").write_text(json.dumps({"tag":TAG,"base_model":model_id,"method":"LoRA","lora_rank":16,"epochs":round(float(trainer.state.epoch or 0),2),"batch_size":8,"learning_rate":2e-4,"per_device_batch_size":1,"gradient_accumulation_steps":8,"dtype":"bf16" if bf16 else "fp32","seed":SEED,"max_steps":trainer.state.global_step,"warmup_steps":args.warmup_steps,"target_modules":TARGET_MODULES,"prompt":"prompt.md","elapsed_seconds":round(time.monotonic()-start,2)},indent=2)+"\n")

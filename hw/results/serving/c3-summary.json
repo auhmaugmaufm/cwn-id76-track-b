@@ -1,0 +1,137 @@
+{
+  "levels": [
+    {
+      "config": "c3",
+      "n": 1,
+      "run": 1,
+      "requests": 57,
+      "errors": 0,
+      "p95_ttft_ms": 26.129722595214844,
+      "p5_speed_tps": 70.84532516629855,
+      "throughput_rps": 0.95,
+      "tokens_per_s": 71.93333333333334,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 2,
+      "run": 1,
+      "requests": 112,
+      "errors": 0,
+      "p95_ttft_ms": 35.1712703704834,
+      "p5_speed_tps": 70.61012366913474,
+      "throughput_rps": 1.8666666666666667,
+      "tokens_per_s": 141.3,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 4,
+      "run": 1,
+      "requests": 227,
+      "errors": 0,
+      "p95_ttft_ms": 48.203468322753906,
+      "p5_speed_tps": 71.60740087730656,
+      "throughput_rps": 3.783333333333333,
+      "tokens_per_s": 287.48333333333335,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 8,
+      "run": 1,
+      "requests": 443,
+      "errors": 0,
+      "p95_ttft_ms": 50.28939247131348,
+      "p5_speed_tps": 69.77460780489062,
+      "throughput_rps": 7.383333333333334,
+      "tokens_per_s": 560.8666666666667,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 16,
+      "run": 1,
+      "requests": 848,
+      "errors": 0,
+      "p95_ttft_ms": 54.75187301635742,
+      "p5_speed_tps": 65.25070807141935,
+      "throughput_rps": 14.133333333333333,
+      "tokens_per_s": 1073.9666666666667,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 32,
+      "run": 1,
+      "requests": 1490,
+      "errors": 0,
+      "p95_ttft_ms": 65.2766227722168,
+      "p5_speed_tps": 57.26356462008,
+      "throughput_rps": 24.833333333333332,
+      "tokens_per_s": 1889.15,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 64,
+      "run": 1,
+      "requests": 2463,
+      "errors": 0,
+      "p95_ttft_ms": 91.30501747131348,
+      "p5_speed_tps": 45.63283963052971,
+      "throughput_rps": 41.05,
+      "tokens_per_s": 3126.266666666667,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 128,
+      "run": 1,
+      "requests": 3361,
+      "errors": 0,
+      "p95_ttft_ms": 137.14218139648438,
+      "p5_speed_tps": 29.609954487092267,
+      "throughput_rps": 56.016666666666666,
+      "tokens_per_s": 4248.2,
+      "error_rate": 0.0,
+      "pass": true
+    },
+    {
+      "config": "c3",
+      "n": 256,
+      "run": 1,
+      "requests": 3438,
+      "errors": 0,
+      "p95_ttft_ms": 259.21630859375,
+      "p5_speed_tps": 14.958955017609558,
+      "throughput_rps": 57.3,
+      "tokens_per_s": 4415.95,
+      "error_rate": 0.0,
+      "pass": false
+    },
+    {
+      "config": "c3",
+      "n": 512,
+      "run": 1,
+      "requests": 3551,
+      "errors": 0,
+      "p95_ttft_ms": 544.9674129486084,
+      "p5_speed_tps": 7.507757991292491,
+      "throughput_rps": 59.18333333333333,
+      "tokens_per_s": 4534.816666666667,
+      "error_rate": 0.0,
+      "pass": false
+    }
+  ],
+  "capacity": {
+    "c3": 128
+  }
+}

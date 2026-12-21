@@ -148,8 +148,9 @@ if 'split' not in fields: fields.append('split')
 with out.open('w', newline='', encoding='utf-8') as stream:
     writer = csv.DictWriter(stream, fieldnames=fields); writer.writeheader()
     for group in ('train', 'val'):
-        for index in split[group]:
-            row = dict(rows[index]); row['id'] = row.get('id') or str(index); row['split'] = group
+        for item in split[group]:
+            index = item['id'] if isinstance(item, dict) else item
+            row = dict(rows[index]); row['id'] = str(index); row['split'] = group
             writer.writerow(row)
 PY
 test -s results/train/split.json && test -s results/train/DATA-CARD.md && test -s results/train/training.csv
@@ -492,3 +493,11 @@ cd /workspace/cwn76-b/hw
 - `dashboard/agent.py` คาดไฟล์ `val_predictions.jsonl` 800 แถวด้วย แต่ run_eval validation ไม่ได้ใช้ในขั้น hidden B; telemetry อาจแสดงไฟล์ val เป็น missing/0.
 - ไม่พบ `recorder.py` ใน workspace ขณะจัดทำ runbook. ต้องตั้ง `RECORDER_SRC` ไปยังไฟล์ที่มี hash ที่กำหนดและยืนยันก่อนเช่า; ห้ามแก้/สร้างทดแทนไฟล์.
 - ไม่พบสคริปต์ `web_batch.py` หรือ `e2e_report.py` ใน `app/ai` ของ B; ขั้น E2E และ failover web batch ต้องทำผ่านเว็บ B และตรวจผลที่ได้จริง.
+
+## บทเรียนจากการรันจริง (21 ธ.ค. · แทร็ก B)
+
+- หลัง `setup_remote.sh`: `uv pip install -U brotli` (brotli เก่าชน httpx2 ทำให้ huggingface_hub ดาวน์โหลดล้ม `process() takes no keyword arguments`) · `apt-get install -y gcc g++ python3-dev` (triton ต้องมี C compiler ก่อนเทรน)
+- เทรน LoRA ใช้ `CUDA_VISIBLE_DEVICES=0` (หลาย GPU ทำให้ batch เป็น 2 และ triton พังข้ามอุปกรณ์) · `split.json` เป็น list ของ dict `{id, sha256}` ใช้ `item['id']`
+- `fuser -k <port>/tcp` ฆ่าได้แค่ API server ของ vLLM · EngineCore ที่เป็นลูกยังถือ GPU memory → ก่อนเปลี่ยน config ต้อง `pkill -9 -f "VLLM::EngineCore"` ด้วย · `run_failover.py` ถูกแก้ให้ kill PID ทุกตัวบน GPU 1
+- eval ระหว่างเทรนใช้ 100 แถว val ทุก 100 step (ทั้ง 800 แถวใช้ ~60 วิต่อครั้ง)
+- เว็บ batch ช่วง failover ต้องส่งหลัง kill (วินาที 32–45) · GIF ครั้งแรกส่งทันก่อน kill จึงอัดซ้ำหลัง kill (8002 ยัง down)

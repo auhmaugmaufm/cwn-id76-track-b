@@ -1,0 +1,801 @@
+id,text,category,intent
+28,assistnace cancelling order {{Order Number}},ORDER,cancel_order
+58,"I can't afford order {{Order Number}}, help me cancelling it",ORDER,cancel_order
+78,"I have got to cancel purchase {{Order Number}}, help me",ORDER,cancel_order
+88,I do not know how I can cancel purchase {{Order Number}},ORDER,cancel_order
+128,question about canceling order {{Order Number}},ORDER,cancel_order
+148,I no longer want purchase {{Order Number}},ORDER,cancel_order
+188,I need assistance canceling order {{Order Number}},ORDER,cancel_order
+208,I need assistance canceling purchase {{Order Number}},ORDER,cancel_order
+258,I need assistance canceling purchase {{Order Number}},ORDER,cancel_order
+318,i do not know how to cancel purchasw {{Order Number}},ORDER,cancel_order
+358,problem witth cancelling order {{Order Number}},ORDER,cancel_order
+368,I can't pay for purchase {{Order Number}},ORDER,cancel_order
+378,want assistance cancelling order {{Order Number}},ORDER,cancel_order
+408,problems with canceling purchase {{Order Number}},ORDER,cancel_order
+428,I have problems with cancelling purchase {{Order Number}},ORDER,cancel_order
+438,cancelling purchase {{Order Number}},ORDER,cancel_order
+488,what do I need to do to cancel purchase {{Order Number}}?,ORDER,cancel_order
+498,problem with cancelling order {{Order Number}},ORDER,cancel_order
+528,I don't want purchase {{Order Number}},ORDER,cancel_order
+538,"I ordered some products, how to cancel purchase {{Order Number}}?",ORDER,cancel_order
+578,want assistance to cancel order {{Order Number}},ORDER,cancel_order
+618,I want help canceling purchase {{Order Number}},ORDER,cancel_order
+678,"I do not want the item I purchased, can I cancel the order?",ORDER,cancel_order
+698,can you help me cancel purchase {{Order Number}}?,ORDER,cancel_order
+718,I have problems with canceling purchase {{Order Number}},ORDER,cancel_order
+738,I need help to cancel purchase {{Order Number}},ORDER,cancel_order
+758,i want assisgance cancelling order {{Order Number}},ORDER,cancel_order
+768,can you help me canceling purchase {{Order Number}}?,ORDER,cancel_order
+778,I am trying to cancel purchase {{Order Number}},ORDER,cancel_order
+788,need assistance cancelling purchase {{Order Number}},ORDER,cancel_order
+868,i need help canceling purchase {{Order Number}},ORDER,cancel_order
+888,I need assistance canceling ordr {{Order Number}},ORDER,cancel_order
+898,I want help cancelling order {{Order Number}},ORDER,cancel_order
+958,want help canceling purchase {{Order Number}},ORDER,cancel_order
+968,cancel order {{Order Number}},ORDER,cancel_order
+1098,how do i delete a product from order {{Order Number}},ORDER,change_order
+1158,hw can I modify purchase {{Order Number}}?,ORDER,change_order
+1208,could I add a product to order {{Order Number}}?,ORDER,change_order
+1228,"I missed an item in purchase {{Order Number}}, could you add it?",ORDER,change_order
+1238,"I need to swap an item of order {{Order Number}}, help me",ORDER,change_order
+1278,wanna switch some articles of order {{Order Number}} help me,ORDER,change_order
+1288,add product to purchase {{Order Number}},ORDER,change_order
+1388,I want to correct purchase {{Order Number}},ORDER,change_order
+1398,edit purchase {{Order Number}},ORDER,change_order
+1448,I want help to change purchase {{Order Number}},ORDER,change_order
+1488,i try to edit purchase {{Order Number}},ORDER,change_order
+1498,need to add several products to purchase {{Order Number}},ORDER,change_order
+1518,how to add an item to order {{Order Number}}?,ORDER,change_order
+1558,can I change order {{Order Number}}?,ORDER,change_order
+1588,I need help with updating order {{Order Number}},ORDER,change_order
+1628,can uhelp me swap some items of order {{Order Number}},ORDER,change_order
+1638,I can't swap an item of purchase {{Order Number}},ORDER,change_order
+1668,can I change an article of purchase {{Order Number}}?,ORDER,change_order
+1698,remove several items from purchase {{Order Number}},ORDER,change_order
+1718,wanna add some products to order {{Order Number}},ORDER,change_order
+1738,help swapping some products of order {{Order Number}},ORDER,change_order
+1748,I need to swap an item of order {{Order Number}},ORDER,change_order
+1758,correct order370795561790,ORDER,change_order
+1838,I need to remove several bloody articles from order {{Order Number}},ORDER,change_order
+1848,can I edit order {{Order Number}}?,ORDER,change_order
+1858,i camt update order {{Order Number}},ORDER,change_order
+1908,modify purchase {{Order Number}},ORDER,change_order
+2058,can I update the delivery address?,SHIPPING,change_shipping_address
+2078,I cannot modify the delivery address,SHIPPING,change_shipping_address
+2088,help updating my shipping address,SHIPPING,change_shipping_address
+2178,I have troubles modifying the fucking shipping address,SHIPPING,change_shipping_address
+2198,can you tell me more about changing my address?,SHIPPING,change_shipping_address
+2228,i have anissue modifying my address,SHIPPING,change_shipping_address
+2278,supports editing the shipping address,SHIPPING,change_shipping_address
+2298,I need help to edit the address,SHIPPING,change_shipping_address
+2338,I want hwlp to correct the shipping address,SHIPPING,change_shipping_address
+2368,I want support modifying the address,SHIPPING,change_shipping_address
+2378,i have got toedit the address,SHIPPING,change_shipping_address
+2388,I need assistance editing my delivery address,SHIPPING,change_shipping_address
+2438,I want support trying to correct my delivery address,SHIPPING,change_shipping_address
+2458,there are problems correcting my address,SHIPPING,change_shipping_address
+2508,"my goddamn delivery address has changed, change it",SHIPPING,change_shipping_address
+2548,where to correct my shipping address?,SHIPPING,change_shipping_address
+2558,I am looking for information about correcting the address,SHIPPING,change_shipping_address
+2568,wanna change my fucking address,SHIPPING,change_shipping_address
+2608,I want help modifying my shipping address,SHIPPING,change_shipping_address
+2628,"I have to correct my address, will you help me?",SHIPPING,change_shipping_address
+2638,i want help trying to change the address,SHIPPING,change_shipping_address
+2668,can you tell me more about correcting my shipping address?,SHIPPING,change_shipping_address
+2698,I have issues modifying the delivery address,SHIPPING,change_shipping_address
+2718,i have errors trying to edit the shippikng address,SHIPPING,change_shipping_address
+2728,"the shipping address has changed, how can I correct it?",SHIPPING,change_shipping_address
+2738,can you tell me more about a delivery address correction?,SHIPPING,change_shipping_address
+2828,I need support trying to modify my address,SHIPPING,change_shipping_address
+2898,I have to update my shipping address,SHIPPING,change_shipping_address
+2938,I have troubles trying to change the address,SHIPPING,change_shipping_address
+2948,"the damn address changed, I would like to edit it",SHIPPING,change_shipping_address
+3038,wanna check the termination penalties,CANCEL,check_cancellation_fee
+3068,I need help checking the early exit charge,CANCEL,check_cancellation_fee
+3078,I want assistance checking the early termination penalty,CANCEL,check_cancellation_fee
+3128,I'm trying to see the early exit fers,CANCEL,check_cancellation_fee
+3138,I want help to see the cancellation charges,CANCEL,check_cancellation_fee
+3148,can I check the early termination penalty?,CANCEL,check_cancellation_fee
+3178,where  do i check the withdrawal penalties,CANCEL,check_cancellation_fee
+3208,assistance to check the cancellation fees,CANCEL,check_cancellation_fee
+3228,I can't find anything about the cancellation charge,CANCEL,check_cancellation_fee
+3258,need assistance seeingg the termination charges,CANCEL,check_cancellation_fee
+3288,i dont know how to check the cancellation charge,CANCEL,check_cancellation_fee
+3378,how much will ya charge me if i cancel the contract,CANCEL,check_cancellation_fee
+3418,I don't know how to check the early termination penalty,CANCEL,check_cancellation_fee
+3488,I want help to check the termnation fees,CANCEL,check_cancellation_fee
+3518,I have to check the withdrawal fee,CANCEL,check_cancellation_fee
+3548,help me seeing the early termination penalties,CANCEL,check_cancellation_fee
+3578,can you help me checking the cancellation charge?,CANCEL,check_cancellation_fee
+3588,I need assistance checking the early exit charges,CANCEL,check_cancellation_fee
+3608,need help seeing the early exig fee,CANCEL,check_cancellation_fee
+3638,help me to see the early exit fee,CANCEL,check_cancellation_fee
+3678,I need assistance to check the termination charges,CANCEL,check_cancellation_fee
+3708,how to see the cancellation penalty?,CANCEL,check_cancellation_fee
+3738,check cancellation fees,CANCEL,check_cancellation_fee
+3748,where can I see the termination charge?,CANCEL,check_cancellation_fee
+3768,i need assistance seeing the cancellaion penalty,CANCEL,check_cancellation_fee
+3778,I don't know how to check the early exit charge,CANCEL,check_cancellation_fee
+3858,can i check the withdrawal penalty,CANCEL,check_cancellation_fee
+3868,can you help me to see the early termination fees?,CANCEL,check_cancellation_fee
+3898,what is the charge  for breaking the contract,CANCEL,check_cancellation_fee
+3918,show me invoice{{Invoice Number}},INVOICE,check_invoice
+3928,I need help locating my bill #85632,INVOICE,check_invoice
+3938,chck bill from {{Person Name}},INVOICE,check_invoice
+3958,need to see the invoices from {{Person Name}} how do i do it,INVOICE,check_invoice
+3968,"I need to give a quick look at invoice #85632, help me",INVOICE,check_invoice
+3998,how do I look for the fucking invoices from {{Person Name}}?,INVOICE,check_invoice
+4008,help to give a quick look at my invoices from {{Person Name}},INVOICE,check_invoice
+4038,assistance giving a quick look at my bill from {{Person Name}},INVOICE,check_invoice
+4118,check bill from {{Person Name}},INVOICE,check_invoice
+4128,I have got to find invoice #37777,INVOICE,check_invoice
+4148,I need assistance giving a quick look at my invoice #85632,INVOICE,check_invoice
+4168,I want assistance to look for my invoice #12588,INVOICE,check_invoice
+4178,what do i need to do to find my invoice #12588,INVOICE,check_invoice
+4218,can you help me give a quick look at bill #00108?,INVOICE,check_invoice
+4238,look for my invoice from {{Person Name}},INVOICE,check_invoice
+4248,need to locate the bill #12588 can uhelp me,INVOICE,check_invoice
+4358,wanna give an quick look at my bill #37777 i need assistance,INVOICE,check_invoice
+4408,check invoices from eleven months ago,INVOICE,check_invoice
+4418,check invoices from {{Person Name}},INVOICE,check_invoice
+4468,I have to look for bill #12588,INVOICE,check_invoice
+4508,want assustance to look for my bloody bills from {{Person Name}},INVOICE,check_invoice
+4518,assistance to locate hte bill from {{Person Name}},INVOICE,check_invoice
+4528,find my invoices from {{Person Name}},INVOICE,check_invoice
+4548,help to give a quick look at my invoice #37777,INVOICE,check_invoice
+4588,i want aswsistance taking a quick look at the invoice #85632,INVOICE,check_invoice
+4638,what do i have to do to give a quick look at the bill #37777,INVOICE,check_invoice
+4718,i cannot find my invoices from {{Person Name}},INVOICE,check_invoice
+4748,where could i find my invoice #00108,INVOICE,check_invoice
+4758,I want help locating bill #12588,INVOICE,check_invoice
+4778,I want to give a quick look at the invoice #12588,INVOICE,check_invoice
+4808,check invoice from {{Person Name}},INVOICE,check_invoice
+4828,check bills from {{Person Name}},INVOICE,check_invoice
+4838,i do not know what i have to do to locate bill #00108,INVOICE,check_invoice
+4868,i need help to see my bill from {{Person Name}},INVOICE,check_invoice
+4928,need assistance to check ur available payment options,PAYMENT,check_payment_methods
+4938,I try to see what payment options are accrpted,PAYMENT,check_payment_methods
+4948,how to see the available payment modalities?,PAYMENT,check_payment_methods
+4968,how to list your allowed payment methods?,PAYMENT,check_payment_methods
+4978,I have to check the accepted payment modalities,PAYMENT,check_payment_methods
+5028,how do I list the accepted payment options?,PAYMENT,check_payment_methods
+5068,help me see your accepted payment options,PAYMENT,check_payment_methods
+5088,can you help me list the payment modalities?,PAYMENT,check_payment_methods
+5148,where to check your payment modalities?,PAYMENT,check_payment_methods
+5178,i want assistance seeing the accepted payment modalities,PAYMENT,check_payment_methods
+5188,I need assistance to see your accepted payment options,PAYMENT,check_payment_methods
+5208,can ushow me ur allowed payment options,PAYMENT,check_payment_methods
+5228,i want assitsance to check ur allowed payment modalities,PAYMENT,check_payment_methods
+5238,see the available payment modalities,PAYMENT,check_payment_methods
+5258,how can i see ur available payment options,PAYMENT,check_payment_methods
+5368,I want assistance checking the available payment options,PAYMENT,check_payment_methods
+5418,how to check what payment options are accepted,PAYMENT,check_payment_methods
+5468,I do not know how to see the available payment methods,PAYMENT,check_payment_methods
+5478,need to see the payment potions how to do it,PAYMENT,check_payment_methods
+5498,show me the payment methods,PAYMENT,check_payment_methods
+5518,want help to list ru payment modalities,PAYMENT,check_payment_methods
+5528,can you help me to see your allowed payment modalities?,PAYMENT,check_payment_methods
+5538,how to see what payment options you accept?,PAYMENT,check_payment_methods
+5568,i dont know what to do to list the payment options,PAYMENT,check_payment_methods
+5578,can you help me check the acepted payment modalities?,PAYMENT,check_payment_methods
+5608,want help to list ur allowed payment modalties,PAYMENT,check_payment_methods
+5628,i want assistance to list ur available payment modalities,PAYMENT,check_payment_methods
+5688,i need help to see the allowee payment options,PAYMENT,check_payment_methods
+5698,show me ur accepted payment methods,PAYMENT,check_payment_methods
+5728,i dont know how to see ur accepted payment modalities,PAYMENT,check_payment_methods
+5738,help me see what payment options ya accept,PAYMENT,check_payment_methods
+5758,i want help to list ur allowed payment modalities,PAYMENT,check_payment_methods
+5778,will you tell me the available payment modalities?,PAYMENT,check_payment_methods
+5798,i dont know how to check ur payment modalities,PAYMENT,check_payment_methods
+5808,"I want to see  the payment methods, help me",PAYMENT,check_payment_methods
+5838,can I see your allowed payment methods?,PAYMENT,check_payment_methods
+5858,how to check what payment payment modalities are allowed,PAYMENT,check_payment_methods
+5868,I need assistance checking the available payment options,PAYMENT,check_payment_methods
+5878,I want to see your accepted payment options,PAYMENT,check_payment_methods
+5898,help me to checkl what payment options are allowed,PAYMENT,check_payment_methods
+5938,I want assistance checking how long refunds take,REFUND,check_refund_policy
+5958,see in what situations can I ask for a refund,REFUND,check_refund_policy
+5978,help me see in which situations can I ask to be refunded,REFUND,check_refund_policy
+6018,could you show me inwhat cases can I ask for refunds?,REFUND,check_refund_policy
+6058,I want help to check in which cases can I ask for refunds,REFUND,check_refund_policy
+6188,chek in which cases can I request reimbursements,REFUND,check_refund_policy
+6198,"I need to see your money back policy, can you hep me?",REFUND,check_refund_policy
+6248,check in which cases can I ask to be refunded,REFUND,check_refund_policy
+6268,hlp seeing ur money back guarantee,REFUND,check_refund_policy
+6308,I have got to check your reimbursement policy,REFUND,check_refund_policy
+6318,I need help checking in what cases can I request refunds,REFUND,check_refund_policy
+6328,I need to check in which cases can I ask for a reimbursement,REFUND,check_refund_policy
+6368,can I see in which situations can I request to be refunded?,REFUND,check_refund_policy
+6378,I want to see in which cases can I ask for my money back,REFUND,check_refund_policy
+6418,I want to check in which situations can I request refunds,REFUND,check_refund_policy
+6428,i have to see in which cases can i askfor my money back,REFUND,check_refund_policy
+6518,need help to check in which case can i ask to be refunded,REFUND,check_refund_policy
+6568,i have got ti see in which cases can i ask for a refund,REFUND,check_refund_policy
+6588,help to check in what cases can I ask for a reimbursement,REFUND,check_refund_policy
+6628,I have to check in which cases can I request refdunds,REFUND,check_refund_policy
+6648,wanna check uf refund policy,REFUND,check_refund_policy
+6668,check under which circumstances can I request my money back,REFUND,check_refund_policy
+6678,can i check in which cases can i ask for refunds,REFUND,check_refund_policy
+6718,want assistance to see how long reimbirsements take,REFUND,check_refund_policy
+6738,I need to see in what cases can I request to be refunded,REFUND,check_refund_policy
+6748,help me see in what situations can I ask for a refund,REFUND,check_refund_policy
+6778,"I need to see in what cases can I request a refund, help me",REFUND,check_refund_policy
+6788,help me to check how long reimbursements usuaoly take,REFUND,check_refund_policy
+6798,help me seeing in which cases can I request my money back,REFUND,check_refund_policy
+6838,i have to see ur reimbursement policy i need assistance,REFUND,check_refund_policy
+6868,check under what circumstaces can i request a goddamn refund,REFUND,check_refund_policy
+6878,need assistance to check in what cases can I request refunds,REFUND,check_refund_policy
+6908,what do I have to do to check your reimbursement policy?,REFUND,check_refund_policy
+6968,I don't know how I can make a claim against your business,FEEDBACK,complaint
+6988,need to file a bloody consumer reclamation how can i do it,FEEDBACK,complaint
+7078,filing customer reclamation against your organization,FEEDBACK,complaint
+7108,I try to lodge a complaint against  your company,FEEDBACK,complaint
+7118,i have to make a reclamation,FEEDBACK,complaint
+7138,need to lodge a fucking customer complaint,FEEDBACK,complaint
+7188,I need assistance to lodge a fucking consumer reclamation,FEEDBACK,complaint
+7198,how to make a customer claim against your organization?,FEEDBACK,complaint
+7238,the eperience with ya was bad help me to lodge a reclamation,FEEDBACK,complaint
+7348,i try to make a customer reclamation,FEEDBACK,complaint
+7388,can you help me to make a consumer reclamation?,FEEDBACK,complaint
+7408,"I ain't happy with your services, help lodging a complaint",FEEDBACK,complaint
+7468,I do not know what I need to do to make a consumer claim,FEEDBACK,complaint
+7538,I need help to file a reclamation against your company,FEEDBACK,complaint
+7558,need assstance to file a consumer claim against your company,FEEDBACK,complaint
+7618,I want help to file a consumer reclamation,FEEDBACK,complaint
+7638,how to file a goddamn reclamation against your business?,FEEDBACK,complaint
+7698,the experience with ur brand was bad file a claim,FEEDBACK,complaint
+7728,"I have got to make a customer reclamation, how to do it?",FEEDBACK,complaint
+7768,"my experience with your brand was bad, make a consumer claim",FEEDBACK,complaint
+7858,"the experience with you was too bad, help me lodge a claim",FEEDBACK,complaint
+8008,can I see at what time I can call customer service ?,CONTACT,contact_customer_service
+8028,how can I see what hours I can reach customer service?,CONTACT,contact_customer_service
+8108,"I have to contact customer assistance, how can I do it?",CONTACT,contact_customer_service
+8118,help me seeing at what time I can call customer assistance,CONTACT,contact_customer_service
+8158,need to check what hours i can reach customer service,CONTACT,contact_customer_service
+8208,help me check what hours I can reach customer support,CONTACT,contact_customer_service
+8218,need assistance talking to customer service,CONTACT,contact_customer_service
+8288,how do i check at what time i can call  customer service,CONTACT,contact_customer_service
+8318,I am trying to check what hours I can call customer support,CONTACT,contact_customer_service
+8338,I need help to see what hours customer support available is,CONTACT,contact_customer_service
+8358,help me see what hours I can call customer support,CONTACT,contact_customer_service
+8378,I want help to see at what time I can reach customer service,CONTACT,contact_customer_service
+8408,help getting in touch with customer assistance,CONTACT,contact_customer_service
+8418,do you have a toll-free customer service number?,CONTACT,contact_customer_service
+8428,I want help to talk with customer assistance,CONTACT,contact_customer_service
+8558,do you have a free number to call cjstomer service?,CONTACT,contact_customer_service
+8608,I have to speak with customer assistance,CONTACT,contact_customer_service
+8628,help me to see at what time I can contact customer support,CONTACT,contact_customer_service
+8638,need help to see at what time I can contact customer service,CONTACT,contact_customer_service
+8648,check at what time I can contact customer service,CONTACT,contact_customer_service
+8688,"I want to talk with fucking customer support, help me",CONTACT,contact_customer_service
+8758,I odn't know how I could speak to customer support,CONTACT,contact_customer_service
+8768,want help to check what hours i can reach customer service,CONTACT,contact_customer_service
+8878,what is ur customer assistance phone number,CONTACT,contact_customer_service
+8888,help me check what hours i can call customer service,CONTACT,contact_customer_service
+8908,help checking what hours I can contact customer assistance,CONTACT,contact_customer_service
+8928,can I speak to a live agent?,CONTACT,contact_human_agent
+8938,speak to assistant,CONTACT,contact_human_agent
+8968,need help chatting with an agent,CONTACT,contact_human_agent
+8998,i want assistance to chat with an agent,CONTACT,contact_human_agent
+9008,i need assistance to talk to somebody,CONTACT,contact_human_agent
+9018,assistance chatting with an operator,CONTACT,contact_human_agent
+9098,can uhelp me to talk to an assistat,CONTACT,contact_human_agent
+9108,contacting live agent,CONTACT,contact_human_agent
+9118,I want assistance seaking with someone,CONTACT,contact_human_agent
+9148,I need help speaking to an agent,CONTACT,contact_human_agent
+9208,could you help me talk to an assistant?,CONTACT,contact_human_agent
+9258,I do not know what to do to speak with an assistant,CONTACT,contact_human_agent
+9298,i try to speak with someone,CONTACT,contact_human_agent
+9318,I want to contact an operator,CONTACT,contact_human_agent
+9328,can ya help me contact an operator,CONTACT,contact_human_agent
+9358,direct to me an assisrant,CONTACT,contact_human_agent
+9398,can you help me speaking with an assistant?,CONTACT,contact_human_agent
+9438,I do not know what I need to do to chat with somebody,CONTACT,contact_human_agent
+9458,I don't know how I can cntact someone,CONTACT,contact_human_agent
+9538,need assistance  to chat with an operator,CONTACT,contact_human_agent
+9558,want assistance to talk with an operator,CONTACT,contact_human_agent
+9638,is it possible to speak with an agent,CONTACT,contact_human_agent
+9678,want assistance contacting an operator,CONTACT,contact_human_agent
+9728,want assistance contacting an agent,CONTACT,contact_human_agent
+9738,I don't know what to do to speak to someone,CONTACT,contact_human_agent
+9778,assistance speaking to someone,CONTACT,contact_human_agent
+9788,can you help me speak with an operator?,CONTACT,contact_human_agent
+9858,I do not know what I need to do to talk with a person,CONTACT,contact_human_agent
+9898,can you help me chatting with someone?,CONTACT,contact_human_agent
+9908,would it be possible to talk with somebody?,CONTACT,contact_human_agent
+9978,new bloody {{Account Category}} account for father,ACCOUNT,create_account
+10028,wanna open a pro account for my fiance,ACCOUNT,create_account
+10038,where could I open a premium account for my fiance?,ACCOUNT,create_account
+10098,new premium account,ACCOUNT,create_account
+10108,opening new standard account for daughter,ACCOUNT,create_account
+10118,opdn {{Account Type}} account,ACCOUNT,create_account
+10138,could you help me to open a premium account?,ACCOUNT,create_account
+10198,can uhelp me to create a standard account,ACCOUNT,create_account
+10218,how could I get information about opening {{Account Category}} accounts?,ACCOUNT,create_account
+10228,need to create a {{Account Type}} account,ACCOUNT,create_account
+10318,"I ain't registered, can I create a standard account?",ACCOUNT,create_account
+10338,i have a question about opening a premium account,ACCOUNT,create_account
+10348,create another {{Account Category}} account for mum,ACCOUNT,create_account
+10388,I need help opening a standard account,ACCOUNT,create_account
+10418,i do not have a {{Account Type}} cacount yet I'd like to create one,ACCOUNT,create_account
+10438,what do i have to do to open a platinum account,ACCOUNT,create_account
+10468,I'm not ergistered help me opening a {{Account Category}} account,ACCOUNT,create_account
+10478,help me open a {{Account Category}} account for my dad,ACCOUNT,create_account
+10488,have a problem with creating my standard account,ACCOUNT,create_account
+10588,how can i create a {{Account Type}} account,ACCOUNT,create_account
+10708,i need assistance to create a platinum acfount for my fiance,ACCOUNT,create_account
+10718,open another standard account for mum,ACCOUNT,create_account
+10808,new {{Account Type}} acount for wife,ACCOUNT,create_account
+10818,opening new gold account,ACCOUNT,create_account
+10838,is it possible to create a gold account,ACCOUNT,create_account
+10848,i do not know how to create a {{Account Type}} account for my dad,ACCOUNT,create_account
+10868,open a standard account,ACCOUNT,create_account
+10928,i do not know how to close my {{Account Type}} account,ACCOUNT,delete_account
+10948,how can I get information about my {{Account Category}} account removal?,ACCOUNT,delete_account
+10958,would you give me information about my {{Account Type}} account removal?,ACCOUNT,delete_account
+10968,i have a problem with the deletion of my {{Account Type}} account,ACCOUNT,delete_account
+11008,"I no longer use the goddamn {{Account Type}} account, helpme cancel it",ACCOUNT,delete_account
+11058,"I have to cancel my platinum account, how can I do it?",ACCOUNT,delete_account
+11088,i donbt know what i need to do to close my pro account,ACCOUNT,delete_account
+11098,i don use my {{Account Type}} account i dont know how i can cancel it,ACCOUNT,delete_account
+11138,I need information about the removal of a premium account,ACCOUNT,delete_account
+11148,closing {{Account Category}} account,ACCOUNT,delete_account
+11158,remove {{Account Type}} accoint,ACCOUNT,delete_account
+11178,I do not know what I have to do to delete a {{Account Category}} account,ACCOUNT,delete_account
+11278,I don't know what I have to do to cancel my {{Account Type}} account,ACCOUNT,delete_account
+11308,problem with {{Account Category}} account removals,ACCOUNT,delete_account
+11328,I don't know what I have to do to close my pro account,ACCOUNT,delete_account
+11408,i dont know what to do to cancel a freemium account,ACCOUNT,delete_account
+11418,I do not know how I can cancel the standard acconut,ACCOUNT,delete_account
+11448,"I don't use my gold account, I want assistance removing it",ACCOUNT,delete_account
+11498,have a problem with platinum account deletions,ACCOUNT,delete_account
+11518,i do not kow how i could delete the goddamn standard account,ACCOUNT,delete_account
+11528,problem with {{Account Type}} account cancellations,ACCOUNT,delete_account
+11538,i dont know what to do to delete the goddamn standard acount,ACCOUNT,delete_account
+11598,closing pro account,ACCOUNT,delete_account
+11608,cancel {{Account Type}} acount,ACCOUNT,delete_account
+11648,what do I have to do to cancel my {{Account Category}} account?,ACCOUNT,delete_account
+11678,"I no longer use my standard account, could I close it?",ACCOUNT,delete_account
+11698,i dont know what to do to remove my {{Account Type}} account,ACCOUNT,delete_account
+11718,I don't know what I have to do to cancel my {{Account Type}} account,ACCOUNT,delete_account
+11738,i do not know what i need to do to close afreemium account,ACCOUNT,delete_account
+11748,have a question about the deletion of my {{Account Category}} account,ACCOUNT,delete_account
+11788,i dont know how i can delete a premium account,ACCOUNT,delete_account
+11798,give me information about the removal of a {{Account Type}} account,ACCOUNT,delete_account
+11808,problem with the cancellation of a {{Account Category}} account,ACCOUNT,delete_account
+11818,have a problem with a standard account cancellation,ACCOUNT,delete_account
+11828,cancelling freemium account,ACCOUNT,delete_account
+11838,I want assistance to remove the standard account,ACCOUNT,delete_account
+11848,canceling {{Account Type}} account,ACCOUNT,delete_account
+11878,cancel standard account,ACCOUNT,delete_account
+11888,have a problem with the removal of my {{Account Type}} account,ACCOUNT,delete_account
+11938,I want to know about the options for shipment,DELIVERY,delivery_options
+12068,do ya ship toJapan,DELIVERY,delivery_options
+12108,do you ship to {{Delivery Country}}?,DELIVERY,delivery_options
+12118,how can I check the shipping methods?,DELIVERY,delivery_options
+12148,is it possible to place na order from {{Delivery Country}},DELIVERY,delivery_options
+12228,deliverids to {{Delivery Country}},DELIVERY,delivery_options
+12258,can I place an order from {{Delivery Country}}?,DELIVERY,delivery_options
+12278,shipments to {{Delivery Country}},DELIVERY,delivery_options
+12298,"I have to see what shipment options you offer, I need help",DELIVERY,delivery_options
+12318,cn I place an order from {{Delivery City}}?,DELIVERY,delivery_options
+12328,deliveries to {{Delivery City}},DELIVERY,delivery_options
+12348,can I place an order from {{Delivery City}}?,DELIVERY,delivery_options
+12368,d uship to {{Delivery City}},DELIVERY,delivery_options
+12418,I have got to see what delivery options are there,DELIVERY,delivery_options
+12428,could I place an order from {{Delivery Country}} ?,DELIVERY,delivery_options
+12438,i want assistance to see what shipment methods i can choose,DELIVERY,delivery_options
+12448,is it plssible to order from {{Delivery Country}}?,DELIVERY,delivery_options
+12468,can you help me to check what delivery options I have?,DELIVERY,delivery_options
+12498,can i place an oeder from {{Delivery City}},DELIVERY,delivery_options
+12558,where to check what shipment options i have,DELIVERY,delivery_options
+12588,I don't know how to see the shipping methods,DELIVERY,delivery_options
+12608,"I am looking for the delivery methods, help me find them",DELIVERY,delivery_options
+12628,where can I see what shipping methods are available?,DELIVERY,delivery_options
+12658,is it plssible to order from {{Delivery Country}}?,DELIVERY,delivery_options
+12668,I do not know how to see what shipment methods I can choose,DELIVERY,delivery_options
+12698,is it possible to place an order from {{Delivery Country}}?,DELIVERY,delivery_options
+12708,do ya deoiver to {{Delivery City}},DELIVERY,delivery_options
+12878,i want help seeing what delivery options i can choose,DELIVERY,delivery_options
+12918,"I need to see how soon can I expect the order, help me",DELIVERY,delivery_period
+12948,"I have got to see how long the delivery takes, I need help",DELIVERY,delivery_period
+12998,how to check how soon can i expect the article,DELIVERY,delivery_period
+13088,i need help seeingwhen will my package arrive,DELIVERY,delivery_period
+13098,where do i see when my product is gonna arrive,DELIVERY,delivery_period
+13148,need help seeing how soon can i expect the shipment,DELIVERY,delivery_period
+13178,i need help to check how soon can i expect the order,DELIVERY,delivery_period
+13248,could oyu tell me about fucking shipping periods?,DELIVERY,delivery_period
+13258,can you help me to check how soon can I expect the package?,DELIVERY,delivery_period
+13268,how do i see how long it takes for my delivery to arrive,DELIVERY,delivery_period
+13338,I do not know how to seehow soon can I expect my purchase,DELIVERY,delivery_period
+13368,where to check how long it takes for my article to arrive?,DELIVERY,delivery_period
+13388,could you help me seeing how soon can I expect the product ?,DELIVERY,delivery_period
+13418,could you help me to see how soon can I expect the item?,DELIVERY,delivery_period
+13508,i try to check how long the shipment atkes,DELIVERY,delivery_period
+13538,how soon can I expect my order?,DELIVERY,delivery_period
+13618,I need assistance to check when will my article arrive,DELIVERY,delivery_period
+13628,how could I check how long it takes for my parcel to arrive?,DELIVERY,delivery_period
+13648,help me see how soon can i expect the parcel,DELIVERY,delivery_period
+13688,where do i check how soon can i expect the delivery,DELIVERY,delivery_period
+13698,I want help seeing how soon can I expect the parcel,DELIVERY,delivery_period
+13718,how soon can i expect my purchase,DELIVERY,delivery_period
+13728,assistance to see when my bloody item is gona arrive,DELIVERY,delivery_period
+13738,I do not know how to see when will my product arrive,DELIVERY,delivery_period
+13758,assistance seeing how soon can i expect the item,DELIVERY,delivery_period
+13798,can you show me how soon can I expect my purchase?,DELIVERY,delivery_period
+13818,want assistance to check how soon can i exppect the item,DELIVERY,delivery_period
+13868,I want help to see when will my package arrive,DELIVERY,delivery_period
+13878,can I check how long it takes for the product to arrive?,DELIVERY,delivery_period
+13918,changing info on {{Account Category}} account,ACCOUNT,edit_account
+13978,correct details on premium account,ACCOUNT,edit_account
+13988,updating info on freemium account,ACCOUNT,edit_account
+13998,modifying info on {{Account Type}} account,ACCOUNT,edit_account
+14038,modify information on gold acfount,ACCOUNT,edit_account
+14118,updating {{Account Type}} accojnt,ACCOUNT,edit_account
+14168,modify information on platinum account,ACCOUNT,edit_account
+14208,i need assistance changing the data on my user profile,ACCOUNT,edit_account
+14268,updaing info on gold account,ACCOUNT,edit_account
+14338,updating information on standard account,ACCOUNT,edit_account
+14358,edit details on {{Account Type}} account,ACCOUNT,edit_account
+14368,editing information on gold account,ACCOUNT,edit_account
+14378,updating platinum account,ACCOUNT,edit_account
+14388,updating {{Account Category}} accojnt,ACCOUNT,edit_account
+14398,modify information on {{Account Type}} acfount,ACCOUNT,edit_account
+14408,modiby data on {{Account Type}} account,ACCOUNT,edit_account
+14428,updating freemium account,ACCOUNT,edit_account
+14468,what do i need to do to edit the details on my user profile,ACCOUNT,edit_account
+14498,updaing info on standard account,ACCOUNT,edit_account
+14548,wanna modify my user account how do i do it,ACCOUNT,edit_account
+14578,update {{Account Type}} account,ACCOUNT,edit_account
+14588,change details on {{Account Type}} account,ACCOUNT,edit_account
+14618,edit info on premium accunt,ACCOUNT,edit_account
+14688,modifying information on {{Account Type}} account,ACCOUNT,edit_account
+14738,modify information on standard account,ACCOUNT,edit_account
+14788,edit details on {{Account Type}} account,ACCOUNT,edit_account
+14808,"I want to update the damn user data, how could I do it?",ACCOUNT,edit_account
+14838,edit info on {{Account Type}} account,ACCOUNT,edit_account
+14868,correcting info on gold account,ACCOUNT,edit_account
+14898,change info on freemium account,ACCOUNT,edit_account
+14908,i dont know what i need to do to download my invoice #12588,INVOICE,get_invoice
+14948,how can I get the invoices from {{Person Name}}?,INVOICE,get_invoice
+14998,I do not know what to do to get invoice #12588,INVOICE,get_invoice
+15058,i dont know what i need to do to get the invoice #85632,INVOICE,get_invoice
+15078,send me the bill #85632,INVOICE,get_invoice
+15098,need to get my bill #12588,INVOICE,get_invoice
+15168,I do not know what I need to do to download invoice #85632,INVOICE,get_invoice
+15208,what do i need to do to get my invoices from {{Person Name}},INVOICE,get_invoice
+15228,i have to get the damn invoice from {{Person Name}} i need help,INVOICE,get_invoice
+15248,I am calling to get my bill #37777,INVOICE,get_invoice
+15268,i need help to download my blls from {{Person Name}},INVOICE,get_invoice
+15288,how to get bill #85632,INVOICE,get_invoice
+15298,how to get the invoices from {{Person Name}},INVOICE,get_invoice
+15318,i try to get the invoice from {{Person Name}},INVOICE,get_invoice
+15378,is it possible to get my invoice from {{Person Name}},INVOICE,get_invoice
+15438,I don't know what I need to do to downloa the invoice #00108,INVOICE,get_invoice
+15478,I don't know what I have to do to download my bill #37777,INVOICE,get_invoice
+15528,need help to get the bill from {{Person Name}},INVOICE,get_invoice
+15568,getting invoice from three purchases ago,INVOICE,get_invoice
+15608,i dont know what to do  to download bill #85632,INVOICE,get_invoice
+15638,"I have to get the bill from {{Person Name}}, how to do it?",INVOICE,get_invoice
+15658,I don't know what I need to do to download invoice #85632,INVOICE,get_invoice
+15718,getting invoice #37777,INVOICE,get_invoice
+15728,I do not know what I have to do to download my bill #85632,INVOICE,get_invoice
+15768,downlpoad bills from {{Person Name}},INVOICE,get_invoice
+15778,i do not know what i need to do to download my bill #85632,INVOICE,get_invoice
+15798,helpp to get my bill #12588,INVOICE,get_invoice
+15828,get invoices from seven months ago,INVOICE,get_invoice
+15848,I need assistance to download the bills from {{Person Name}},INVOICE,get_invoice
+15868,I need to get my goddamn invoice from {{Person Name}},INVOICE,get_invoice
+15928,I need to ask fot refunds of money,REFUND,get_refund
+15938,want assistance receiving a refund of money,REFUND,get_refund
+16008,i have to demand a compensation,REFUND,get_refund
+16048,need help tyo obtain fucking compensations,REFUND,get_refund
+16108,where do I ask for a compensation?,REFUND,get_refund
+16178,assistance demanding restitutions of money,REFUND,get_refund
+16208,how to request a reimbursement of my money?,REFUND,get_refund
+16228,how long till I obtain a refund of money?,REFUND,get_refund
+16258,i have paid {{Currency Symbol}}{{Refund Amount}} for these itmes i want my compensation,REFUND,get_refund
+16268,I want help to obtain a reimbursement,REFUND,get_refund
+16278,what do I need to do to get refunds of money?,REFUND,get_refund
+16288,reimburse {{Refund Amount}} dollars,REFUND,get_refund
+16308,where to request refunds,REFUND,get_refund
+16358,how can i demand refunds,REFUND,get_refund
+16368,i do not know how i can request a rebate of my money,REFUND,get_refund
+16388,I need help demanding a rebate of money,REFUND,get_refund
+16398,refunding {{Refund Amount}} dollars,REFUND,get_refund
+16408,can you help me to ask for compensations?,REFUND,get_refund
+16428,how long until I obtain a restitution of money?,REFUND,get_refund
+16448,could you help me demanding rebates of mony?,REFUND,get_refund
+16458,how do I get restitutions of money?,REFUND,get_refund
+16508,can you help me to ask for a reimbursement of my money?,REFUND,get_refund
+16518,i want assistance to get rebates of my money,REFUND,get_refund
+16618,i have got to obtain a reimbursement of my money,REFUND,get_refund
+16658,when will i obtain my rdbate of money,REFUND,get_refund
+16668,what do i need to do to ask for a rebate of money,REFUND,get_refund
+16688,i do not know how i can receive rebates of my money,REFUND,get_refund
+16758,where to request reimbursements,REFUND,get_refund
+16798,how could i get a retsitution of my money,REFUND,get_refund
+16808,where to obtain rebates,REFUND,get_refund
+16828,i have got to obtain a rebate of my money,REFUND,get_refund
+16838,help obtaining a reimbursement of money,REFUND,get_refund
+16888,I want assistance receiving a refund of my money,REFUND,get_refund
+16908,i do not know what  i need to do to receive the newsletter,SUBSCRIPTION,newsletter_subscription
+16968,I want to cancel the compqny newsletter subscription,SUBSCRIPTION,newsletter_subscription
+17028,I have got to cancel my subscription to your newsletter,SUBSCRIPTION,newsletter_subscription
+17038,I have got to sign up to your newsletter,SUBSCRIPTION,newsletter_subscription
+17048,I don't know how to unsubscribe from your company newsletter,SUBSCRIPTION,newsletter_subscription
+17058,I want help to cancel the company newsletter subscription,SUBSCRIPTION,newsletter_subscription
+17078,can uhelp me cancellimg the subscription to the newsletter,SUBSCRIPTION,newsletter_subscription
+17148,"I have got to subscribe to the company newsletter, help me",SUBSCRIPTION,newsletter_subscription
+17168,I need assistance subscribing to the corporate newsletter,SUBSCRIPTION,newsletter_subscription
+17178,can you help me unsubscribing from the company newsletter?,SUBSCRIPTION,newsletter_subscription
+17238,can you help me to sign up to the company newsletter?,SUBSCRIPTION,newsletter_subscription
+17338,I cannot subscribeto the corporate newsletter,SUBSCRIPTION,newsletter_subscription
+17448,need assistance unsubscrbiing from the corporate newsletter,SUBSCRIPTION,newsletter_subscription
+17458,I want information about the subscription to your newsletter,SUBSCRIPTION,newsletter_subscription
+17508,can you help me to cancel the newsletter subscription?,SUBSCRIPTION,newsletter_subscription
+17558,where do I receive the corporate newsletter?,SUBSCRIPTION,newsletter_subscription
+17568,can utell me about cancel the subscrption to ur newsletter,SUBSCRIPTION,newsletter_subscription
+17588,what do I have to do to sign up to the corporate newsletter?,SUBSCRIPTION,newsletter_subscription
+17618,I do not know how to sign up to the corporate newsletter,SUBSCRIPTION,newsletter_subscription
+17678,I don'tknow how to cancel my newsletter subscription,SUBSCRIPTION,newsletter_subscription
+17698,where can I cancel my company newsletter subscription?,SUBSCRIPTION,newsletter_subscription
+17718,need to receive the damn newsletter will uhelp me,SUBSCRIPTION,newsletter_subscription
+17748,"I want to receive the company newsletter, how could I do it?",SUBSCRIPTION,newsletter_subscription
+17758,want help to receive ur company newsletter,SUBSCRIPTION,newsletter_subscription
+17798,where can I receive the corporate newsletter?,SUBSCRIPTION,newsletter_subscription
+17808,i have to receive the corporate newsletter could ya help me,SUBSCRIPTION,newsletter_subscription
+17828,want help to cancel my newsletter subscriotion,SUBSCRIPTION,newsletter_subscription
+17938,"the payment failed, I want to notify of issues",PAYMENT,payment_issue
+17948,how can I notify of an error with online payment?,PAYMENT,payment_issue
+17978,I don't know how I can report an error with payment,PAYMENT,payment_issue
+17998,i try to report a problem with payment,PAYMENT,payment_issue
+18078,i have an question about the payment,PAYMENT,payment_issue
+18148,i do not know what to do to inform of a payment issue,PAYMENT,payment_issue
+18158,"the payment failed, I need assistance to notify of issues",PAYMENT,payment_issue
+18168,want assistance informing of a trouble with payment,PAYMENT,payment_issue
+18188,I want assistance to inform of problems with payment,PAYMENT,payment_issue
+18208,i do not know whzt to do to inform of a problem with payment,PAYMENT,payment_issue
+18218,I want help to notify of errors with payments,PAYMENT,payment_issue
+18228,help me informing of an issue with payments,PAYMENT,payment_issue
+18248,i need assistance to inform of problems with online payment,PAYMENT,payment_issue
+18258,want help reporting an error with online payments,PAYMENT,payment_issue
+18328,want help to solve a payment problem,PAYMENT,payment_issue
+18368,i try to inform of issues with payment,PAYMENT,payment_issue
+18418,assistance informing of an error with onlinepayment,PAYMENT,payment_issue
+18428,where do i inform of goddamn problems with online paymnts,PAYMENT,payment_issue
+18478,want assistance to inform of a payment problem,PAYMENT,payment_issue
+18498,help reporting troubles with payments,PAYMENT,payment_issue
+18508,want assistance to notify of issues with payments,PAYMENT,payment_issue
+18518,notify of trouble with payment,PAYMENT,payment_issue
+18538,I try to report errors with payment,PAYMENT,payment_issue
+18558,hw to report troubles with payment?,PAYMENT,payment_issue
+18578,need help reporting an error with payments,PAYMENT,payment_issue
+18588,help with payments,PAYMENT,payment_issue
+18668,"I can't make a transfer, help to inform of a payment error",PAYMENT,payment_issue
+18708,I do not know how to notify of a problem with payment,PAYMENT,payment_issue
+18718,need to reoprt problems with online payment,PAYMENT,payment_issue
+18728,want assistance solving an damn payment error,PAYMENT,payment_issue
+18768,"my card did not work, assistance reporting payment problems",PAYMENT,payment_issue
+18798,want assistance solving a payment issue,PAYMENT,payment_issue
+18818,solve a trouble with payment,PAYMENT,payment_issue
+18848,want help to report an error with payments,PAYMENT,payment_issue
+18878,hgow can I inform of issues with payments?,PAYMENT,payment_issue
+18938,I have to shop several articles,ORDER,place_order
+18978,I want assistance to order a damn product,ORDER,place_order
+19018,I'm trying to earn a product,ORDER,place_order
+19028,want help to acquire several of your product,ORDER,place_order
+19078,I don't know what to do to purchase several products,ORDER,place_order
+19098,I want asistance to acquire a product,ORDER,place_order
+19108,how can i purchasse a product,ORDER,place_order
+19118,I don't know what I need to do to shop some of your article,ORDER,place_order
+19138,I don't know what I have to do to earn a few of your item,ORDER,place_order
+19158,"I have got to shop some of your article, how do I do it?",ORDER,place_order
+19178,can you help me order a few of your product?,ORDER,place_order
+19268,where to acquire several of your article?,ORDER,place_order
+19278,I do not know how to order something,ORDER,place_order
+19298,i have glt to buy a few of ur item help me,ORDER,place_order
+19398,I do not know what to do to acquire a few of your product,ORDER,place_order
+19428,I have to buy a product,ORDER,place_order
+19448,earn some of your article,ORDER,place_order
+19518,i need help to purchase several of ur product,ORDER,place_order
+19538,what do I need to do to purchase several of your product?,ORDER,place_order
+19548,want assaistance purchasing a few of your article,ORDER,place_order
+19588,i do not know what i have to do to purchase some articles,ORDER,place_order
+19638,i dont know what i need to do to buy some articles,ORDER,place_order
+19718,"I have to earn several products, how can I do it?",ORDER,place_order
+19748,I don't know how I could order something,ORDER,place_order
+19798,I want to acquire several of your product,ORDER,place_order
+19878,how do I acquire a few of your item?,ORDER,place_order
+19958,I need help retrieving my account access key,ACCOUNT,recover_password
+19968,have a question about my PIN reset,ACCOUNT,recover_password
+20088,csn ya help me reset the password of my account,ACCOUNT,recover_password
+20108,where do i retrieve my user acount key,ACCOUNT,recover_password
+20118,I would like information about an access key retrieval,ACCOUNT,recover_password
+20148,where can I get information about my lost PIN code?,ACCOUNT,recover_password
+20168,"someoe stole my account PIN code, where could I retrieve it?",ACCOUNT,recover_password
+20178,can you help me to retrieve the PIN of my user account?,ACCOUNT,recover_password
+20208,find information about  a PIN code reset,ACCOUNT,recover_password
+20218,what do I have to do to restore my account key?,ACCOUNT,recover_password
+20318,need help to  retrieve my profile pin,ACCOUNT,recover_password
+20388,need assistance to recover my account pass,ACCOUNT,recover_password
+20478,how do I retrieve the password of my account?,ACCOUNT,recover_password
+20488,how do I retrieve the password of my user profile?,ACCOUNT,recover_password
+20518,I would like to retrieve the goddamn PIN code of my profile,ACCOUNT,recover_password
+20568,I do not know what I have to do to reset my profile pwd,ACCOUNT,recover_password
+20578,how to reset the apssword of my account,ACCOUNT,recover_password
+20588,i have got to reset mny access key,ACCOUNT,recover_password
+20608,where can I findinformation about my PIN code reset?,ACCOUNT,recover_password
+20628,I do not know how to recover my profile password,ACCOUNT,recover_password
+20678,where do i retrieve my user key,ACCOUNT,recover_password
+20758,I need to reset my damn PIN code,ACCOUNT,recover_password
+20778,can you help me retrieving my account PIN code?,ACCOUNT,recover_password
+20818,help restoring the password of my profile,ACCOUNT,recover_password
+20888,ik do not know how i can notify of a sign-up problem,ACCOUNT,registration_problems
+20938,I need help to notiyf of a registration problem,ACCOUNT,registration_problems
+20948,I have to inform of an issue with bloody registrations,ACCOUNT,registration_problems
+20968,I don't know how to inform of an issue with sign-up,ACCOUNT,registration_problems
+21028,i do not know what to do to notify of registration issues,ACCOUNT,registration_problems
+21068,is it possible to inform of errors with a registration?,ACCOUNT,registration_problems
+21108,notifying of errors creating user,ACCOUNT,registration_problems
+21148,where to notify of an issue with a registration,ACCOUNT,registration_problems
+21158,I want to inform of an error with a damn signup,ACCOUNT,registration_problems
+21258,I am trying to inform of a problem with a signup,ACCOUNT,registration_problems
+21278,"I cannot open a user account, can I report a sign-up error?",ACCOUNT,registration_problems
+21348,can i inform of a signup problem,ACCOUNT,registration_problems
+21388,help informing of a problem with sign-up,ACCOUNT,registration_problems
+21438,notify of errors with registrations,ACCOUNT,registration_problems
+21448,I have to notify of issues with a registration,ACCOUNT,registration_problems
+21478,i do not know how i can report a registration problem,ACCOUNT,registration_problems
+21498,assistance to report errors with sign-up,ACCOUNT,registration_problems
+21558,question about opening user profiles,ACCOUNT,registration_problems
+21568,"I can't sign up, I have to report a sign-up error",ACCOUNT,registration_problems
+21578,I do not know how to notify of a signup error,ACCOUNT,registration_problems
+21638,how can I notify of sign-up issues?,ACCOUNT,registration_problems
+21668,I do not know how to report signup issues,ACCOUNT,registration_problems
+21708,"I have to inform of errosr with a sign-up, how can I do it?",ACCOUNT,registration_problems
+21728,help creating account,ACCOUNT,registration_problems
+21788,i do not know how i could notify of a sign-up error,ACCOUNT,registration_problems
+21828,want help informing of a registration error,ACCOUNT,registration_problems
+21928,I want help to leave a goddamn comment about your company,FEEDBACK,review
+21948,i want assistance submitting feedback about an service,FEEDBACK,review
+21958,"I have to send my feedback about your company, help me",FEEDBACK,review
+21968,I havegot to leave a review for your company,FEEDBACK,review
+21978,is it possible to write a comment about your company?,FEEDBACK,review
+21988,is it possible to write an opinion about a service?,FEEDBACK,review
+22008,want help writing an comment for your services,FEEDBACK,review
+22018,i want help writing a comment about ur services,FEEDBACK,review
+22158,i need assistance to leave a review about ur company,FEEDBACK,review
+22168,need help submitting bloody feedback for a service,FEEDBACK,review
+22188,i try to send feedback about ur services,FEEDBACK,review
+22228,help to write a review about a product,FEEDBACK,review
+22268,is there a way to send an opinion for ur products,FEEDBACK,review
+22338,I am calling to leave my feedback for your products,FEEDBACK,review
+22368,"I need to leave a comment for your services, how to do it?",FEEDBACK,review
+22398,is there a section to leave a bloody opinion about a service,FEEDBACK,review
+22408,i have to send feedback can i get some help,FEEDBACK,review
+22458,is there a way to submit a comment for your services?,FEEDBACK,review
+22468,I call to write a bloody opinion for a product,FEEDBACK,review
+22508,I don't know how t leave an opinion about a product,FEEDBACK,review
+22518,review for a service,FEEDBACK,review
+22528,what do I need to do to write an opinion for your products?,FEEDBACK,review
+22548,help writing a review for your company,FEEDBACK,review
+22558,I do not know how to send feedback for your services,FEEDBACK,review
+22588,I need help to submit some feedback about your company,FEEDBACK,review
+22608,I call to leave a comment for your services,FEEDBACK,review
+22708,I call to leave some feedback about your services,FEEDBACK,review
+22718,how to send some feedback for ur products,FEEDBACK,review
+22748,need help to send some feedabck about ur products,FEEDBACK,review
+22778,is there an e-mail toleave feedback for your company?,FEEDBACK,review
+22838,i dont know what i need to do to write a review,FEEDBACK,review
+22848,I have to send some damn feedback about a service,FEEDBACK,review
+22868,"I have got to leave a comment for a product, how do I do it?",FEEDBACK,review
+22878,where to send feedback about a product?,FEEDBACK,review
+22898,i want help setting up a new shipping address,SHIPPING,set_up_shipping_address
+22938,supportsetting a new shipping address up,SHIPPING,set_up_shipping_address
+22948,want assistance submitting a different shipping address,SHIPPING,set_up_shipping_address
+22998,there is an issue submitting the secondary shipping address,SHIPPING,set_up_shipping_address
+23028,I need help submitting a new delivery address,SHIPPING,set_up_shipping_address
+23048,help entering a different shipping address,SHIPPING,set_up_shipping_address
+23098,could you help me setting up my shipping address?,SHIPPING,set_up_shipping_address
+23118,I have problems submitting the delivery address,SHIPPING,set_up_shipping_address
+23128,is it possbile to set the secondary shipping address up,SHIPPING,set_up_shipping_address
+23178,"I need to set a secondary delivery address up, help me",SHIPPING,set_up_shipping_address
+23198,I can't submit my delivery dadress,SHIPPING,set_up_shipping_address
+23208,how can i submit my shipping address,SHIPPING,set_up_shipping_address
+23258,I have errors setting up my new delivery address,SHIPPING,set_up_shipping_address
+23318,I need assistance to set the delivery address up,SHIPPING,set_up_shipping_address
+23448,there is a problem entering my delivery address,SHIPPING,set_up_shipping_address
+23508,how to submit the secondary delivery address?,SHIPPING,set_up_shipping_address
+23518,error setting a new shipping address up,SHIPPING,set_up_shipping_address
+23538,i need help setting up my new delivery address,SHIPPING,set_up_shipping_address
+23578,troubles setting up a goddamn delivery address,SHIPPING,set_up_shipping_address
+23588,i have to enter my secondary shipping address,SHIPPING,set_up_shipping_address
+23608,there is a problem entering my new shipping address,SHIPPING,set_up_shipping_address
+23668,issues setting up another shipping address,SHIPPING,set_up_shipping_address
+23758,errors setting up a secondary shipping address,SHIPPING,set_up_shipping_address
+23768,I have a problem setting the secondary delivery address up,SHIPPING,set_up_shipping_address
+23818,could I set up the shipping address?,SHIPPING,set_up_shipping_address
+23828,i do not know what to do to set up another delivery address,SHIPPING,set_up_shipping_address
+23908,I do not know what I have to do to switch to the pro account,ACCOUNT,switch_account
+23928,help me using the {{Account Type}} profile,ACCOUNT,switch_account
+23938,can you help me to switch to the {{Account Category}} account?,ACCOUNT,switch_account
+23968,I want assistance changing to the premium account,ACCOUNT,switch_account
+24058,need assistance to switch to the {{Account Type}} account,ACCOUNT,switch_account
+24098,help me use the standard profile,ACCOUNT,switch_account
+24138,help me using the {{Account Type}} profile,ACCOUNT,switch_account
+24168,what do i need to do to switch to the freemium account,ACCOUNT,switch_account
+24218,how could I use the standard profile?,ACCOUNT,switch_account
+24278,can you help me switching to the {{Account Type}} account?,ACCOUNT,switch_account
+24318,i have got to use the standard profile,ACCOUNT,switch_account
+24328,using platinum account,ACCOUNT,switch_account
+24368,I want assistance changing to the standard account,ACCOUNT,switch_account
+24438,what do I have to do to change to the {{Account Type}} account?,ACCOUNT,switch_account
+24448,i weant help using the {{Account Category}} account,ACCOUNT,switch_account
+24488,how do i use the premium account,ACCOUNT,switch_account
+24608,I want assistance to switch to the standard account,ACCOUNT,switch_account
+24648,I need assistance to change  to the {{Account Type}} account,ACCOUNT,switch_account
+24658,I want assistance changing to the goddamn {{Account Category}} account,ACCOUNT,switch_account
+24678,can I use the standard profile?,ACCOUNT,switch_account
+24758,use another account,ACCOUNT,switch_account
+24768,how to change to the {{Account Category}} account,ACCOUNT,switch_account
+24788,I need assistance to use the platinum profile,ACCOUNT,switch_account
+24798,I don't know what to do to change to the platinum account,ACCOUNT,switch_account
+24888,I need assistance seeing purchase {{Order Number}} status,ORDER,track_order
+24928,want help seeing the eta of  purchase {{Order Number}},ORDER,track_order
+24938,how can I see order {{Order Number}} current status?,ORDER,track_order
+24968,i have got to see the current status of order {{Order Number}},ORDER,track_order
+25038,where do I track purchase {{Order Number}}?,ORDER,track_order
+25048,I want help checking purchase {{Order Number}} status,ORDER,track_order
+25118,i dont know how i can check the eta of my last delivery,ORDER,track_order
+25148,assistance checking purchase {{Order Number}} bloody current status,ORDER,track_order
+25158,track purchase {{Order Number}},ORDER,track_order
+25178,eta of order {{Order Number}},ORDER,track_order
+25238,I try to see purchase {{Order Number}} current status,ORDER,track_order
+25308,help to see thje ETA of purchase {{Order Number}},ORDER,track_order
+25438,how to see the ETA of order {{Order Number}}?,ORDER,track_order
+25458,is it possible to track purchase {{Order Number}}?,ORDER,track_order
+25538,I do not know how I could check the ETA of purchase {{Order Number}},ORDER,track_order
+25548,check purchase {{Order Number}} goddamn status,ORDER,track_order
+25558,need to see purchase {{Order Number}} status,ORDER,track_order
+25568,I need assistance locating order {{Order Number}},ORDER,track_order
+25588,can ya help me checking the eta of the order {{Order Number}},ORDER,track_order
+25608,where can i check the ETA of the order {{Order Number}},ORDER,track_order
+25648,show me purchase {{Order Number}} status,ORDER,track_order
+25668,assistance to track purchase {{Order Number}},ORDER,track_order
+25678,I can't locate order {{Order Number}},ORDER,track_order
+25718,where could i check order {{Order Number}} fucking curent status,ORDER,track_order
+25808,I am trying to check purchase {{Order Number}} current status,ORDER,track_order
+25828,see order {{Order Number}} status,ORDER,track_order
+25908,help checking my restitution status,REFUND,track_refund
+25928,i have to check if there are any news on the restitution,REFUND,track_refund
+25958,i expect a reimbursement of {{Currency Symbol}}{{Refund Amount}},REFUND,track_refund
+26008,I am waiting for a bloody compensation of {{Refund Amount}} dollars,REFUND,track_refund
+26018,I have to check if there are any updates on the restitution,REFUND,track_refund
+26048,I'm waiting for a refund of {{Refund Amount}} dollars,REFUND,track_refund
+26158,i expect a restitution of {{Refund Amount}} dollars,REFUND,track_refund
+26258,i dont know how i can check my refund current status,REFUND,track_refund
+26268,I can't see if there are any updates on my compensation,REFUND,track_refund
+26278,how can i check if there are any news on my refund,REFUND,track_refund
+26288,i do not know what to do to track my compensation,REFUND,track_refund
+26298,want help to check my reimbursement current status,REFUND,track_refund
+26318,where could I see if there is anything new on my refund?,REFUND,track_refund
+26338,I cannot track the reimbursement,REFUND,track_refund
+26358,i expect a refund of {{Currency Symbol}}{{Refund Amount}},REFUND,track_refund
+26428,could you help me checking the refund current status?,REFUND,track_refund
+26448,"I expect a refund of {{Refund Amount}} dollars, has it been processed?",REFUND,track_refund
+26458,I'm waiting for a restitution oof {{Currency Symbol}}{{Refund Amount}},REFUND,track_refund
+26478,i dont know what i have to do to track the restitution,REFUND,track_refund
+26508,I'm waiting for a rebateof {{Currency Symbol}}{{Refund Amount}},REFUND,track_refund
+26518,how can I see if there is anything new on my compensation?,REFUND,track_refund
+26568,there is anything new on my rebate,REFUND,track_refund
+26608,i expect a refund of {{Refund Amount}} dollars,REFUND,track_refund
+26658,help me knowing if there are any updates on the refund,REFUND,track_refund
+26708,I am waiting for an restitution of {{Currency Symbol}}{{Refund Amount}},REFUND,track_refund
+26728,showing reimbursement status,REFUND,track_refund
+26758,can you help me to see if there are any news on my refund?,REFUND,track_refund
+26768,check restitution current status,REFUND,track_refund
+26808,I am waiting for a compensation of {{Refund Amount}} dollars,REFUND,track_refund
+26848,need to check the rebate curent status how to do it,REFUND,track_refund
+26858,"I want to see my refund current status, help me",REFUND,track_refund

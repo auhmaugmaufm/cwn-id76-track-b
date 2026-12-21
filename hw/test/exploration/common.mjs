@@ -15,7 +15,7 @@ export async function session(username = 'staff1') {
   await page.getByTestId('login-username').fill(username);
   await page.getByTestId('login-password').fill(process.env.WEB_PASSWORD);
   await page.getByTestId('login-submit').click();
-  await page.waitForLoadState('domcontentloaded').catch(() => {});
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 15000 });
   return { browser, page };
 }
 export async function submit(page, lines, urgent = false) {

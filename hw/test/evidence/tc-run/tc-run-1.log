@@ -1,0 +1,476 @@
+npm notice run npx
+npm notice run 'playwright' test --config playwright.tc.config.ts
+
+Running 71 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-1 R1 REFUND conf 74 (2.5s)
+  ✓   2 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-2 R1 REFUND conf 75 (2.4s)
+  ✓   3 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-3 R1 REFUND conf 76 (2.4s)
+  ✓   4 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-4 R1 CANCEL conf 75 (2.4s)
+  ✓   5 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-5 R1 PAYMENT conf 75 (2.4s)
+  ✓   6 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-6 R1 หมวดเงิน conf 60 ใช้ R1 ไม่ใช่ R2 (2.4s)
+  ✓   7 [chromium] › e2e/tc.spec.ts:49:34 › TC-R2-1 R2 ORDER conf 59 (2.4s)
+  ✓   8 [chromium] › e2e/tc.spec.ts:49:34 › TC-R2-2 R2 ORDER conf 60 (2.4s)
+  ✓   9 [chromium] › e2e/tc.spec.ts:49:34 › TC-R2-3 R2 ORDER conf 61 (2.4s)
+  ✓  10 [chromium] › e2e/tc.spec.ts:49:34 › TC-R3-1 R3 reply_len 19 (1.4s)
+  ✓  11 [chromium] › e2e/tc.spec.ts:49:34 › TC-R3-2 R3 reply_len 20 (802ms)
+  ✓  12 [chromium] › e2e/tc.spec.ts:49:34 › TC-R3-3 R3 reply_len 21 (1.4s)
+  ✓  13 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-1 R4 L=4 (2.4s)
+  ✓  14 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-2 R4 L=5 (2.4s)
+  ✓  15 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-3 R4 L=6 (2.5s)
+  ✓  16 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-4 R4 หมวดนอกรายการ BILLING (2.5s)
+  ✓  17 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-5 R4 ตัดช่องว่างหัวท้ายก่อนนับ L (L=5) (2.4s)
+  ✓  18 [chromium] › e2e/tc.spec.ts:49:34 › TC-PRI-1 G7 R1+R3 → ALERT (791ms)
+  ✓  19 [chromium] › e2e/tc.spec.ts:49:34 › TC-PRI-2 G7 R4+R1 → INVALID (2.5s)
+(node:79589) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 120)
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  20 [chromium] › e2e/tc.spec.ts:49:34 › TC-SSE-1 SSE reply-draft สตรีมทีละ chunk (417ms)
+  ✓  21 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-1 G1 ชุดว่าง 0 บรรทัด (362ms)
+  ✓  22 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-2 G1 ชุด 30 บรรทัด (5.8s)
+  ✓  23 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-3 G1 ชุด 31 บรรทัด (359ms)
+  ✓  24 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-4 G1 ชุด 29 บรรทัด (4.7s)
+  ✓  25 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-1 G2 ข้อความ 500 ตัว (2.5s)
+  ✓  26 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-2 G2 ข้อความ 501 ตัวในชุดเดียวกับข้อความถูก 2 บรรทัด (346ms)
+  ✓  27 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-3 G2 บรรทัดว่างแทรก (368ms)
+  ✓  28 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-4 G2 ส่วนนำไม่นับในเพดาน 500 (2.5s)
+  ✓  29 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-5 G2 อักษรไทย 500/501 code point (2.5s)
+  ✓  30 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-6 G2 ข้อความ 1 ตัวอักษร (2.4s)
+  ✓  31 [chromium] › e2e/tc.spec.ts:49:34 › TC-G3-1 G3 ด่วน 4 บรรทัด (2.5s)
+  ✓  32 [chromium] › e2e/tc.spec.ts:49:34 › TC-G3-2 G3 ด่วน 5 บรรทัด (2.5s)
+  ✓  33 [chromium] › e2e/tc.spec.ts:49:34 › TC-G3-3 G3 ด่วน 6 บรรทัด (376ms)
+  ✘  34 [chromium] › e2e/tc.spec.ts:49:34 › TC-OUT-1 Outbox เก็บข้อความเต็มและ item_no (2.5s)
+  ✓  35 [chromium] › e2e/tc.spec.ts:49:34 › TC-G4-1 G4 ลำดับ 4:1 (3.8s)
+  ✓  36 [chromium] › e2e/tc.spec.ts:49:34 › TC-G4-2 G4 ไม่มีปกติรอ (2.5s)
+  ✓  37 [chromium] › e2e/tc.spec.ts:49:34 › TC-G5-1 G5 ลองซ้ำ 3 ครั้ง (4.5s)
+  ✓  38 [chromium] › e2e/tc.spec.ts:49:34 › TC-G5-2 G5 JSON ผิดรูป → ERROR ทันที ไม่ลองซ้ำ (507ms)
+  ✓  39 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-1 G6 คิวปกติ P=199 (740ms)
+  ✓  40 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-2 G6 P+n=200 (883ms)
+  ✓  41 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-3 G6 P+n=201 (916ms)
+  ✓  42 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-4 G6 ด่วนไม่นับ (961ms)
+  ✓  43 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-5 G6 Retry-After 120/180 (962ms)
+  ✓  44 [chromium] › e2e/tc.spec.ts:49:34 › TC-G7-1 G7 ลำดับสถานะ (2.4s)
+  ✓  45 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-1 G8 เหตุผล 9 ตัว (2.7s)
+  ✓  46 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-2 G8 เหตุผล 10 ตัว (2.9s)
+  ✓  47 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-3 G8 เหตุผล 11 ตัว (3.2s)
+psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "hw" does not exist
+  ✘  48 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-4 G8 override เพิ่มอย่างเดียว (append-only) (3.3s)
+  ✘  49 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-1 G9 G10 อัตราปกติ 60.0 (20.7s)
+  ✘  50 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-2 G9 G10 แก้ผลแล้วเปลี่ยนอัตรา (3.6m)
+  ✓  51 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-3 G9 NA และไม่นับ QUEUED (2.8s)
+  ✘  52 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-4 G9 ปัดครึ่งขึ้น 1 ตำแหน่ง (19.3s)
+  ✓  53 [chromium] › e2e/tc.spec.ts:49:34 › TC-G10-1 G10 unit test okRate() ค่าขอบ (2.0s)
+  ✘  54 [chromium] › e2e/tc.spec.ts:49:34 › TC-G11-1 G11 CSV (20.8s)
+  ✓  55 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-1 G12 ทีมอื่นไม่เห็น (2.7s)
+  ✓  56 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-2 G12 admin1 ส่ง/แก้ไม่ได้ (519ms)
+  ✓  57 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-3 G12 staff1 เปิด /telemetry ไม่ได้ (247ms)
+  ✓  58 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-4 G12 reviewer1 เห็นทุกทีม (3.0s)
+  ✘  59 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-5 G12 ไม่ล็อกอินเรียก API/หน้า (283ms)
+  ✓  60 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-6 G12 ผู้ส่งงานแก้ผลไม่ได้ / ดู /report ไม่ได้ (2.5s)
+  ✓  61 [chromium] › e2e/tc.spec.ts:49:34 › TC-LB-1 V15 กระจายโหลด 2 mock (5.0s)
+ Container app-mock-ai-1-1 Stopping 
+ Container app-mock-ai-1-1 Stopped 
+ Container app-mock-ai-1-1 Starting 
+ Container app-mock-ai-1-1 Started 
+  ✓  62 [chromium] › e2e/tc.spec.ts:49:34 › TC-LB-2 V16 failover mock-ai-1 (16.4s)
+  ✓  63 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR01-1 เข้าสู่ระบบสำเร็จและ cookie HttpOnly (248ms)
+  ✓  64 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR01-2 เข้าสู่ระบบด้วยรหัสผิด (640ms)
+  ✘  65 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR09-1 /telemetry ของ admin1 (23.0s)
+  ✓  66 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR11-1 build-stamp และ health (406ms)
+  ✓  67 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR06-1 /results ≥ 300 แถว ไม่แบ่งหน้า ใหม่อยู่บน (48.3s)
+  ✓  68 [chromium] › e2e/tc.spec.ts:49:34 › TC-NFR-4 30 ข้อความได้สถานะสุดท้ายใน 60 วินาที (5.8s)
+  -  69 [chromium] › e2e/tc.spec.ts:49:34 › TC-BUG-1 BUG_MODE=1 ทำให้ค่าขอบผิด
+  ✘  70 [chromium] › e2e/tc.spec.ts:49:34 › TC-ML-1 split และ train-config ทำซ้ำได้ (237ms)
+  -  71 [chromium] › e2e/tc.spec.ts:49:34 › TC-ML-2 Serving และ SLO (ขั้น GPU แยกจากชุด mock)
+
+
+  1) [chromium] › e2e/tc.spec.ts:49:34 › TC-SSE-1 SSE reply-draft สตรีมทีละ chunk ──────────────────
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:27)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:27)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:64:55
+
+    Error: page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+        at eval (eval at evaluate (:377:30), <anonymous>:5:27)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at eval (eval at evaluate (:377:30), <anonymous>:5:27)
+        at UtilityScript.evaluate (<anonymous>:379:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:47)
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:64:55
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-SSE-1-SSE-reply-draft-สตรีมทีละ-chunk-chromium/attachments/video-59b44b703c276d4a0b497226b9ddbe0dc7e7a0c1.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-SSE-1-SSE-reply-draft-สตรีมทีละ-chunk-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-SSE-1-SSE-reply-draft-สตรีมทีละ-chunk-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-SSE-1-SSE-reply-draft-สตรีมทีละ-chunk-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e/tc.spec.ts:49:34 › TC-OUT-1 Outbox เก็บข้อความเต็มและ item_no ────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "WARN"
+    Received: "INVALID"
+
+      77 |     case 'TC-G3-1': case 'TC-G3-2': { const n=id.endsWith('1')?4:5; const got=await sendFinal(p,lines('urgent',n),Array(n).fill('OK'),true); expect(got.map(x=>x.item).sort()).toEqual(Array.from({length:n},(_,i)=>String(i+1))); expect(got.every(x=>x.urgent==='true')).toBeTruthy(); break; }
+      78 |     case 'TC-G3-3': { expect((await submit(p,lines('urgent',6),true)).error).not.toBe(''); expect(await rows(p)).toHaveLength(0); break; }
+    > 79 |     case 'TC-OUT-1': { await pause(true); expect((await submit(p,['[[ORDER:59:120]] a1','b2'])).status).toBe(201); let got=await rows(p); expect(got).toHaveLength(2); expect(got.every(x=>x.status==='QUEUED'&&x.unit==='U1')).toBeTruthy(); expect(got.map(x=>x.item).sort()).toEqual(['1','2']); await pause(false); got=await waitRows(p,2); expect(got.find(x=>x.item==='1')?.status).toBe('WARN'); expect(got.find(x=>x.item==='2')?.status).toBe('OK'); break; }
+         |                                                                                                                                                                                                                                                                                                                                                                                            ^
+      80 |     case 'TC-G4-1': { await pause(true); await submit(p,lines('normal',10)); await submit(p,lines('urgent a',5),true); await submit(p,lines('urgent b',5),true); await pause(false); const got=(await waitRows(p,20)).sort((a,b)=>Number(a.seq)-Number(b.seq)); const baseId=Math.min(...got.map(x=>Number(x.id))); const seq = new Map(got.map(x=>[Number(x.id)-baseId,Number(x.seq)])); const expected: Record<number,number>={10:1,11:2,12:3,13:4,0:5,14:6,15:7,16:8,17:9,1:10,18:11,19:12}; for(let i=2;i<=9;i++) expected[i]=i+11; for(const [k,v] of Object.entries(expected)) expect(seq.get(Number(k))).toBe(v); expect(got.filter(x=>x.urgent==='true').every(x=>Number(x.seq)<Number(got.find(y=>Number(y.id)-baseId===2)?.seq))).toBeTruthy(); break; }
+      81 |     case 'TC-G4-2': { await pause(true); await submit(p,lines('urgent c',5),true); await pause(false); const got=(await waitRows(p,5)).sort((a,b)=>Number(a.seq)-Number(b.seq)); expect(got.map(x=>Number(x.seq))).toEqual([1,2,3,4,5]); break; }
+      82 |     case 'TC-G5-1': { await submit(p,[fixture('fail2.txt'),fixture('poison.txt'),fixture('plain-order.txt')]); const got=await waitRows(p,3,60000); expect(got.find(x=>x.item==='1')).toMatchObject({status:'OK',attempts:'3'}); expect(got.find(x=>x.item==='2')).toMatchObject({status:'ERROR',attempts:'3'}); expect(got.find(x=>x.item==='3')).toMatchObject({status:'OK',attempts:'1'}); break; }
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:79:380
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-OUT-1-Outbox-เก็บข้อความเต็มและ-item-no-chromium/attachments/video-c60d9570ac97c76fcaf08f5f8e9396f00153dae3.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-OUT-1-Outbox-เก็บข้อความเต็มและ-item-no-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-OUT-1-Outbox-เก็บข้อความเต็มและ-item-no-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-OUT-1-Outbox-เก็บข้อความเต็มและ-item-no-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-4 G8 override เพิ่มอย่างเดียว (append-only) ─────────
+
+    Error: Command failed: docker compose exec -T db psql -U hw -d hw -Atc select count(*) from overrides where item_id=1
+    psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  role "hw" does not exist
+
+
+      103 |       break; }
+      104 |     case 'TC-G7-1': await sendFinal(p,['[[PAYMENT:90:10]] card declined','[[REFUND:90:120]] hi','[[BILLING:90:120]] refund please'],['ALERT','INVALID','INVALID']); break;
+    > 105 |     case 'TC-G8-1': case 'TC-G8-2': case 'TC-G8-3': case 'TC-G8-4': { await sendFinal(p,['[[ORDER:59:120]] where is it'],['WARN']); const rev=await login(browser,'reviewer1'); const row=rev.locator('[data-testid="result-row"][data-item="1"]'); const reason=id==='TC-G8-1'?'abcdefghi':'abcdefghij'; await override(rev,row,'OK',reason); if(id==='TC-G8-1') await expect(rev.getByTestId('override-error')).not.toBeEmpty(); else { await expect.poll(async()=>{const r=await rows(rev);return r[0]?.status}).toBe('OK'); const current=rev.locator('[data-testid="result-row"][data-item="1"]'); await expect(current).toHaveAttribute('data-original-status','WARN'); if(id==='TC-G8-3'||id==='TC-G8-4'){ await override(rev,current,'ALERT','abcdefghijk'); await expect.poll(async()=>(await rows(rev))[0]?.status).toBe('ALERT'); await expect(rev.locator('[data-testid="result-row"][data-item="1"]')).toHaveAttribute('data-original-status','WARN'); } if(id==='TC-G8-4'){ const c=execFileSync('docker',['compose','exec','-T','db','psql','-U','hw','-d','hw','-Atc','select count(*) from overrides where item_id=1'],{cwd:path.resolve(__dirname,'../../app'),encoding:'utf8'}).trim(); expect(Number(c)).toBe(2); } } break; }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+      106 |     case 'TC-G9-1': case 'TC-G9-2': case 'TC-G9-3': case 'TC-G9-4': case 'TC-G11-1': { const staff=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?await login(browser,'staff2'):p; let texts:string[]; if(id==='TC-G9-3') texts=['help']; else if(id==='TC-G9-4') texts=['[[ORDER:90:120]] ok 1','[[ORDER:90:120]] ok 2','[[ORDER:59:120]] warn 1']; else texts=[...lines('[[ORDER:60:120]] ok',6),...lines('[[ORDER:59:120]] warn',4)]; await submit(staff,texts); await waitRows(staff,texts.length); if(id==='TC-G9-3') await pause(true); const rev=await login(browser,'reviewer1'); if(id==='TC-G9-2'){ await rev.goto('/results'); const ok=rev.locator('[data-testid="result-row"][data-unit="U2"][data-status="OK"]').first(); await override(rev,ok,'WARN','แก้ผลเพื่อทดสอบรายงาน'); }
+      107 |       await rev.goto('/report'); const unit=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?'U2':'U1'; const rr=rev.locator(`[data-testid="report-row"][data-unit="${unit}"]`); if(id==='TC-G9-1'||id==='TC-G11-1'){await expect(rr).toHaveAttribute('data-total','10');await expect(rr).toHaveAttribute('data-n-ok','6');await expect(rr).toHaveAttribute('data-n-warn','4');await expect(rr).toHaveAttribute('data-ok-rate','60.0');await expect(rr).toHaveAttribute('data-alert','none');} if(id==='TC-G9-2'){await expect(rr).toHaveAttribute('data-n-ok','5');await expect(rr).toHaveAttribute('data-n-warn','5');await expect(rr).toHaveAttribute('data-ok-rate','50.0');await expect(rr).toHaveAttribute('data-alert','red');} if(id==='TC-G9-3'){await expect(rr).toHaveAttribute('data-ok-rate','NA');await expect(rr).toHaveAttribute('data-alert','none');await expect(rr).toHaveAttribute('data-total','1');} if(id==='TC-G9-4'){await expect(rr).toHaveAttribute('data-total','3');await expect(rr).toHaveAttribute('data-n-ok','2');await expect(rr).toHaveAttribute('data-n-warn','1');await expect(rr).toHaveAttribute('data-ok-rate','66.7');} if(id==='TC-G11-1'){const [dl]=await Promise.all([rev.waitForEvent('download'),rev.getByTestId('report-export-csv').click()]);const csv=fs.readFileSync((await dl.path())!,'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/);expect(csv[0]).toBe('date,unit,total,ok,warn,alert,invalid,error,ok_rate');const h=csv[0].split(',');const data=csv.map(x=>x.split(',')).find(x=>x[h.indexOf('unit')]==='U2')!; for(const [key,attr] of [['total','data-total'],['ok','data-n-ok'],['warn','data-n-warn'],['alert','data-n-alert'],['invalid','data-n-invalid'],['error','data-n-error'],['ok_rate','data-ok-rate']]) expect(data[h.indexOf(key)]).toBe(await rr.getAttribute(attr));} break; }
+      108 |     case 'TC-G10-1': { execFileSync('npm',['test','--','--run','tests/report.test.ts'],{cwd:path.resolve(__dirname,'../../app/web'),stdio:'pipe'}); break; }
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:105:963
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G8-4-G8-override-เพิ่มอย่างเดียว-append-only--chromium/attachments/video-5e4418ffca61d6bc283982b16f107ce271d6c22a.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G8-4-G8-override-เพิ่มอย่างเดียว-append-only--chromium/attachments/video-c08c5123b3cc426d27ded59cef043825b98d6675.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-G8-4-G8-override-เพิ่มอย่างเดียว-append-only--chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G8-4-G8-override-เพิ่มอย่างเดียว-append-only--chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-G8-4-G8-override-เพิ่มอย่างเดียว-append-only--chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-1 G9 G10 อัตราปกติ 60.0 ─────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid="report-row"][data-unit="U2"]')
+    Expected: "6"
+    Received: "0"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid="report-row"][data-unit="U2"]') with timeout 15000ms
+      - waiting for locator('[data-testid="report-row"][data-unit="U2"]')
+        34 × locator resolved to <tr data-n-ok="0" data-unit="U2" data-total="10" data-n-warn="4" data-alert="red" data-n-alert="0" data-n-error="0" data-ok-rate="0.0" data-n-invalid="6" data-testid="report-row">…</tr>
+           - unexpected value "0"
+
+
+      105 |     case 'TC-G8-1': case 'TC-G8-2': case 'TC-G8-3': case 'TC-G8-4': { await sendFinal(p,['[[ORDER:59:120]] where is it'],['WARN']); const rev=await login(browser,'reviewer1'); const row=rev.locator('[data-testid="result-row"][data-item="1"]'); const reason=id==='TC-G8-1'?'abcdefghi':'abcdefghij'; await override(rev,row,'OK',reason); if(id==='TC-G8-1') await expect(rev.getByTestId('override-error')).not.toBeEmpty(); else { await expect.poll(async()=>{const r=await rows(rev);return r[0]?.status}).toBe('OK'); const current=rev.locator('[data-testid="result-row"][data-item="1"]'); await expect(current).toHaveAttribute('data-original-status','WARN'); if(id==='TC-G8-3'||id==='TC-G8-4'){ await override(rev,current,'ALERT','abcdefghijk'); await expect.poll(async()=>(await rows(rev))[0]?.status).toBe('ALERT'); await expect(rev.locator('[data-testid="result-row"][data-item="1"]')).toHaveAttribute('data-original-status','WARN'); } if(id==='TC-G8-4'){ const c=execFileSync('docker',['compose','exec','-T','db','psql','-U','hw','-d','hw','-Atc','select count(*) from overrides where item_id=1'],{cwd:path.resolve(__dirname,'../../app'),encoding:'utf8'}).trim(); expect(Number(c)).toBe(2); } } break; }
+      106 |     case 'TC-G9-1': case 'TC-G9-2': case 'TC-G9-3': case 'TC-G9-4': case 'TC-G11-1': { const staff=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?await login(browser,'staff2'):p; let texts:string[]; if(id==='TC-G9-3') texts=['help']; else if(id==='TC-G9-4') texts=['[[ORDER:90:120]] ok 1','[[ORDER:90:120]] ok 2','[[ORDER:59:120]] warn 1']; else texts=[...lines('[[ORDER:60:120]] ok',6),...lines('[[ORDER:59:120]] warn',4)]; await submit(staff,texts); await waitRows(staff,texts.length); if(id==='TC-G9-3') await pause(true); const rev=await login(browser,'reviewer1'); if(id==='TC-G9-2'){ await rev.goto('/results'); const ok=rev.locator('[data-testid="result-row"][data-unit="U2"][data-status="OK"]').first(); await override(rev,ok,'WARN','แก้ผลเพื่อทดสอบรายงาน'); }
+    > 107 |       await rev.goto('/report'); const unit=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?'U2':'U1'; const rr=rev.locator(`[data-testid="report-row"][data-unit="${unit}"]`); if(id==='TC-G9-1'||id==='TC-G11-1'){await expect(rr).toHaveAttribute('data-total','10');await expect(rr).toHaveAttribute('data-n-ok','6');await expect(rr).toHaveAttribute('data-n-warn','4');await expect(rr).toHaveAttribute('data-ok-rate','60.0');await expect(rr).toHaveAttribute('data-alert','none');} if(id==='TC-G9-2'){await expect(rr).toHaveAttribute('data-n-ok','5');await expect(rr).toHaveAttribute('data-n-warn','5');await expect(rr).toHaveAttribute('data-ok-rate','50.0');await expect(rr).toHaveAttribute('data-alert','red');} if(id==='TC-G9-3'){await expect(rr).toHaveAttribute('data-ok-rate','NA');await expect(rr).toHaveAttribute('data-alert','none');await expect(rr).toHaveAttribute('data-total','1');} if(id==='TC-G9-4'){await expect(rr).toHaveAttribute('data-total','3');await expect(rr).toHaveAttribute('data-n-ok','2');await expect(rr).toHaveAttribute('data-n-warn','1');await expect(rr).toHaveAttribute('data-ok-rate','66.7');} if(id==='TC-G11-1'){const [dl]=await Promise.all([rev.waitForEvent('download'),rev.getByTestId('report-export-csv').click()]);const csv=fs.readFileSync((await dl.path())!,'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/);expect(csv[0]).toBe('date,unit,total,ok,warn,alert,invalid,error,ok_rate');const h=csv[0].split(',');const data=csv.map(x=>x.split(',')).find(x=>x[h.indexOf('unit')]==='U2')!; for(const [key,attr] of [['total','data-total'],['ok','data-n-ok'],['warn','data-n-warn'],['alert','data-n-alert'],['invalid','data-n-invalid'],['error','data-n-error'],['ok_rate','data-ok-rate']]) expect(data[h.indexOf(key)]).toBe(await rr.getAttribute(attr));} break; }
+          |                                                                                                                                                                                                                                                                                          ^
+      108 |     case 'TC-G10-1': { execFileSync('npm',['test','--','--run','tests/report.test.ts'],{cwd:path.resolve(__dirname,'../../app/web'),stdio:'pipe'}); break; }
+      109 |     case 'TC-G12-1': { await submit(p,['where is it']); await waitRows(p,1); const other=await login(browser,'staff2'); expect(await rows(other)).toHaveLength(0); break; }
+      110 |     case 'TC-G12-2': { const adm=await login(browser,'admin1'); await adm.goto('/submit'); expect(await adm.evaluate(async()=>{const f=new FormData();f.append('lines','where is it');return (await fetch('/api/submit',{method:'POST',body:f})).status})).toBe(403); expect(await adm.evaluate(async()=> (await fetch('/api/items/1/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'WARN',reason:'admin cannot edit'})})).status)).toBe(403); break; }
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:107:282
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/attachments/video-7205f1ae7f74c628f94b9bafdd4a18d702ba19f2.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/attachments/video-60048dd61c634c9f655a1bdc13e13db0f3c6ee80.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/attachments/video-227c11c46e92ce71ae1a2c5bb088fdbf27f30603.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-2 G9 G10 แก้ผลแล้วเปลี่ยนอัตรา ──────────────────────
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-testid="result-row"][data-unit="U2"][data-status="OK"]').first().getByTestId('override-open')
+
+
+      43 | }
+      44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }
+    > 45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }
+         |                                                                                                                                             ^
+      46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];
+      47 | const cases = [...plan.matchAll(/^\| (TC-[A-Z0-9-]+) \| ([^|]+) \|/gm)].map(m => [m[1], m[2].trim()] as const);
+      48 |
+        at override (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:45:141)
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:106:720
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/attachments/video-0f57dfb76554f93397fda6bf8b7fea9e12e8cc08.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/attachments/video-49debaf982967c2f9ce3752a9f6a0e40d7360c6c.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/attachments/video-031d8854c91e1b277885112ae847a92b11d3f8f5.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-4 G9 ปัดครึ่งขึ้น 1 ตำแหน่ง ─────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid="report-row"][data-unit="U1"]')
+    Expected: "2"
+    Received: "0"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid="report-row"][data-unit="U1"]') with timeout 15000ms
+      - waiting for locator('[data-testid="report-row"][data-unit="U1"]')
+        34 × locator resolved to <tr data-n-ok="0" data-unit="U1" data-total="3" data-n-warn="1" data-alert="red" data-n-alert="0" data-n-error="0" data-ok-rate="0.0" data-n-invalid="2" data-testid="report-row">…</tr>
+           - unexpected value "0"
+
+
+      105 |     case 'TC-G8-1': case 'TC-G8-2': case 'TC-G8-3': case 'TC-G8-4': { await sendFinal(p,['[[ORDER:59:120]] where is it'],['WARN']); const rev=await login(browser,'reviewer1'); const row=rev.locator('[data-testid="result-row"][data-item="1"]'); const reason=id==='TC-G8-1'?'abcdefghi':'abcdefghij'; await override(rev,row,'OK',reason); if(id==='TC-G8-1') await expect(rev.getByTestId('override-error')).not.toBeEmpty(); else { await expect.poll(async()=>{const r=await rows(rev);return r[0]?.status}).toBe('OK'); const current=rev.locator('[data-testid="result-row"][data-item="1"]'); await expect(current).toHaveAttribute('data-original-status','WARN'); if(id==='TC-G8-3'||id==='TC-G8-4'){ await override(rev,current,'ALERT','abcdefghijk'); await expect.poll(async()=>(await rows(rev))[0]?.status).toBe('ALERT'); await expect(rev.locator('[data-testid="result-row"][data-item="1"]')).toHaveAttribute('data-original-status','WARN'); } if(id==='TC-G8-4'){ const c=execFileSync('docker',['compose','exec','-T','db','psql','-U','hw','-d','hw','-Atc','select count(*) from overrides where item_id=1'],{cwd:path.resolve(__dirname,'../../app'),encoding:'utf8'}).trim(); expect(Number(c)).toBe(2); } } break; }
+      106 |     case 'TC-G9-1': case 'TC-G9-2': case 'TC-G9-3': case 'TC-G9-4': case 'TC-G11-1': { const staff=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?await login(browser,'staff2'):p; let texts:string[]; if(id==='TC-G9-3') texts=['help']; else if(id==='TC-G9-4') texts=['[[ORDER:90:120]] ok 1','[[ORDER:90:120]] ok 2','[[ORDER:59:120]] warn 1']; else texts=[...lines('[[ORDER:60:120]] ok',6),...lines('[[ORDER:59:120]] warn',4)]; await submit(staff,texts); await waitRows(staff,texts.length); if(id==='TC-G9-3') await pause(true); const rev=await login(browser,'reviewer1'); if(id==='TC-G9-2'){ await rev.goto('/results'); const ok=rev.locator('[data-testid="result-row"][data-unit="U2"][data-status="OK"]').first(); await override(rev,ok,'WARN','แก้ผลเพื่อทดสอบรายงาน'); }
+    > 107 |       await rev.goto('/report'); const unit=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?'U2':'U1'; const rr=rev.locator(`[data-testid="report-row"][data-unit="${unit}"]`); if(id==='TC-G9-1'||id==='TC-G11-1'){await expect(rr).toHaveAttribute('data-total','10');await expect(rr).toHaveAttribute('data-n-ok','6');await expect(rr).toHaveAttribute('data-n-warn','4');await expect(rr).toHaveAttribute('data-ok-rate','60.0');await expect(rr).toHaveAttribute('data-alert','none');} if(id==='TC-G9-2'){await expect(rr).toHaveAttribute('data-n-ok','5');await expect(rr).toHaveAttribute('data-n-warn','5');await expect(rr).toHaveAttribute('data-ok-rate','50.0');await expect(rr).toHaveAttribute('data-alert','red');} if(id==='TC-G9-3'){await expect(rr).toHaveAttribute('data-ok-rate','NA');await expect(rr).toHaveAttribute('data-alert','none');await expect(rr).toHaveAttribute('data-total','1');} if(id==='TC-G9-4'){await expect(rr).toHaveAttribute('data-total','3');await expect(rr).toHaveAttribute('data-n-ok','2');await expect(rr).toHaveAttribute('data-n-warn','1');await expect(rr).toHaveAttribute('data-ok-rate','66.7');} if(id==='TC-G11-1'){const [dl]=await Promise.all([rev.waitForEvent('download'),rev.getByTestId('report-export-csv').click()]);const csv=fs.readFileSync((await dl.path())!,'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/);expect(csv[0]).toBe('date,unit,total,ok,warn,alert,invalid,error,ok_rate');const h=csv[0].split(',');const data=csv.map(x=>x.split(',')).find(x=>x[h.indexOf('unit')]==='U2')!; for(const [key,attr] of [['total','data-total'],['ok','data-n-ok'],['warn','data-n-warn'],['alert','data-n-alert'],['invalid','data-n-invalid'],['error','data-n-error'],['ok_rate','data-ok-rate']]) expect(data[h.indexOf(key)]).toBe(await rr.getAttribute(attr));} break; }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^
+      108 |     case 'TC-G10-1': { execFileSync('npm',['test','--','--run','tests/report.test.ts'],{cwd:path.resolve(__dirname,'../../app/web'),stdio:'pipe'}); break; }
+      109 |     case 'TC-G12-1': { await submit(p,['where is it']); await waitRows(p,1); const other=await login(browser,'staff2'); expect(await rows(other)).toHaveLength(0); break; }
+      110 |     case 'TC-G12-2': { const adm=await login(browser,'admin1'); await adm.goto('/submit'); expect(await adm.evaluate(async()=>{const f=new FormData();f.append('lines','where is it');return (await fetch('/api/submit',{method:'POST',body:f})).status})).toBe(403); expect(await adm.evaluate(async()=> (await fetch('/api/items/1/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'WARN',reason:'admin cannot edit'})})).status)).toBe(403); break; }
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:107:978
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-1-ตำแหน่ง-chromium/attachments/video-0d5c6f6c48f30c905100a6d911f15d26bcab2c7f.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-1-ตำแหน่ง-chromium/attachments/video-56dc79e3f76c2c44c35b4438f06fe510f1231f9a.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-1-ตำแหน่ง-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-1-ตำแหน่ง-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-1-ตำแหน่ง-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › e2e/tc.spec.ts:49:34 › TC-G11-1 G11 CSV ──────────────────────────────────────────
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-testid="report-row"][data-unit="U2"]')
+    Expected: "6"
+    Received: "0"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-testid="report-row"][data-unit="U2"]') with timeout 15000ms
+      - waiting for locator('[data-testid="report-row"][data-unit="U2"]')
+        34 × locator resolved to <tr data-n-ok="0" data-unit="U2" data-total="10" data-n-warn="4" data-alert="red" data-n-alert="0" data-n-error="0" data-ok-rate="0.0" data-n-invalid="6" data-testid="report-row">…</tr>
+           - unexpected value "0"
+
+
+      105 |     case 'TC-G8-1': case 'TC-G8-2': case 'TC-G8-3': case 'TC-G8-4': { await sendFinal(p,['[[ORDER:59:120]] where is it'],['WARN']); const rev=await login(browser,'reviewer1'); const row=rev.locator('[data-testid="result-row"][data-item="1"]'); const reason=id==='TC-G8-1'?'abcdefghi':'abcdefghij'; await override(rev,row,'OK',reason); if(id==='TC-G8-1') await expect(rev.getByTestId('override-error')).not.toBeEmpty(); else { await expect.poll(async()=>{const r=await rows(rev);return r[0]?.status}).toBe('OK'); const current=rev.locator('[data-testid="result-row"][data-item="1"]'); await expect(current).toHaveAttribute('data-original-status','WARN'); if(id==='TC-G8-3'||id==='TC-G8-4'){ await override(rev,current,'ALERT','abcdefghijk'); await expect.poll(async()=>(await rows(rev))[0]?.status).toBe('ALERT'); await expect(rev.locator('[data-testid="result-row"][data-item="1"]')).toHaveAttribute('data-original-status','WARN'); } if(id==='TC-G8-4'){ const c=execFileSync('docker',['compose','exec','-T','db','psql','-U','hw','-d','hw','-Atc','select count(*) from overrides where item_id=1'],{cwd:path.resolve(__dirname,'../../app'),encoding:'utf8'}).trim(); expect(Number(c)).toBe(2); } } break; }
+      106 |     case 'TC-G9-1': case 'TC-G9-2': case 'TC-G9-3': case 'TC-G9-4': case 'TC-G11-1': { const staff=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?await login(browser,'staff2'):p; let texts:string[]; if(id==='TC-G9-3') texts=['help']; else if(id==='TC-G9-4') texts=['[[ORDER:90:120]] ok 1','[[ORDER:90:120]] ok 2','[[ORDER:59:120]] warn 1']; else texts=[...lines('[[ORDER:60:120]] ok',6),...lines('[[ORDER:59:120]] warn',4)]; await submit(staff,texts); await waitRows(staff,texts.length); if(id==='TC-G9-3') await pause(true); const rev=await login(browser,'reviewer1'); if(id==='TC-G9-2'){ await rev.goto('/results'); const ok=rev.locator('[data-testid="result-row"][data-unit="U2"][data-status="OK"]').first(); await override(rev,ok,'WARN','แก้ผลเพื่อทดสอบรายงาน'); }
+    > 107 |       await rev.goto('/report'); const unit=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?'U2':'U1'; const rr=rev.locator(`[data-testid="report-row"][data-unit="${unit}"]`); if(id==='TC-G9-1'||id==='TC-G11-1'){await expect(rr).toHaveAttribute('data-total','10');await expect(rr).toHaveAttribute('data-n-ok','6');await expect(rr).toHaveAttribute('data-n-warn','4');await expect(rr).toHaveAttribute('data-ok-rate','60.0');await expect(rr).toHaveAttribute('data-alert','none');} if(id==='TC-G9-2'){await expect(rr).toHaveAttribute('data-n-ok','5');await expect(rr).toHaveAttribute('data-n-warn','5');await expect(rr).toHaveAttribute('data-ok-rate','50.0');await expect(rr).toHaveAttribute('data-alert','red');} if(id==='TC-G9-3'){await expect(rr).toHaveAttribute('data-ok-rate','NA');await expect(rr).toHaveAttribute('data-alert','none');await expect(rr).toHaveAttribute('data-total','1');} if(id==='TC-G9-4'){await expect(rr).toHaveAttribute('data-total','3');await expect(rr).toHaveAttribute('data-n-ok','2');await expect(rr).toHaveAttribute('data-n-warn','1');await expect(rr).toHaveAttribute('data-ok-rate','66.7');} if(id==='TC-G11-1'){const [dl]=await Promise.all([rev.waitForEvent('download'),rev.getByTestId('report-export-csv').click()]);const csv=fs.readFileSync((await dl.path())!,'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/);expect(csv[0]).toBe('date,unit,total,ok,warn,alert,invalid,error,ok_rate');const h=csv[0].split(',');const data=csv.map(x=>x.split(',')).find(x=>x[h.indexOf('unit')]==='U2')!; for(const [key,attr] of [['total','data-total'],['ok','data-n-ok'],['warn','data-n-warn'],['alert','data-n-alert'],['invalid','data-n-invalid'],['error','data-n-error'],['ok_rate','data-ok-rate']]) expect(data[h.indexOf(key)]).toBe(await rr.getAttribute(attr));} break; }
+          |                                                                                                                                                                                                                                                                                          ^
+      108 |     case 'TC-G10-1': { execFileSync('npm',['test','--','--run','tests/report.test.ts'],{cwd:path.resolve(__dirname,'../../app/web'),stdio:'pipe'}); break; }
+      109 |     case 'TC-G12-1': { await submit(p,['where is it']); await waitRows(p,1); const other=await login(browser,'staff2'); expect(await rows(other)).toHaveLength(0); break; }
+      110 |     case 'TC-G12-2': { const adm=await login(browser,'admin1'); await adm.goto('/submit'); expect(await adm.evaluate(async()=>{const f=new FormData();f.append('lines','where is it');return (await fetch('/api/submit',{method:'POST',body:f})).status})).toBe(403); expect(await adm.evaluate(async()=> (await fetch('/api/items/1/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'WARN',reason:'admin cannot edit'})})).status)).toBe(403); break; }
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:107:282
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G11-1-G11-CSV-chromium/attachments/video-438060a8c9b570e38f6de5bd43363b865a6e8c85.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G11-1-G11-CSV-chromium/attachments/video-102e5ee03e63a3b45ec1b160bb570f6dd6a96e2f.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G11-1-G11-CSV-chromium/attachments/video-bf725aa822305cbb6f06235e71b31b663106ccac.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-G11-1-G11-CSV-chromium/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G11-1-G11-CSV-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-G11-1-G11-CSV-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-5 G12 ไม่ล็อกอินเรียก API/หน้า ─────────────────────
+
+    Error: expect(received).toContain(expected) // indexOf
+
+    Expected value: 200
+    Received array: [302, 303, 401, 403]
+
+      111 |     case 'TC-G12-3': { const res=await p.goto('/telemetry'); expect(res?.status()===403||new URL(p.url()).pathname.startsWith('/login')).toBeTruthy(); break; }
+      112 |     case 'TC-G12-4': { await submit(p,['where is it']);const s2=await login(browser,'staff2');await submit(s2,['where is it']);await waitRows(s2,1);const rev=await login(browser,'reviewer1');const got=await rows(rev);expect(got.map(x=>x.unit).sort()).toEqual(['U1','U2']);break; }
+    > 113 |     case 'TC-G12-5': { const anon=await request.get(`${BASE}/results`);expect([302,303,401,403]).toContain(anon.status());const post=await request.post(`${BASE}/api/submit`,{data:{lines:['where is it'],urgent:false}});expect([401,403]).toContain(post.status());break; }
+          |                                                                                                  ^
+      114 |     case 'TC-G12-6': { await submit(p,['where is it']);const got=await waitRows(p,1);await p.goto('/results');await expect(p.getByTestId('override-open')).toHaveCount(0);const over=await p.request.post(`${BASE}/api/items/${got[0].id}/override`,{data:{status:'WARN',reason:'staff forbidden'}});expect([401,403]).toContain(over.status());const res=await p.goto('/report');expect(res?.status()===403||new URL(p.url()).pathname.startsWith('/login')).toBeTruthy();break; }
+      115 |     case 'TC-LB-1': { await submit(p,Array(30).fill(fixture('plain-order.txt')));await waitRows(p,30);const adm=await login(browser,'admin1');await adm.goto('/telemetry');const us=await adm.getByTestId('upstream-row').evaluateAll(es=>es.map(e=>(e as HTMLElement).dataset));expect(us.filter(x=>Number(x.count)>0)).toHaveLength(2);break; }
+      116 |     case 'TC-LB-2': { test.skip(process.env.SKIP_DOCKER==='1','SKIP_DOCKER=1');const app=path.resolve(__dirname,'../../app');execFileSync('docker',['compose','stop','mock-ai-1'],{cwd:app});try{await p.waitForTimeout(10000);await submit(p,Array(20).fill(fixture('plain-order.txt')));const got=await waitRows(p,20,120000);expect(got.filter(x=>x.status==='ERROR')).toHaveLength(0);}finally{execFileSync('docker',['compose','start','mock-ai-1'],{cwd:app});}break; }
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:113:98
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G12-5-G12-ไม่ล็อกอินเรียก-API-หน้า-chromium/attachments/video-79a47600826cce35a4abf7d953215d4252a71694.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-G12-5-G12-ไม่ล็อกอินเรียก-API-หน้า-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-G12-5-G12-ไม่ล็อกอินเรียก-API-หน้า-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-G12-5-G12-ไม่ล็อกอินเรียก-API-หน้า-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › e2e/tc.spec.ts:49:34 › TC-FR09-1 /telemetry ของ admin1 ───────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('upstream-row')
+    Expected: 2
+    Received: 1
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('upstream-row') with timeout 15000ms
+      - waiting for getByTestId('upstream-row')
+        34 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      117 |     case 'TC-FR01-1': {const ck=(await p.context().cookies()).find(x=>x.name==='supporttriage_session'||x.name.includes('session'));expect(ck?.httpOnly).toBeTruthy();break;}
+      118 |     case 'TC-FR01-2': {const q=await login(browser,'staff1','wrong-password');await expect(q.getByTestId('login-error')).not.toBeEmpty();expect((await q.context().cookies()).some(x=>x.name.includes('session'))).toBeFalsy();break;}
+    > 119 |     case 'TC-FR09-1': {await submit(p,Array(30).fill(fixture('plain-order.txt')));await waitRows(p,30);const adm=await login(browser,'admin1');await adm.goto('/telemetry');await expect(adm.getByTestId('telemetry-pending')).toBeVisible();await expect(adm.getByTestId('upstream-row')).toHaveCount(2);await expect(adm.locator('body')).not.toContainText('where is it');break;}
+          |                                                                                                                                                                                                                                                                                            ^
+      120 |     case 'TC-FR11-1': {const health=await request.get(`${BASE}/api/health`);expect(health.status()).toBe(200);expect(await health.json()).toEqual({status:'ok'});for(const route of ['/login','/submit','/results','/report','/telemetry']){await p.goto(route);await expect(p.getByTestId('build-stamp')).toBeVisible();const txt=await p.getByTestId('build-stamp').textContent();expect(txt).toMatch(/\S+/);}break;}
+      121 |     case 'TC-FR06-1': {for(let b=0;b<10;b++){expect((await submit(p,lines(`order batch${b}`,30))).status).toBe(201);await expect.poll(async()=>(await rows(p)).filter(x=>FINAL.includes(x.status||'')).length,{timeout:60000}).toBe((b+1)*30);}const got=await rows(p);expect(got).toHaveLength(300);for(const k of ['item','unit','urgent','status','originalStatus','seq','attempts','upstream','requestId'])expect(got[0]).toHaveProperty(k);expect(Number(got[0].id)).toBeGreaterThan(Number(got[1].id));break;}
+      122 |     case 'TC-NFR-4': {const start=Date.now();await submit(p,Array(30).fill(fixture('plain-order.txt')));await waitRows(p,30,60000);expect(Date.now()-start).toBeLessThan(60000);break;}
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:119:284
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/attachments/video-6ac1b6f1484ba59f4413aaff30f74b78c031b255.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/attachments/video-d11a964f56a2e675864a4eb183d8d54a10a6e93f.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › e2e/tc.spec.ts:49:34 › TC-ML-1 split และ train-config ทำซ้ำได้ ──────────────────
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      122 |     case 'TC-NFR-4': {const start=Date.now();await submit(p,Array(30).fill(fixture('plain-order.txt')));await waitRows(p,30,60000);expect(Date.now()-start).toBeLessThan(60000);break;}
+      123 |     case 'TC-BUG-1': {const base=process.env.BUG_BASE_URL;if(!base)test.skip(true,'BUG_BASE_URL not configured for BUG_MODE=1 instance');else{await reset(base);const q=await login(browser,'staff1',PASS,base);const sample=[['[[REFUND:74:120]] refund please','WARN'],['[[REFUND:75:120]] refund please','ALERT'],['[[ORDER:59:120]] where is it','WARN'],['help','INVALID'] ] as const;let wrong=0;for(const [text,want] of sample){await submit(q,[text]);const got=await waitRows(q,1);if(got[0]?.status!==want)wrong++;}expect(wrong).toBeGreaterThanOrEqual(3);}break;}
+    > 124 |     case 'TC-ML-1': {const results=path.resolve(__dirname,'../../results/train');const manifest=path.join(results,'train-config.json');expect(fs.existsSync(manifest)).toBeTruthy();const cfg=JSON.parse(fs.readFileSync(manifest,'utf8'));expect(cfg.seed).toBe(1313586036);expect(cfg).toMatchObject({train:8000,val:800});break;}
+          |                                                                                                                                                                        ^
+      125 |     case 'TC-ML-2': {test.skip(true,'GPU benchmark artifact check is separate from mock E2E and no rented-GPU artifact is present in results/serving');break;}
+      126 |     default: throw new Error(`No implementation for ${id}`);
+      127 |   }
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:124:168
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-ML-1-split-และ-train-config-ทำซ้ำได้-chromium/attachments/video-2eae4dd54b15fcbb1a9fd1252d66085c082d02be.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-ML-1-split-และ-train-config-ทำซ้ำได้-chromium/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-ML-1-split-และ-train-config-ทำซ้ำได้-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-ML-1-split-และ-train-config-ทำซ้ำได้-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10 failed
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-SSE-1 SSE reply-draft สตรีมทีละ chunk ───────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-OUT-1 Outbox เก็บข้อความเต็มและ item_no ─────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-4 G8 override เพิ่มอย่างเดียว (append-only) ──────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-1 G9 G10 อัตราปกติ 60.0 ──────────────────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-2 G9 G10 แก้ผลแล้วเปลี่ยนอัตรา ───────────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-4 G9 ปัดครึ่งขึ้น 1 ตำแหน่ง ──────────────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-G11-1 G11 CSV ───────────────────────────────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-5 G12 ไม่ล็อกอินเรียก API/หน้า ──────────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-FR09-1 /telemetry ของ admin1 ────────────────────────────
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-ML-1 split และ train-config ทำซ้ำได้ ────────────────────
+  2 skipped
+  59 passed (8.2m)
+exit 1

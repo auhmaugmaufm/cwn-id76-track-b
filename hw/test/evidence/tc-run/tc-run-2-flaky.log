@@ -1,0 +1,130 @@
+npm notice run npx
+npm notice run 'playwright' test --config playwright.tc.config.ts
+
+Running 71 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-1 R1 REFUND conf 74 (2.5s)
+  ✓   2 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-2 R1 REFUND conf 75 (2.4s)
+  ✓   3 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-3 R1 REFUND conf 76 (2.4s)
+  ✓   4 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-4 R1 CANCEL conf 75 (2.4s)
+  ✓   5 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-5 R1 PAYMENT conf 75 (2.4s)
+  ✓   6 [chromium] › e2e/tc.spec.ts:49:34 › TC-R1-6 R1 หมวดเงิน conf 60 ใช้ R1 ไม่ใช่ R2 (2.4s)
+  ✓   7 [chromium] › e2e/tc.spec.ts:49:34 › TC-R2-1 R2 ORDER conf 59 (2.5s)
+  ✓   8 [chromium] › e2e/tc.spec.ts:49:34 › TC-R2-2 R2 ORDER conf 60 (2.4s)
+  ✓   9 [chromium] › e2e/tc.spec.ts:49:34 › TC-R2-3 R2 ORDER conf 61 (2.4s)
+  ✓  10 [chromium] › e2e/tc.spec.ts:49:34 › TC-R3-1 R3 reply_len 19 (807ms)
+  ✓  11 [chromium] › e2e/tc.spec.ts:49:34 › TC-R3-2 R3 reply_len 20 (797ms)
+  ✓  12 [chromium] › e2e/tc.spec.ts:49:34 › TC-R3-3 R3 reply_len 21 (1.4s)
+  ✓  13 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-1 R4 L=4 (2.4s)
+  ✓  14 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-2 R4 L=5 (2.4s)
+  ✓  15 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-3 R4 L=6 (2.4s)
+  ✓  16 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-4 R4 หมวดนอกรายการ BILLING (2.5s)
+  ✓  17 [chromium] › e2e/tc.spec.ts:49:34 › TC-R4-5 R4 ตัดช่องว่างหัวท้ายก่อนนับ L (L=5) (2.5s)
+  ✓  18 [chromium] › e2e/tc.spec.ts:49:34 › TC-PRI-1 G7 R1+R3 → ALERT (800ms)
+  ✓  19 [chromium] › e2e/tc.spec.ts:49:34 › TC-PRI-2 G7 R4+R1 → INVALID (2.4s)
+  ✓  20 [chromium] › e2e/tc.spec.ts:49:34 › TC-SSE-1 SSE reply-draft สตรีมทีละ chunk (4.8s)
+  ✓  21 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-1 G1 ชุดว่าง 0 บรรทัด (348ms)
+  ✓  22 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-2 G1 ชุด 30 บรรทัด (5.8s)
+  ✓  23 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-3 G1 ชุด 31 บรรทัด (381ms)
+  ✓  24 [chromium] › e2e/tc.spec.ts:49:34 › TC-G1-4 G1 ชุด 29 บรรทัด (5.8s)
+  ✓  25 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-1 G2 ข้อความ 500 ตัว (2.5s)
+  ✓  26 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-2 G2 ข้อความ 501 ตัวในชุดเดียวกับข้อความถูก 2 บรรทัด (366ms)
+  ✓  27 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-3 G2 บรรทัดว่างแทรก (332ms)
+  ✓  28 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-4 G2 ส่วนนำไม่นับในเพดาน 500 (2.4s)
+  ✓  29 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-5 G2 อักษรไทย 500/501 code point (2.4s)
+  ✓  30 [chromium] › e2e/tc.spec.ts:49:34 › TC-G2-6 G2 ข้อความ 1 ตัวอักษร (2.4s)
+  ✓  31 [chromium] › e2e/tc.spec.ts:49:34 › TC-G3-1 G3 ด่วน 4 บรรทัด (2.5s)
+  ✓  32 [chromium] › e2e/tc.spec.ts:49:34 › TC-G3-2 G3 ด่วน 5 บรรทัด (2.5s)
+  ✓  33 [chromium] › e2e/tc.spec.ts:49:34 › TC-G3-3 G3 ด่วน 6 บรรทัด (373ms)
+  ✓  34 [chromium] › e2e/tc.spec.ts:49:34 › TC-OUT-1 Outbox เก็บข้อความเต็มและ item_no (2.5s)
+  ✓  35 [chromium] › e2e/tc.spec.ts:49:34 › TC-G4-1 G4 ลำดับ 4:1 (3.8s)
+  ✓  36 [chromium] › e2e/tc.spec.ts:49:34 › TC-G4-2 G4 ไม่มีปกติรอ (2.5s)
+  ✓  37 [chromium] › e2e/tc.spec.ts:49:34 › TC-G5-1 G5 ลองซ้ำ 3 ครั้ง (4.5s)
+  ✓  38 [chromium] › e2e/tc.spec.ts:49:34 › TC-G5-2 G5 JSON ผิดรูป → ERROR ทันที ไม่ลองซ้ำ (461ms)
+  ✓  39 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-1 G6 คิวปกติ P=199 (742ms)
+  ✓  40 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-2 G6 P+n=200 (885ms)
+  ✓  41 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-3 G6 P+n=201 (898ms)
+  ✓  42 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-4 G6 ด่วนไม่นับ (955ms)
+  ✓  43 [chromium] › e2e/tc.spec.ts:49:34 › TC-G6-5 G6 Retry-After 120/180 (950ms)
+  ✓  44 [chromium] › e2e/tc.spec.ts:49:34 › TC-G7-1 G7 ลำดับสถานะ (2.5s)
+  ✓  45 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-1 G8 เหตุผล 9 ตัว (2.7s)
+  ✓  46 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-2 G8 เหตุผล 10 ตัว (2.8s)
+  ✓  47 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-3 G8 เหตุผล 11 ตัว (3.0s)
+  ✓  48 [chromium] › e2e/tc.spec.ts:49:34 › TC-G8-4 G8 override เพิ่มอย่างเดียว (append-only) (3.3s)
+  ✓  49 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-1 G9 G10 อัตราปกติ 60.0 (3.0s)
+  ✓  50 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-2 G9 G10 แก้ผลแล้วเปลี่ยนอัตรา (3.2s)
+  ✓  51 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-3 G9 NA และไม่นับ QUEUED (2.7s)
+  ✓  52 [chromium] › e2e/tc.spec.ts:49:34 › TC-G9-4 G9 ปัดครึ่งขึ้น 1 ตำแหน่ง (2.7s)
+  ✓  53 [chromium] › e2e/tc.spec.ts:49:34 › TC-G10-1 G10 unit test okRate() ค่าขอบ (1.8s)
+  ✓  54 [chromium] › e2e/tc.spec.ts:49:34 › TC-G11-1 G11 CSV (3.1s)
+  ✓  55 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-1 G12 ทีมอื่นไม่เห็น (2.6s)
+  ✓  56 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-2 G12 admin1 ส่ง/แก้ไม่ได้ (481ms)
+  ✓  57 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-3 G12 staff1 เปิด /telemetry ไม่ได้ (250ms)
+  ✓  58 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-4 G12 reviewer1 เห็นทุกทีม (3.0s)
+  ✓  59 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-5 G12 ไม่ล็อกอินเรียก API/หน้า (262ms)
+  ✓  60 [chromium] › e2e/tc.spec.ts:49:34 › TC-G12-6 G12 ผู้ส่งงานแก้ผลไม่ได้ / ดู /report ไม่ได้ (2.4s)
+  ✓  61 [chromium] › e2e/tc.spec.ts:49:34 › TC-LB-1 V15 กระจายโหลด 2 mock (5.9s)
+ Container app-mock-ai-1-1 Stopping 
+ Container app-mock-ai-1-1 Stopped 
+ Container app-mock-ai-1-1 Starting 
+ Container app-mock-ai-1-1 Started 
+  ✓  62 [chromium] › e2e/tc.spec.ts:49:34 › TC-LB-2 V16 failover mock-ai-1 (16.4s)
+  ✓  63 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR01-1 เข้าสู่ระบบสำเร็จและ cookie HttpOnly (244ms)
+  ✓  64 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR01-2 เข้าสู่ระบบด้วยรหัสผิด (489ms)
+  ✘  65 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR09-1 /telemetry ของ admin1 (22.9s)
+  ✓  66 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR11-1 build-stamp และ health (379ms)
+  ✓  67 [chromium] › e2e/tc.spec.ts:49:34 › TC-FR06-1 /results ≥ 300 แถว ไม่แบ่งหน้า ใหม่อยู่บน (49.0s)
+  ✓  68 [chromium] › e2e/tc.spec.ts:49:34 › TC-NFR-4 30 ข้อความได้สถานะสุดท้ายใน 60 วินาที (5.8s)
+  -  69 [chromium] › e2e/tc.spec.ts:49:34 › TC-BUG-1 BUG_MODE=1 ทำให้ค่าขอบผิด
+  ✓  70 [chromium] › e2e/tc.spec.ts:49:34 › TC-ML-1 split และ train-config ทำซ้ำได้ (225ms)
+  -  71 [chromium] › e2e/tc.spec.ts:49:34 › TC-ML-2 Serving และ SLO (ขั้น GPU แยกจากชุด mock)
+
+
+  1) [chromium] › e2e/tc.spec.ts:49:34 › TC-FR09-1 /telemetry ของ admin1 ───────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('upstream-row')
+    Expected: 2
+    Received: 1
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('upstream-row') with timeout 15000ms
+      - waiting for getByTestId('upstream-row')
+        34 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      117 |     case 'TC-FR01-1': {const ck=(await p.context().cookies()).find(x=>x.name==='supporttriage_session'||x.name.includes('session'));expect(ck?.httpOnly).toBeTruthy();break;}
+      118 |     case 'TC-FR01-2': {const q=await login(browser,'staff1','wrong-password');await expect(q.getByTestId('login-error')).not.toBeEmpty();expect((await q.context().cookies()).some(x=>x.name.includes('session'))).toBeFalsy();break;}
+    > 119 |     case 'TC-FR09-1': {await submit(p,Array(30).fill(fixture('plain-order.txt')));await waitRows(p,30);const adm=await login(browser,'admin1');await adm.goto('/telemetry');await expect(adm.getByTestId('telemetry-pending')).toBeVisible();await expect(adm.getByTestId('upstream-row')).toHaveCount(2);await expect(adm.locator('body')).not.toContainText('where is it');break;}
+          |                                                                                                                                                                                                                                                                                            ^
+      120 |     case 'TC-FR11-1': {const health=await request.get(`${BASE}/api/health`);expect(health.status()).toBe(200);expect(await health.json()).toEqual({status:'ok'});for(const route of ['/login','/submit','/results','/report','/telemetry']){await p.goto(route);await expect(p.getByTestId('build-stamp')).toBeVisible();const txt=await p.getByTestId('build-stamp').textContent();expect(txt).toMatch(/\S+/);}break;}
+      121 |     case 'TC-FR06-1': {for(let b=0;b<10;b++){expect((await submit(p,lines(`order batch${b}`,30))).status).toBe(201);await expect.poll(async()=>(await rows(p)).filter(x=>FINAL.includes(x.status||'')).length,{timeout:60000}).toBe((b+1)*30);}const got=await rows(p);expect(got).toHaveLength(300);for(const k of ['item','unit','urgent','status','originalStatus','seq','attempts','upstream','requestId'])expect(got[0]).toHaveProperty(k);expect(Number(got[0].id)).toBeGreaterThan(Number(got[1].id));break;}
+      122 |     case 'TC-NFR-4': {const start=Date.now();await submit(p,Array(30).fill(fixture('plain-order.txt')));await waitRows(p,30,60000);expect(Date.now()-start).toBeLessThan(60000);break;}
+        at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:119:284
+
+    attachment #1: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/attachments/video-3839733491724aa5028982fbd92556474090ff34.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/attachments/video-f5b37a73dee1124432a8cda2a495803a9c5c3403.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/tc/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e/tc.spec.ts:49:34 › TC-FR09-1 /telemetry ของ admin1 ────────────────────────────
+  2 skipped
+  68 passed (3.9m)
+exit 1

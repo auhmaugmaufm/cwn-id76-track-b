@@ -1,0 +1,3294 @@
+{
+  "config": {
+    "argv": [
+      "/Users/supitchak/.nvm/versions/node/v24.21.0/bin/node",
+      "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "playwright.tc.config.ts",
+      "--output",
+      "test-results-bug",
+      "--reporter=json"
+    ],
+    "configFile": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/playwright.tc.config.ts",
+    "rootDir": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/tc.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e",
+        "snapshotDir": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e",
+        "testIgnore": [],
+        "testMatch": "**/tc.spec.ts",
+        "timeout": 180000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3430",
+          "viewport": {
+            "width": 960,
+            "height": 720
+          },
+          "video": "on",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tc.spec.ts",
+      "file": "tc.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 REFUND conf 74",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:14.326Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-1-R1-REFUND-conf-74-chromium/attachments/video-9b823df4d23a00faa5907352d2156b984294aa1e.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-00d825f39c33b4ad07b9",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R1-2 R1 REFUND conf 75",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2470,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56",
+                    "location": {
+                      "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                      "column": 309,
+                      "line": 44
+                    },
+                    "snippet": "  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                        "column": 309,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n\n  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:17.246Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-2-R1-REFUND-conf-75-chromium/attachments/video-3eeefabdacd18a94fe9118b1183a53a5ee06c3a4.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-2-R1-REFUND-conf-75-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-2-R1-REFUND-conf-75-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                    "column": 309,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-60e4221e37dafb69688b",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R1-3 R1 REFUND conf 76",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2604,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:19.929Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-3-R1-REFUND-conf-76-chromium/attachments/video-db431950787083d2831bb243969f521b47c6cd19.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-d0e611696adaf2c01f65",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R1-4 R1 CANCEL conf 75",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2507,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56",
+                    "location": {
+                      "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                      "column": 309,
+                      "line": 44
+                    },
+                    "snippet": "  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                        "column": 309,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n\n  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:22.605Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-4-R1-CANCEL-conf-75-chromium/attachments/video-fea64c1ca6afc078d83b07eb27e793d1ec29c09a.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-4-R1-CANCEL-conf-75-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-4-R1-CANCEL-conf-75-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                    "column": 309,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-06d901fad715c80a2895",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R1-5 R1 PAYMENT conf 75",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2594,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56",
+                    "location": {
+                      "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                      "column": 309,
+                      "line": 44
+                    },
+                    "snippet": "  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                        "column": 309,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"ALERT\"\u001b[39m\nReceived: \u001b[31m\"WARN\"\u001b[39m\n\n  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:25.324Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-5-R1-PAYMENT-conf-75-chromium/attachments/video-1bca80e0efee7bdf878145071c19d17345f17c91.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-5-R1-PAYMENT-conf-75-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-5-R1-PAYMENT-conf-75-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                    "column": 309,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-cbba6cf44432403a1d1c",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R1-6 R1 หมวดเงิน conf 60 ใช้ R1 ไม่ใช่ R2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2489,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:28.218Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R1-6-R1-หมวดเงิน-conf-60-ใช้-R1-ไม่ใช่-R2-chromium/attachments/video-8020df09044375a8ebb6bc1a6a4a11fc899f401f.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-7d09c5eca5b40af0a82f",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R2-1 R2 ORDER conf 59",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2455,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:30.790Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R2-1-R2-ORDER-conf-59-chromium/attachments/video-a8311d22e7fc2c494e7233f99b398edd3de8c4c6.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-8194ef7c7e0bc7f70311",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R2-2 R2 ORDER conf 60",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2469,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:33.246Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R2-2-R2-ORDER-conf-60-chromium/attachments/video-844d80456b9cc53dc0a697ec29886558c6d3c170.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-b8708744f8111840d469",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R2-3 R2 ORDER conf 61",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2461,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:35.717Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R2-3-R2-ORDER-conf-61-chromium/attachments/video-eb95955c4c4228557bc7f9d5b1fbf1f288b5d914.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-adfd88bb95b222ae64d6",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R3-1 R3 reply_len 19",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1378,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:38.179Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R3-1-R3-reply-len-19-chromium/attachments/video-6b2a0a087f15e3de00feb32b997df356ca13fcf1.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-9f43a8ae3f26baf81564",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R3-2 R3 reply_len 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 812,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:39.558Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R3-2-R3-reply-len-20-chromium/attachments/video-314badbda52c42f728b2497b5618ba423551439b.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-91f9fe8479d4a425293c",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R3-3 R3 reply_len 21",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1367,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:40.372Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R3-3-R3-reply-len-21-chromium/attachments/video-1efb6f34e270f490c30b1d9637d1a420c20fad8c.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-5066d901f196664b3e10",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R4-1 R4 L=4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2467,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56",
+                    "location": {
+                      "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                      "column": 309,
+                      "line": 44
+                    },
+                    "snippet": "  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                        "column": 309,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"INVALID\"\u001b[39m\nReceived: \u001b[31m\"OK\"\u001b[39m\n\n  42 |   let out: Row[] = []; await expect.poll(async () => { out = await rows(p); return out.filter(r => FINAL.includes(r.status || '')).length; }, { timeout, intervals: [100, 250, 500, 1000] }).toBeGreaterThanOrEqual(n); return out;\n  43 | }\n> 44 | async function sendFinal(p: Page, text: string[], statuses: string[], urgent = false) { const r = await submit(p, text, urgent); expect(r.status, r.error).toBe(201); const got = await waitRows(p, text.length); for (let i = 0; i < statuses.length; i++) expect(got.find(x => x.item === String(i + 1))?.status).toBe(statuses[i]); return got; }\n     |                                                                                                                                                                                                                                                                                                                     ^\n  45 | async function override(p: Page, row: ReturnType<Page['locator']>, status: string, reason: string) { await row.getByTestId('override-open').click(); await p.getByTestId('override-status').selectOption(status); await p.getByTestId('override-reason').fill(reason); await p.getByTestId('override-submit').click(); }\n  46 | const plan = fs.readFileSync(PLAN, 'utf8').split('## 3. รายการ Test Case')[1].split('## 4. Traceability')[0];\n  47 | const cases = [...plan.matchAll(/^\\| (TC-[A-Z0-9-]+) \\| ([^|]+) \\|/gm)].map(m => [m[1], m[2].trim()] as const);\n    at sendFinal (/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:44:309)\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:60:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:41.741Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R4-1-R4-L-4-chromium/attachments/video-bb5ed97503ef9ba6d6a7033a54f515e6e0025def.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R4-1-R4-L-4-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R4-1-R4-L-4-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                    "column": 309,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-15a2477135d17456228a",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R4-2 R4 L=5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2497,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:44.424Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R4-2-R4-L-5-chromium/attachments/video-2bff04c8c0d4fa3f18ca75bf91617f42234606b6.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-8d3a1edafd9f48bf3d51",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R4-3 R4 L=6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2466,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:47.000Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R4-3-R4-L-6-chromium/attachments/video-199072d142d93ddfe5fd2da4429a3dddacbafbb8.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-56dfb912722a57392b93",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R4-4 R4 หมวดนอกรายการ BILLING",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2423,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:49.467Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R4-4-R4-หมวดนอกรายการ-BILLING-chromium/attachments/video-fb47735c17ba2903fa0570cb7e70f99251300358.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-0a94697907f2637bda67",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-R4-5 R4 ตัดช่องว่างหัวท้ายก่อนนับ L (L=5)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:51.892Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-R4-5-R4-ตัดช่องว่างหัวท้ายก่อนนับ-L-L-5--chromium/attachments/video-edfb18aee1bc583f39c12505e23197c63cede73a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-efde199eff8a47dd813f",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-PRI-1 G7 R1+R3 → ALERT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 781,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:54.323Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-PRI-1-G7-R1-R3-→-ALERT-chromium/attachments/video-f928cffeb37863f0b69cfece4a08bf72ce3aaa95.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-9295045c370d1aaba401",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-PRI-2 G7 R4+R1 → INVALID",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2422,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:55.105Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-PRI-2-G7-R4-R1-→-INVALID-chromium/attachments/video-bb1a42a28756a77fe7d04872effed108e3676b65.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-56d4214503c0915eb4ff",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-SSE-1 SSE reply-draft สตรีมทีละ chunk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4751,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:19:57.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-SSE-1-SSE-reply-draft-สตรีมทีละ-chunk-chromium/attachments/video-d7a5db33f787fb8a8ad1bea22fbc5cd60b9063d4.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-47ec9537f6473b3d4a92",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G1-1 G1 ชุดว่าง 0 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:02.281Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G1-1-G1-ชุดว่าง-0-บรรทัด-chromium/attachments/video-5c745ad6b2232e53264c0ddab5ae784d0f86626a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-abb31f6d33747c931c36",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G1-2 G1 ชุด 30 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5798,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:02.634Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G1-2-G1-ชุด-30-บรรทัด-chromium/attachments/video-0028a7bc4e2c77b4ff33dd4bc1b0ef23efbeeb8a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-38d970a5e7af1235b8ef",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G1-3 G1 ชุด 31 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:08.433Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G1-3-G1-ชุด-31-บรรทัด-chromium/attachments/video-885f3bed12534f2fbfa92aefa89e11886df723f7.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-3807438835a90a570c4a",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G1-4 G1 ชุด 29 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:08.791Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G1-4-G1-ชุด-29-บรรทัด-chromium/attachments/video-47d5e55e22dd8f30097eeec36b39ebd82f000ea1.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-35362bc52958d2b43656",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G2-1 G2 ข้อความ 500 ตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2446,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:13.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G2-1-G2-ข้อความ-500-ตัว-chromium/attachments/video-f74aea18866d4d5c1894382cc02e28f75e88b1d6.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-2dc87e2bc427731a2906",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G2-2 G2 ข้อความ 501 ตัวในชุดเดียวกับข้อความถูก 2 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 391,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:15.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G2-2-G2-ข้อความ-501--4ade2-เดียวกับข้อความถูก-2-บรรทัด-chromium/attachments/video-ac03b17ecd75a60c9f7b9a75f3429fc0cbc4ab3a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-bc12e6086c43f034740b",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G2-3 G2 บรรทัดว่างแทรก",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 372,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:16.365Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G2-3-G2-บรรทัดว่างแทรก-chromium/attachments/video-edea5461b273ca667bd05a89dc4b5ef830b58f15.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-b343b8606a441ac4dd1f",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G2-4 G2 ส่วนนำไม่นับในเพดาน 500",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2470,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:16.739Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G2-4-G2-ส่วนนำไม่นับในเพดาน-500-chromium/attachments/video-edfe851512ee5ee5b273f48965517dc49010cbc1.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-a9126fe673753f60a28c",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G2-5 G2 อักษรไทย 500/501 code point",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2446,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:19.210Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G2-5-G2-อักษรไทย-500-501-code-point-chromium/attachments/video-64a0ac835b4756f77e13a2711110681ed5440e4c.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-cced2461e16640bb2dc4",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G2-6 G2 ข้อความ 1 ตัวอักษร",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2414,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:21.657Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G2-6-G2-ข้อความ-1-ตัวอักษร-chromium/attachments/video-8ad7ef32f2c9af4e07614aba22ecd1183d9b0a78.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-aa916c1521645ba5fd22",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G3-1 G3 ด่วน 4 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2549,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:24.072Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G3-1-G3-ด่วน-4-บรรทัด-chromium/attachments/video-2e1a2f0f5bbb109395dc3e2e53f8ea7615f09e18.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-f33d8e39db345cded54b",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G3-2 G3 ด่วน 5 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2514,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:26.623Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G3-2-G3-ด่วน-5-บรรทัด-chromium/attachments/video-6444901757548891532a164bcb1c54468989b784.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-f3525f7e8d9d567340cd",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G3-3 G3 ด่วน 6 บรรทัด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 390,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:29.138Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G3-3-G3-ด่วน-6-บรรทัด-chromium/attachments/video-ff63e6d862940f48f7e3891bfd09503b025220d9.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-93a00781b01df1651174",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-OUT-1 Outbox เก็บข้อความเต็มและ item_no",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2493,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:29.529Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-OUT-1-Outbox-เก็บข้อความเต็มและ-item-no-chromium/attachments/video-55e3b589e48496af4f1708fbefe92ce0cbb1c5b0.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-d16bb9bdeb35638d1862",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G4-1 G4 ลำดับ 4:1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:32.023Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G4-1-G4-ลำดับ-4-1-chromium/attachments/video-64189d92745d9555a422c9774563631b926c644e.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-8b7da59b4e251ff12564",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G4-2 G4 ไม่มีปกติรอ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2527,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:35.899Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G4-2-G4-ไม่มีปกติรอ-chromium/attachments/video-a86530001864e028db53ad4df22d31a5421f19a6.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-c13b42656c1e967e74e8",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G5-1 G5 ลองซ้ำ 3 ครั้ง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4527,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:38.427Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G5-1-G5-ลองซ้ำ-3-ครั้ง-chromium/attachments/video-8d6e5f922645500fa071f2b49e8ad33ad5be3bfc.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-cc37aa5a1d88068301a2",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G5-2 G5 JSON ผิดรูป → ERROR ทันที ไม่ลองซ้ำ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 439,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:42.955Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G5-2-G5-JSON-ผิดรูป-→-ERROR-ทันที-ไม่ลองซ้ำ-chromium/attachments/video-71f888d334e0e3bbc9d5c62be93eb35f7ab6d313.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-0bc01a2d7c60b08a3442",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G6-1 G6 คิวปกติ P=199",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 739,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:43.395Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G6-1-G6-คิวปกติ-P-199-chromium/attachments/video-1ecfad35f9890a4daa4113678a458de8ae3103f1.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-19a304f9051e85d7b182",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G6-2 G6 P+n=200",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 890,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m429\u001b[39m\nReceived: \u001b[31m201\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m429\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:100:149",
+                    "location": {
+                      "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                      "column": 149,
+                      "line": 100
+                    },
+                    "snippet": "   98 | print('4 malformed completed responses -> answer=null, bad_json')`; execFileSync('python3',['-c',script],{cwd:path.resolve(__dirname,'../..'),stdio:'pipe'}); break; }\n   99 |     case 'TC-G6-1': case 'TC-G6-2': case 'TC-G6-3': case 'TC-G6-4': case 'TC-G6-5': { await pause(true); for(let i=0;i<6;i++) expect((await submit(p,lines(`order block${i}`,30))).status).toBe(201); expect((await submit(p,lines('order tail',19))).status).toBe(201);\n> 100 |       if(id==='TC-G6-2'){ expect((await submit(p,['order edge200'])).status).toBe(201); const r=await submit(p,['order over201']); expect(r.status).toBe(429); expect(r.retry).toBe('60'); expect(r.error).not.toBe(''); }\n      |                                                                                                                                                     ^\n  101 |       if(id==='TC-G6-3'){ expect((await submit(p,lines('order edge200',1))).status).toBe(201); expect((await submit(p,['urgent exception'],true)).status).toBe(201); }\n  102 |       if(id==='TC-G6-4'||id==='TC-G6-5'){ expect((await submit(p,['order edge200'])).status).toBe(201); for(const [n,retry] of [[9,'120'],[17,'180']] as const) { const r=await submit(p,lines(`order overflow${n}`,n)); expect(r.status).toBe(429); expect(r.retry).toBe(retry); } }\n  103 |       break; }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                        "column": 149,
+                        "line": 100
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m429\u001b[39m\nReceived: \u001b[31m201\u001b[39m\n\n   98 | print('4 malformed completed responses -> answer=null, bad_json')`; execFileSync('python3',['-c',script],{cwd:path.resolve(__dirname,'../..'),stdio:'pipe'}); break; }\n   99 |     case 'TC-G6-1': case 'TC-G6-2': case 'TC-G6-3': case 'TC-G6-4': case 'TC-G6-5': { await pause(true); for(let i=0;i<6;i++) expect((await submit(p,lines(`order block${i}`,30))).status).toBe(201); expect((await submit(p,lines('order tail',19))).status).toBe(201);\n> 100 |       if(id==='TC-G6-2'){ expect((await submit(p,['order edge200'])).status).toBe(201); const r=await submit(p,['order over201']); expect(r.status).toBe(429); expect(r.retry).toBe('60'); expect(r.error).not.toBe(''); }\n      |                                                                                                                                                     ^\n  101 |       if(id==='TC-G6-3'){ expect((await submit(p,lines('order edge200',1))).status).toBe(201); expect((await submit(p,['urgent exception'],true)).status).toBe(201); }\n  102 |       if(id==='TC-G6-4'||id==='TC-G6-5'){ expect((await submit(p,['order edge200'])).status).toBe(201); for(const [n,retry] of [[9,'120'],[17,'180']] as const) { const r=await submit(p,lines(`order overflow${n}`,n)); expect(r.status).toBe(429); expect(r.retry).toBe(retry); } }\n  103 |       break; }\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:100:149"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:44.135Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G6-2-G6-P-n-200-chromium/attachments/video-6a23d280786b57c4f75140cc8daceffe5eac5323.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G6-2-G6-P-n-200-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G6-2-G6-P-n-200-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                    "column": 149,
+                    "line": 100
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-9ec39bd8ad24af452d7d",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G6-3 G6 P+n=201",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 950,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:45.254Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G6-3-G6-P-n-201-chromium/attachments/video-f70664c3685f72be50b2cd797e3de25a93f77976.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-1c9b79f6146a15a4bc6f",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G6-4 G6 ด่วนไม่นับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:46.284Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G6-4-G6-ด่วนไม่นับ-chromium/attachments/video-026f5d77ece4dce87cf71dfc82acef48ccae646a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-40c57718cb597e1cffbe",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G6-5 G6 Retry-After 120/180",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 968,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:47.262Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G6-5-G6-Retry-After-120-180-chromium/attachments/video-12e894e86e36af40bca8794c8a784bdd2422f764.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-5ca03d52e58be9567bce",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G7-1 G7 ลำดับสถานะ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2474,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:48.231Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G7-1-G7-ลำดับสถานะ-chromium/attachments/video-e97d4598d8889cec1eac11ec1c13f1dc7e41cb4c.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-e6aaba90ba7411cd393a",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G8-1 G8 เหตุผล 9 ตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2751,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:50.706Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-1-G8-เหตุผล-9-ตัว-chromium/attachments/video-52533002f55b6549a8c8a48c0c96699abe8b200f.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-1-G8-เหตุผล-9-ตัว-chromium/attachments/video-75269daf568ae433a1a29c8c3310c0dcbdaab615.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-9d65e996d2588fdbd5fb",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G8-2 G8 เหตุผล 10 ตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:53.459Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-2-G8-เหตุผล-10-ตัว-chromium/attachments/video-df0e0a44d54d2833170655a237e8a55138d2277f.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-2-G8-เหตุผล-10-ตัว-chromium/attachments/video-16b866d569226753161e2b99570effb1cd49f7da.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-e3af30636fe38ec95975",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G8-3 G8 เหตุผล 11 ตัว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3089,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:56.312Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-3-G8-เหตุผล-11-ตัว-chromium/attachments/video-a0735f181dfd2c1f3a7f4e1cb47dcfd4fd2b8679.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-3-G8-เหตุผล-11-ตัว-chromium/attachments/video-9c7cc858f8e3646051084ad5e86f1873e15a4545.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-9276799a418a4c0ae9d0",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G8-4 G8 override เพิ่มอย่างเดียว (append-only)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3240,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:20:59.403Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-4-G8-override-เพิ่มอย่างเดียว-append-only--chromium/attachments/video-985cb1ef1d90fc9afdf3a1bbdf396b4271f213b2.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G8-4-G8-override-เพิ่มอย่างเดียว-append-only--chromium/attachments/video-511e0d2c1426764e0a506b083328f8c7f6dd8570.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-fe2985eb8b2c1178ecbe",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G9-1 G9 G10 อัตราปกติ 60.0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3003,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:02.644Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/attachments/video-626f9483ed5c147b32dcf5e5a50d311c15fe4b12.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/attachments/video-04882cb2cf896542e4bd273d039e1a7c5ec9806d.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-1-G9-G10-อัตราปกติ-60-0-chromium/attachments/video-62bb09d83b16359dd0776c18ad3e75cd2341bc8f.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-0830418a3b4b9e78f10f",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G9-2 G9 G10 แก้ผลแล้วเปลี่ยนอัตรา",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3182,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:05.649Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/attachments/video-a5d86a175094f800f752ca28e8a675472825d58b.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/attachments/video-e50672a358a0af142fc0fc484077239cb4ec0d22.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-2-G9-G10-แก้ผลแล้วเปลี่ยนอัตรา-chromium/attachments/video-fe4ea8ed5ee78b28cb94c6d89441a0af69b78eab.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-25dca88e2e0b64b6df8b",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G9-3 G9 NA และไม่นับ QUEUED",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 19226,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"report-row\"][data-unit=\"U1\"]')\nExpected: \u001b[32m\"NA\"\u001b[39m\nReceived: \u001b[31m\"100.0\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"report-row\"][data-unit=\"U1\"]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"report-row\"][data-unit=\"U1\"]')\u001b[22m\n\u001b[2m    34 × locator resolved to <tr data-n-ok=\"1\" data-unit=\"U1\" data-total=\"1\" data-n-warn=\"0\" data-n-alert=\"0\" data-n-error=\"0\" data-alert=\"none\" data-n-invalid=\"0\" data-ok-rate=\"100.0\" data-testid=\"report-row\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"100.0\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"report-row\"][data-unit=\"U1\"]')\nExpected: \u001b[32m\"NA\"\u001b[39m\nReceived: \u001b[31m\"100.0\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"report-row\"][data-unit=\"U1\"]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"report-row\"][data-unit=\"U1\"]')\u001b[22m\n\u001b[2m    34 × locator resolved to <tr data-n-ok=\"1\" data-unit=\"U1\" data-total=\"1\" data-n-warn=\"0\" data-n-alert=\"0\" data-n-error=\"0\" data-alert=\"none\" data-n-invalid=\"0\" data-ok-rate=\"100.0\" data-testid=\"report-row\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"100.0\"\u001b[22m\n\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:107:747",
+                    "location": {
+                      "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                      "column": 747,
+                      "line": 107
+                    },
+                    "snippet": "  105 |     case 'TC-G8-1': case 'TC-G8-2': case 'TC-G8-3': case 'TC-G8-4': { await sendFinal(p,['[[ORDER:59:120]] where is it'],['WARN']); const rev=await login(browser,'reviewer1'); const row=rev.locator('[data-testid=\"result-row\"][data-item=\"1\"]'); const reason=id==='TC-G8-1'?'abcdefghi':'abcdefghij'; await override(rev,row,'OK',reason); if(id==='TC-G8-1') await expect(rev.getByTestId('override-error')).not.toBeEmpty(); else { await expect.poll(async()=>{const r=await rows(rev);return r[0]?.status}).toBe('OK'); const current=rev.locator('[data-testid=\"result-row\"][data-item=\"1\"]'); await expect(current).toHaveAttribute('data-original-status','WARN'); if(id==='TC-G8-3'||id==='TC-G8-4'){ await override(rev,current,'ALERT','abcdefghijk'); await expect.poll(async()=>(await rows(rev))[0]?.status).toBe('ALERT'); await expect(rev.locator('[data-testid=\"result-row\"][data-item=\"1\"]')).toHaveAttribute('data-original-status','WARN'); } if(id==='TC-G8-4'){ const c=execFileSync('docker',['compose','exec','-T','db','psql','-U','supporttriage','-d','supporttriage','-Atc','select count(*) from overrides'],{cwd:path.resolve(__dirname,'../../app'),encoding:'utf8'}).trim(); expect(Number(c)).toBe(2); } } break; }\n  106 |     case 'TC-G9-1': case 'TC-G9-2': case 'TC-G9-3': case 'TC-G9-4': case 'TC-G11-1': { const staff=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?await login(browser,'staff2'):p; let texts:string[]; if(id==='TC-G9-3') texts=['help']; else if(id==='TC-G9-4') texts=['[[ORDER:90:120]] where is it 1','[[ORDER:90:120]] where is it 2','[[ORDER:59:120]] where is it 3']; else texts=[...lines('[[ORDER:60:120]] where is it',6),...lines('[[ORDER:59:120]] where is it',4)]; await submit(staff,texts); await waitRows(staff,texts.length); if(id==='TC-G9-3') await pause(true); const rev=await login(browser,'reviewer1'); if(id==='TC-G9-2'){ await rev.goto('/results'); const ok=rev.locator('[data-testid=\"result-row\"][data-unit=\"U2\"][data-status=\"OK\"]').first(); await override(rev,ok,'WARN','แก้ผลเพื่อทดสอบรายงาน'); await expect(rev.locator('[data-testid=\"result-row\"][data-unit=\"U2\"][data-status=\"OK\"]')).toHaveCount(5); }\n> 107 |       await rev.goto('/report'); const unit=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?'U2':'U1'; const rr=rev.locator(`[data-testid=\"report-row\"][data-unit=\"${unit}\"]`); if(id==='TC-G9-1'||id==='TC-G11-1'){await expect(rr).toHaveAttribute('data-total','10');await expect(rr).toHaveAttribute('data-n-ok','6');await expect(rr).toHaveAttribute('data-n-warn','4');await expect(rr).toHaveAttribute('data-ok-rate','60.0');await expect(rr).toHaveAttribute('data-alert','none');} if(id==='TC-G9-2'){await expect(rr).toHaveAttribute('data-n-ok','5');await expect(rr).toHaveAttribute('data-n-warn','5');await expect(rr).toHaveAttribute('data-ok-rate','50.0');await expect(rr).toHaveAttribute('data-alert','red');} if(id==='TC-G9-3'){await expect(rr).toHaveAttribute('data-ok-rate','NA');await expect(rr).toHaveAttribute('data-alert','none');await expect(rr).toHaveAttribute('data-total','1');} if(id==='TC-G9-4'){await expect(rr).toHaveAttribute('data-total','3');await expect(rr).toHaveAttribute('data-n-ok','2');await expect(rr).toHaveAttribute('data-n-warn','1');await expect(rr).toHaveAttribute('data-ok-rate','66.7');} if(id==='TC-G11-1'){const [dl]=await Promise.all([rev.waitForEvent('download'),rev.getByTestId('report-export-csv').click()]);const csv=fs.readFileSync((await dl.path())!,'utf8').replace(/^\\uFEFF/,'').trim().split(/\\r?\\n/);expect(csv[0]).toBe('date,unit,total,ok,warn,alert,invalid,error,ok_rate');const h=csv[0].split(',');const data=csv.map(x=>x.split(',')).find(x=>x[h.indexOf('unit')]==='U2')!; for(const [key,attr] of [['total','data-total'],['ok','data-n-ok'],['warn','data-n-warn'],['alert','data-n-alert'],['invalid','data-n-invalid'],['error','data-n-error'],['ok_rate','data-ok-rate']]) expect(data[h.indexOf(key)]).toBe(await rr.getAttribute(attr));} break; }\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  108 |     case 'TC-G10-1': { execFileSync('npm',['test','--','--run','tests/report.test.ts'],{cwd:path.resolve(__dirname,'../../app/web'),stdio:'pipe'}); break; }\n  109 |     case 'TC-G12-1': { await submit(p,['where is it']); await waitRows(p,1); const other=await login(browser,'staff2'); expect(await rows(other)).toHaveLength(0); break; }\n  110 |     case 'TC-G12-2': { const adm=await login(browser,'admin1'); await adm.goto('/submit'); expect(await adm.evaluate(async()=>{const f=new FormData();f.append('lines','where is it');return (await fetch('/api/submit',{method:'POST',body:f})).status})).toBe(403); expect(await adm.evaluate(async()=> (await fetch('/api/items/1/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'WARN',reason:'admin cannot edit'})})).status)).toBe(403); break; }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                        "column": 747,
+                        "line": 107
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator('[data-testid=\"report-row\"][data-unit=\"U1\"]')\nExpected: \u001b[32m\"NA\"\u001b[39m\nReceived: \u001b[31m\"100.0\"\u001b[39m\nTimeout:  15000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" locator('[data-testid=\"report-row\"][data-unit=\"U1\"]') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-testid=\"report-row\"][data-unit=\"U1\"]')\u001b[22m\n\u001b[2m    34 × locator resolved to <tr data-n-ok=\"1\" data-unit=\"U1\" data-total=\"1\" data-n-warn=\"0\" data-n-alert=\"0\" data-n-error=\"0\" data-alert=\"none\" data-n-invalid=\"0\" data-ok-rate=\"100.0\" data-testid=\"report-row\">…</tr>\u001b[22m\n\u001b[2m       - unexpected value \"100.0\"\u001b[22m\n\n\n  105 |     case 'TC-G8-1': case 'TC-G8-2': case 'TC-G8-3': case 'TC-G8-4': { await sendFinal(p,['[[ORDER:59:120]] where is it'],['WARN']); const rev=await login(browser,'reviewer1'); const row=rev.locator('[data-testid=\"result-row\"][data-item=\"1\"]'); const reason=id==='TC-G8-1'?'abcdefghi':'abcdefghij'; await override(rev,row,'OK',reason); if(id==='TC-G8-1') await expect(rev.getByTestId('override-error')).not.toBeEmpty(); else { await expect.poll(async()=>{const r=await rows(rev);return r[0]?.status}).toBe('OK'); const current=rev.locator('[data-testid=\"result-row\"][data-item=\"1\"]'); await expect(current).toHaveAttribute('data-original-status','WARN'); if(id==='TC-G8-3'||id==='TC-G8-4'){ await override(rev,current,'ALERT','abcdefghijk'); await expect.poll(async()=>(await rows(rev))[0]?.status).toBe('ALERT'); await expect(rev.locator('[data-testid=\"result-row\"][data-item=\"1\"]')).toHaveAttribute('data-original-status','WARN'); } if(id==='TC-G8-4'){ const c=execFileSync('docker',['compose','exec','-T','db','psql','-U','supporttriage','-d','supporttriage','-Atc','select count(*) from overrides'],{cwd:path.resolve(__dirname,'../../app'),encoding:'utf8'}).trim(); expect(Number(c)).toBe(2); } } break; }\n  106 |     case 'TC-G9-1': case 'TC-G9-2': case 'TC-G9-3': case 'TC-G9-4': case 'TC-G11-1': { const staff=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?await login(browser,'staff2'):p; let texts:string[]; if(id==='TC-G9-3') texts=['help']; else if(id==='TC-G9-4') texts=['[[ORDER:90:120]] where is it 1','[[ORDER:90:120]] where is it 2','[[ORDER:59:120]] where is it 3']; else texts=[...lines('[[ORDER:60:120]] where is it',6),...lines('[[ORDER:59:120]] where is it',4)]; await submit(staff,texts); await waitRows(staff,texts.length); if(id==='TC-G9-3') await pause(true); const rev=await login(browser,'reviewer1'); if(id==='TC-G9-2'){ await rev.goto('/results'); const ok=rev.locator('[data-testid=\"result-row\"][data-unit=\"U2\"][data-status=\"OK\"]').first(); await override(rev,ok,'WARN','แก้ผลเพื่อทดสอบรายงาน'); await expect(rev.locator('[data-testid=\"result-row\"][data-unit=\"U2\"][data-status=\"OK\"]')).toHaveCount(5); }\n> 107 |       await rev.goto('/report'); const unit=id==='TC-G9-1'||id==='TC-G9-2'||id==='TC-G11-1'?'U2':'U1'; const rr=rev.locator(`[data-testid=\"report-row\"][data-unit=\"${unit}\"]`); if(id==='TC-G9-1'||id==='TC-G11-1'){await expect(rr).toHaveAttribute('data-total','10');await expect(rr).toHaveAttribute('data-n-ok','6');await expect(rr).toHaveAttribute('data-n-warn','4');await expect(rr).toHaveAttribute('data-ok-rate','60.0');await expect(rr).toHaveAttribute('data-alert','none');} if(id==='TC-G9-2'){await expect(rr).toHaveAttribute('data-n-ok','5');await expect(rr).toHaveAttribute('data-n-warn','5');await expect(rr).toHaveAttribute('data-ok-rate','50.0');await expect(rr).toHaveAttribute('data-alert','red');} if(id==='TC-G9-3'){await expect(rr).toHaveAttribute('data-ok-rate','NA');await expect(rr).toHaveAttribute('data-alert','none');await expect(rr).toHaveAttribute('data-total','1');} if(id==='TC-G9-4'){await expect(rr).toHaveAttribute('data-total','3');await expect(rr).toHaveAttribute('data-n-ok','2');await expect(rr).toHaveAttribute('data-n-warn','1');await expect(rr).toHaveAttribute('data-ok-rate','66.7');} if(id==='TC-G11-1'){const [dl]=await Promise.all([rev.waitForEvent('download'),rev.getByTestId('report-export-csv').click()]);const csv=fs.readFileSync((await dl.path())!,'utf8').replace(/^\\uFEFF/,'').trim().split(/\\r?\\n/);expect(csv[0]).toBe('date,unit,total,ok,warn,alert,invalid,error,ok_rate');const h=csv[0].split(',');const data=csv.map(x=>x.split(',')).find(x=>x[h.indexOf('unit')]==='U2')!; for(const [key,attr] of [['total','data-total'],['ok','data-n-ok'],['warn','data-n-warn'],['alert','data-n-alert'],['invalid','data-n-invalid'],['error','data-n-error'],['ok_rate','data-ok-rate']]) expect(data[h.indexOf(key)]).toBe(await rr.getAttribute(attr));} break; }\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ^\n  108 |     case 'TC-G10-1': { execFileSync('npm',['test','--','--run','tests/report.test.ts'],{cwd:path.resolve(__dirname,'../../app/web'),stdio:'pipe'}); break; }\n  109 |     case 'TC-G12-1': { await submit(p,['where is it']); await waitRows(p,1); const other=await login(browser,'staff2'); expect(await rows(other)).toHaveLength(0); break; }\n  110 |     case 'TC-G12-2': { const adm=await login(browser,'admin1'); await adm.goto('/submit'); expect(await adm.evaluate(async()=>{const f=new FormData();f.append('lines','where is it');return (await fetch('/api/submit',{method:'POST',body:f})).status})).toBe(403); expect(await adm.evaluate(async()=> (await fetch('/api/items/1/override',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({status:'WARN',reason:'admin cannot edit'})})).status)).toBe(403); break; }\n    at /Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts:107:747"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:08.833Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-3-G9-NA-และไม่นับ-QUEUED-chromium/attachments/video-bfb61004b04f1838e8435e21d432b5ba6bfe4f60.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-3-G9-NA-และไม่นับ-QUEUED-chromium/attachments/video-d89dd62a642c9d506b611e963196cf0067dc7e0f.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-3-G9-NA-และไม่นับ-QUEUED-chromium/error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-3-G9-NA-และไม่นับ-QUEUED-chromium/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                    "column": 747,
+                    "line": 107
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-11ce8035e366bc5975cc",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G9-4 G9 ปัดครึ่งขึ้น 1 ตำแหน่ง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:28.277Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-1-ตำแหน่ง-chromium/attachments/video-6504c6a10c1d5a441b122bec62546f0b2d53f4c9.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G9-4-G9-ปัดครึ่งขึ้น-1-ตำแหน่ง-chromium/attachments/video-e6d293d2c194653bde534f4d2103d3d311adf7d8.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-79acc126ed53abbd9010",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G10-1 G10 unit test okRate() ค่าขอบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1814,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:31.085Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G10-1-G10-unit-test-okRate-ค่าขอบ-chromium/attachments/video-232e403eef2ee630a9339a4aac585619c0a9ac1a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-f4882f855c867cdcff62",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G11-1 G11 CSV",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3102,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:32.901Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G11-1-G11-CSV-chromium/attachments/video-f15572d7e75e65439b96b79b77a260b6c8bd52d8.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G11-1-G11-CSV-chromium/attachments/video-10c360b68aac8c60536ee99ea5403dc0de4cbef9.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G11-1-G11-CSV-chromium/attachments/video-1ef27b3b00e924ef85d4ca7de5902d3c6dabd4f0.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-1dcd155c05d7fb4d138e",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G12-1 G12 ทีมอื่นไม่เห็น",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2660,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:36.004Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-1-G12-ทีมอื่นไม่เห็น-chromium/attachments/video-cc48700f06e8f78839bc9d314830151e76548b23.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-1-G12-ทีมอื่นไม่เห็น-chromium/attachments/video-3bf24b0ee28b57d10f22bafcc3cb64585a8aba99.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-02e30d742a38e71bfb16",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G12-2 G12 admin1 ส่ง/แก้ไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 480,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:38.666Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-2-G12-admin1-ส่ง-แก้ไม่ได้-chromium/attachments/video-8783e9bc2e5ae67c753ed45619713e2f78704833.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-2-G12-admin1-ส่ง-แก้ไม่ได้-chromium/attachments/video-24928708c1829ec486c038048b0b27abc5ad7e15.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-873bb14077434708462c",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G12-3 G12 staff1 เปิด /telemetry ไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 247,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:39.147Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-3-G12-staff1-เปิด-telemetry-ไม่ได้-chromium/attachments/video-dd997922b7401380898b69b6cf66a190cecf637c.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-3455c1c255fbbb7b809d",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G12-4 G12 reviewer1 เห็นทุกทีม",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3018,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:39.395Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-4-G12-reviewer1-เห็นทุกทีม-chromium/attachments/video-be71f95801f1b6bba8ef4356f093ae7f1bea5e8e.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-4-G12-reviewer1-เห็นทุกทีม-chromium/attachments/video-5093803deb15af7d1835cfaf2bea3a36928593be.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-4-G12-reviewer1-เห็นทุกทีม-chromium/attachments/video-1da876fdbd26f5eece7a11d953962ba260174770.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-b588384ff5eed584c171",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G12-5 G12 ไม่ล็อกอินเรียก API/หน้า",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 270,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:42.415Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-5-G12-ไม่ล็อกอินเรียก-API-หน้า-chromium/attachments/video-bbb09337512611a285da25baa819381c4a816e1f.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-f9b141a64147d7563700",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-G12-6 G12 ผู้ส่งงานแก้ผลไม่ได้ / ดู /report ไม่ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2386,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:42.686Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-G12-6-G12-ผู้ส่งงานแก้ผลไม่ได้-ดู-report-ไม่ได้-chromium/attachments/video-1232a7066e20f7117c335ad07173173ff86ff584.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-14f3662a105cb5556395",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-LB-1 V15 กระจายโหลด 2 mock",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:45.073Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-LB-1-V15-กระจายโหลด-2-mock-chromium/attachments/video-ded9e287db6cca008dcbd4ea8c03390fae58a52c.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-LB-1-V15-กระจายโหลด-2-mock-chromium/attachments/video-0ec4dfb0e4bb69769130cc6b188691ffd09a3011.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-acdf229ebb63f5303525",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-LB-2 V16 failover mock-ai-1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 53878,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": " Container app-mock-ai-1-1 Stopping \n Container app-mock-ai-1-1 Stopped \n"
+                    },
+                    {
+                      "text": " Container app-mock-ai-1-1 Starting \n Container app-mock-ai-1-1 Started \n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:21:51.049Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-LB-2-V16-failover-mock-ai-1-chromium/attachments/video-ceb40c8f0b7be697fbc0ae3c46043815ab883b44.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-93e47e190d7f6f6b5cad",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-FR01-1 เข้าสู่ระบบสำเร็จและ cookie HttpOnly",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 253,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:22:44.928Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-FR01-1-เข้าสู่ระบบสำเร็จและ-cookie-HttpOnly-chromium/attachments/video-caa0dbef4789c9ecfd326a3d30dcf08f9fcbacb8.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-7dbe32cd702ff4cb88bb",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-FR01-2 เข้าสู่ระบบด้วยรหัสผิด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 493,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:22:45.183Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-FR01-2-เข้าสู่ระบบด้วยรหัสผิด-chromium/attachments/video-72d6055ff6ec5b526047fe51dc1d7411adcc8568.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-FR01-2-เข้าสู่ระบบด้วยรหัสผิด-chromium/attachments/video-f3a19ce173173e54c4dc56d34349849abfd9ff84.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-f2c8ce4dc5d65bae843e",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-FR09-1 /telemetry ของ admin1",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:22:45.677Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/attachments/video-a53738fd020c3fa7268903358a69bdfc7329287a.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-FR09-1-telemetry-ของ-admin1-chromium/attachments/video-60cd4a9e0be788b0f96d0c08829d080ef4c7c2cc.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-d83c2f105cfaeed3b407",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-FR11-1 build-stamp และ health",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 342,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:22:50.608Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-FR11-1-build-stamp-และ-health-chromium/attachments/video-0d24bb2b90bf29900b034681c6d987429db29689.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-2abbc9c7cbb239166c6e",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-FR06-1 /results ≥ 300 แถว ไม่แบ่งหน้า ใหม่อยู่บน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 48909,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:22:50.951Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-FR06-1-results-≥-300-แถว-ไม่แบ่งหน้า-ใหม่อยู่บน-chromium/attachments/video-fd84ac37366565e613b64d1c3a3ec727c6d9a591.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-c4dffdf441a6bb4fff0a",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-NFR-4 30 ข้อความได้สถานะสุดท้ายใน 60 วินาที",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5810,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:23:39.861Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-NFR-4-30-ข้อความได้สถานะสุดท้ายใน-60-วินาที-chromium/attachments/video-1601d8fceaab49d5f5c5d34c055b63b8579cac62.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-2a697d112b95efcbc5f9",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-BUG-1 BUG_MODE=1 ทำให้ค่าขอบผิด",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2891,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:23:45.673Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-BUG-1-BUG-MODE-1-ทำให้ค่าขอบผิด-chromium/attachments/video-5a72b1ddb955c9da7b9cd575ddba41c62dd2c477.webm"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-BUG-1-BUG-MODE-1-ทำให้ค่าขอบผิด-chromium/attachments/video-1a1e94776c66783eba4b3c515d135af9ef3b5bd9.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-50281151af72526d81fd",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-ML-1 split และ train-config ทำซ้ำได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 248,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:23:48.565Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-ML-1-split-และ-train-config-ทำซ้ำได้-chromium/attachments/video-d97460bb3ab0d57b9185484e82c43b6dfb5d9a1a.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "04370c0a5499497d4883-efa4f620ed54e61240fe",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        },
+        {
+          "title": "TC-ML-2 Serving และ SLO (ขั้น GPU แยกจากชุด mock)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "GPU benchmark artifact check is separate from mock E2E and no rented-GPU artifact is present in results/serving",
+                  "location": {
+                    "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                    "line": 125,
+                    "column": 27
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T14:23:48.815Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "GPU benchmark artifact check is separate from mock E2E and no rented-GPU artifact is present in results/serving",
+                      "location": {
+                        "file": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/e2e/tc.spec.ts",
+                        "line": 125,
+                        "column": 27
+                      }
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/Users/supitchak/Works/Workshop/cwn-id76/scratch/clone-b/hw/test/test-results-bug/tc-TC-ML-2-Serving-และ-SLO-ขั้น-GPU-แยกจากชุด-mock--chromium/attachments/video-67cec32112d80387d58e3af64a12f168b71578cb.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "04370c0a5499497d4883-7104856adb807f87b0ff",
+          "file": "tc.spec.ts",
+          "line": 49,
+          "column": 34
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T14:19:14.096Z",
+    "duration": 275003.782,
+    "expected": 64,
+    "skipped": 1,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}

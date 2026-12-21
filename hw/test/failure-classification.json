@@ -1,0 +1,12 @@
+{
+  "TC-SSE-1": {"category": "script", "note": "รอบ 1: อ่าน reply-draft ทันทีหลังคลิกลิงก์ก่อนหน้าโหลด (element เป็น null) และต่อมาออกจากหน้ารายการก่อนตรวจ data-ttft-ms · แก้เป็นรอ URL /items/ + sampler ไม่พังเมื่อยังไม่มี element + ตรวจ ttft ก่อนกลับไป /results"},
+  "TC-OUT-1": {"category": "script", "note": "รอบ 1: ข้อความทดสอบ 'a1' และ 'b2' ยาว 2 ตัวอักษร ชน R4 (L ≤ 4 = INVALID) · แก้เป็นข้อความยาวพอ"},
+  "TC-G8-4": {"category": "script", "note": "รอบ 1: psql ใช้ user/db ผิด (hw) และนับ item_id=1 หลัง reset ซึ่ง id ไม่เริ่มที่ 1 · แก้เป็น supporttriage และนับทั้งตาราง overrides"},
+  "TC-G9-1": {"category": "script", "note": "รอบ 1: ข้อความ 'ok N' ยาว 4 ตัวอักษร ชน R4 ได้ INVALID แทน OK · แก้เป็นข้อความยาวพอ"},
+  "TC-G9-2": {"category": "script", "note": "รอบ 1: เหมือน TC-G9-1 และไม่รอผล override เสร็จก่อนเปิด /report · แก้ทั้งสองจุด"},
+  "TC-G9-4": {"category": "script", "note": "รอบ 1: เหมือน TC-G9-1 (ข้อความสั้นเกิน)"},
+  "TC-G11-1": {"category": "script", "note": "รอบ 1: เหมือน TC-G9-1"},
+  "TC-G12-5": {"category": "script", "note": "รอบ 1: request ตาม redirect ไปหน้า login จึงได้ 200 · แก้เป็น maxRedirects 0 และยอมรับ 302/303/307/308/401/403"},
+  "TC-FR09-1": {"category": "script", "note": "รอบ 1: ส่ง 30 ข้อความหลัง reset แล้วเห็น upstream-row เดียว (รอบ 2 ผ่านเมื่อรันเดี่ยว แต่ล้มเมื่อรันต่อจาก TC-LB-2 เพราะ nginx ยังกัน mock-ai-1 อีก 30 วิ fail_timeout) · แก้ให้ TC-LB-2 รอ 35 วิหลังสตาร์ต mock-ai-1"},
+  "TC-ML-1": {"category": "plan", "note": "รอบ 1: คาดไฟล์ results/train/train-config.json และ train/val ซึ่งยังไม่มีก่อนรันบน GPU · แก้เป็นตรวจสูตร SEED จาก nonce + มี make_split.py และตรวจ train-config เฉพาะเมื่อมี"}
+}

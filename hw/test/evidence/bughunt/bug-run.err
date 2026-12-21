@@ -1,0 +1,2 @@
+npm notice run npx
+npm notice run 'playwright' test --config playwright.tc.config.ts --output test-results-bug --reporter=json

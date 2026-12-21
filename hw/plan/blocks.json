@@ -1,0 +1,132 @@
+[
+  {
+    "id": "B01",
+    "title": "DB schema + migrate + seed 4 บัญชี",
+    "size": "S",
+    "depends_on": [],
+    "skill": "cyolo",
+    "output": "hw/app/web/db/",
+    "done": false
+  },
+  {
+    "id": "B02",
+    "title": "Auth + สิทธิ์ G12 + build-stamp + /api/health",
+    "size": "M",
+    "depends_on": [
+      "B01"
+    ],
+    "skill": "cyolo",
+    "output": "hw/app/web/lib/auth.ts",
+    "done": false
+  },
+  {
+    "id": "B03",
+    "title": "Submit + G1 G2 G3 G6 (429 + Retry-After)",
+    "size": "M",
+    "depends_on": [
+      "B02"
+    ],
+    "skill": "cyolo",
+    "output": "hw/app/web/app/api/submit/",
+    "done": false
+  },
+  {
+    "id": "B04",
+    "title": "Dispatcher Outbox G4 G5 + Test API",
+    "size": "L",
+    "depends_on": [
+      "B03"
+    ],
+    "skill": "cyolo",
+    "output": "hw/app/web/dispatcher/",
+    "done": false
+  },
+  {
+    "id": "B05",
+    "title": "กติกา R1–R4 + G7 + BUG_MODE (lib/rules.ts)",
+    "size": "S",
+    "depends_on": [
+      "B01"
+    ],
+    "skill": "cyolo",
+    "output": "hw/app/web/lib/rules.ts",
+    "done": false
+  },
+  {
+    "id": "B06",
+    "title": "/results + override G8 + /items/[id] SSE reply-draft",
+    "size": "M",
+    "depends_on": [
+      "B04",
+      "B05"
+    ],
+    "skill": "yolo",
+    "output": "hw/app/web/app/results/",
+    "done": false
+  },
+  {
+    "id": "B07",
+    "title": "/report G9–G11 CSV + /telemetry",
+    "size": "M",
+    "depends_on": [
+      "B06"
+    ],
+    "skill": "yolo",
+    "output": "hw/app/web/app/report/",
+    "done": false
+  },
+  {
+    "id": "B08",
+    "title": "NGINX least_conn + mock-ai-0/1 + docker-compose",
+    "size": "M",
+    "depends_on": [],
+    "skill": "cyolo",
+    "output": "hw/app/docker-compose.yml",
+    "done": false
+  },
+  {
+    "id": "B09",
+    "title": "ai/train + ai/eval + score_val + เทสหน่วย",
+    "size": "L",
+    "depends_on": [],
+    "skill": "vastai",
+    "output": "hw/app/ai/train/",
+    "done": false
+  },
+  {
+    "id": "B10",
+    "title": "ai/serve + loadgen + summarize + dashboard + RUNBOOK-GPU",
+    "size": "L",
+    "depends_on": [
+      "B08",
+      "B09"
+    ],
+    "skill": "vastai",
+    "output": "hw/app/ai/serve/",
+    "done": false
+  },
+  {
+    "id": "B11",
+    "title": "review: cyolo1 ตรวจ B03–B07 เทียบ DESIGN.md",
+    "size": "S",
+    "depends_on": [
+      "B07"
+    ],
+    "skill": "agent-team",
+    "output": "hw/results/answers/B11-review.md",
+    "done": false,
+    "kind": "review"
+  },
+  {
+    "id": "B12",
+    "title": "e2e Playwright V1–V17 smoke",
+    "size": "M",
+    "depends_on": [
+      "B08",
+      "B11"
+    ],
+    "skill": "yolo",
+    "output": "hw/test/e2e/",
+    "done": false
+  }
+]

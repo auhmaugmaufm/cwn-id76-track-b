@@ -1,0 +1,65 @@
+services:
+  web:
+    # context = hw/app so the image also gets shared/mock_prefix.json (DESIGN §6.1 · lib/text.ts reads ../shared)
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "3430:3430"
+    environment:
+      AI_MODE: ${AI_MODE:-mock}
+      ENABLE_TEST_API: ${ENABLE_TEST_API:-1}
+      TEST_KEY: ${TEST_KEY:-hw-test-key}
+      BUG_MODE: ${BUG_MODE:-0}
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+      STUDENT_TAG: ${STUDENT_TAG:-hw-76b-g4jy8g}
+      VAST_INSTANCE_ID: ${VAST_INSTANCE_ID:-}
+      COMMIT_SHORT: ${COMMIT_SHORT:-unknown}
+      AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://supporttriage:supporttriage@db:5432/supporttriage}
+      SESSION_SECRET: ${SESSION_SECRET:?SESSION_SECRET must be set (cp .env.example .env)}
+    depends_on:
+      db:
+        condition: service_healthy
+      nginx:
+        condition: service_started
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: supporttriage
+      POSTGRES_PASSWORD: supporttriage
+      POSTGRES_DB: supporttriage
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U supporttriage -d supporttriage"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/postgresql/data
+  nginx:
+    image: nginx:1.27-alpine
+    environment:
+      AI_API_KEY: ${AI_API_KEY:-mock-key}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./nginx/templates/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./logs:/var/log/hw
+    depends_on:
+      - mock-ai-0
+      - mock-ai-1
+  mock-ai-0:
+    build:
+      context: .
+      dockerfile: mock-ai/Dockerfile
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+  mock-ai-1:
+    build:
+      context: .
+      dockerfile: mock-ai/Dockerfile
+    environment:
+      MOCK_DELAY_MS: ${MOCK_DELAY_MS:-200}
+volumes:
+  db-data:

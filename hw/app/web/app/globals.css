@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: light; }
+body { margin: 0; font-family: Tahoma, system-ui, sans-serif; }
+main { max-width: 72rem; margin: 3rem auto; padding: 0 1.5rem; }
+.login-page { min-height: 80vh; display: grid; place-items: center; padding: 2rem; }
+.login-page form { display: grid; gap: .75rem; width: min(100%, 24rem); }
+.login-page input, .login-page button { padding: .7rem; font: inherit; }
+.login-page [role="alert"] { min-height: 1.5rem; color: #a11; }
+body > footer { padding: 1rem; color: #666; font-size: .8rem; }
+.submit-form { display: grid; gap: 1rem; max-width: 38rem; margin-top: 2rem; }
+.submit-form input, .submit-form button { font: inherit; }
+.submit-form button { width: fit-content; padding: .7rem 1.2rem; }
+.urgent-label { display: flex; align-items: center; gap: .5rem; }
+.submit-form [role="alert"] { min-height: 1.5rem; color: #a11; }

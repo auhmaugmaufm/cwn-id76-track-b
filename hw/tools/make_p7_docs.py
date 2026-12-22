@@ -26,7 +26,7 @@ def model_card():
     sha = hashlib.sha256(f.read_bytes()).hexdigest()
     hb = (Path(A.ev)/'heartbeat.jsonl').read_text()
     assert sha in hb, 'adapter sha not found in heartbeat.jsonl'
-    mc = {'tag': cfg['tag'], 'base_model': cfg['base_model'], 'method': cfg['method'], 'train_seconds': cfg['elapsed_seconds'],
+    mc = {'tag': cfg['tag'], 'base_model': cfg['base_model'], 'method': cfg['method'], 'train_seconds': cfg['elapsed_seconds'], 'best_epoch': float(min(csv.DictReader((R/'train/val-log.csv').open()), key=lambda r: float(r['val_loss']))['epoch']), 'selected_checkpoint': cfg['selected_checkpoint'],
           'files': [{'name': 'weights/adapter.tar.gz', 'sha256': sha, 'bytes': f.stat().st_size}]}
     (R/'train/model-card.json').write_text(json.dumps(mc, indent=2) + '\n')
     return mc
@@ -95,6 +95,10 @@ def compare():
         L.append(f"| {i} | {text[str(i)].replace('|', '/')} | {t['category']}/{t['intent']} | {c}/{it} | {g} |")
     L += ['', 'สรุปกลุ่มสาเหตุ (จัดจากคู่ เฉลย→ทำนาย ไม่ได้วิเคราะห์เชิงความหมายทุกข้อ):', '']
     L += [f'- {g}: {c} แถว' for g, c in groups.most_common()]
+    ps = load_jsonl(R/'quality/predictions.jsonl')
+    L += ['', '## ชุดวัดผลลับ (ดูด้วยตา)', '',
+          f'ผู้ช่วย AI (Claude) ของผู้สอบอ่านข้อความครบ {len(ps)} ข้อความเทียบกับ `category`/`intent` ใน `results/quality/predictions.jsonl` · **ไม่พบรายการที่ตัดสินได้ว่าหมวดหรือเจตนาผิด** จึงไม่มี `id` ให้ระบุ (โจทย์ขออย่างน้อย 3) · ไม่ใส่ `id` ที่ไม่เชื่อว่าผิด',
+          '', f"ข้อจำกัดที่เห็นใน `reply`: {sum(not p['answer']['reply'].rstrip().endswith(('.', '!', '?')) for p in ps)} จาก {len(ps)} รายการไม่จบด้วยเครื่องหมายจบประโยค (ข้อความถูกตัดราว 300 ตัวอักษร) · ไม่นับเป็นการจำแนกผิด"]
     pts = []
     for v in vl:
         s = int(v['step'])
@@ -126,18 +130,20 @@ def failover_stats():
 
 
 def serving():
-    d = json.loads((S/'summary.json').read_text()); cap = d['capacity']
+    d = json.loads((S/'summary-original.json').read_text()); cap = d['capacity']
     lv = collections.defaultdict(list)
     for l in d['levels']: lv[l['config']].append(l)
     serve = (HW/'app/ai/serve/serve.sh').read_text()
     flag = lambda name: re.search(rf'--{name} (\S+)', serve).group(1)
     seqs = dict(re.findall(r'^\s*(c\d)\) launch 0 \d+ (\d+)', serve, re.M))
     L = ['# SERVING · ความจุผู้ใช้พร้อมกัน · แทร็ก B', '',
-         GEN + ' จาก `results/serving/summary.json` · `failover_raw.jsonl` · `failover_timeline.json`',
+         GEN + ' จาก `results/serving/summary.json` · `summary-original.json` · `failover_raw.jsonl` · `failover_timeline.json`',
          '> เกณฑ์ผ่านต่อขั้น (`app/ai/loadgen/summarize.py`): p95 `ttft_ms` ≤ 2000 · p5 `speed_tps` ≥ 15 · error rate < 1% · นับคำขอที่เริ่มในช่วงวินาที 10–70 ของขั้น', '',
          '## ค่าที่ตั้ง', '', '| config | GPU | max-num-seqs | NGINX upstream |', '|---|---:|---:|---|',
          f"| c1 | 1 | {seqs['c1']} | 127.0.0.1:8001 |", f"| c2 | 1 | {seqs['c2']} | 127.0.0.1:8001 |", f"| c3 | 2 | {seqs['c3']} | 8001 + 8002 (least_conn) |", '',
          f"ทุก config: vLLM · max-model-len {flag('max-model-len')} · gpu-memory-utilization {flag('gpu-memory-utilization')} · LoRA adapter `trained`", '',
+          f"NGINX (`results/serving/nginx*.conf` สำเนาจาก `app/ai/serve/`): ทุก upstream `{' / '.join(sorted(set(re.findall(r'max_fails=[0-9]+ fail_timeout=[0-9a-z]+', (S/'nginx.conf').read_text()))))}`", '',
+          '> ข้อความที่ใช้ยิงโหลด c1–c3 มาจากชุด validation 520 ข้อความ ไม่ใช่ชุดวัดผลลับตาม `ORDER` ที่โจทย์กำหนด · failover ใช้ชุดวัดผลลับ', '',
          '## ความจุ', '', '| config | ความจุ (n สูงสุดที่ผ่าน) |', '|---|---:|']
     L += [f'| {k} | {cap[k]} |' for k in ('c1', 'c2', 'c3', 'failover')]
     L += ['', f"- c2 ÷ c1 = {cap['c2']/cap['c1']:.2f}", f"- c3 ÷ c2 = {cap['c3']/cap['c2']:.2f}", '']
@@ -157,6 +163,12 @@ def serving():
           f"- ผู้ใช้ {fo['n']} คน · คำขอทั้งหมด {fo['requests']} · ล้ม {fo['errors']} ({', '.join(f'{k} {v}' for k, v in fo['kinds'].items())})",
           f"- คำขอที่ล้มจบในช่วงวินาที {fo['first']:.1f}–{fo['last']:.1f} นับจาก t0 · ก่อน/ถึงวินาที 40: {fo['before40']} · หลังวินาที 40: {fo['after40']}",
           f"- ในหน้าต่างวัด error rate = {lv['failover'][0]['error_rate']*100:.2f}% (เกณฑ์ < 1%) → **ความจุ failover = {cap['failover']}** ตามเกณฑ์ (ไม่ผ่าน) แม้หลังวินาที 40 จะ{'ไม่มี error' if not fo['after40'] else 'ยังมี error'}"]
+    fo = json.loads((S/'summary.json').read_text())['failover']
+    L += ['', '## Failover ตามเกณฑ์ของโจทย์ (`failover` ใน `summary.json`)', '', '| ช่วงที่คำขอเริ่ม (วินาทีจาก t0) | error | สตรีมขาด |', '|---|---:|---:|']
+    for w in ('0_30', '30_40', '40_90'): L.append(f"| {w.replace('_', '–')} | {fo['errors_' + w]} | {fo.get('stream_broken_' + w, '—')} |")
+    L += ['', f"- ผล: {'ผ่าน' if fo['pass'] else 'ไม่ผ่าน'} (โจทย์ให้ error ในช่วง 40–90 เป็น 0)"]
+    L += ['- สตรีมที่ขาดทั้งหมดจบพร้อมกันตอนปิด GPU1 · การแบ่งช่วงใช้เวลาเริ่มคำขอ และคำขอที่ยังไม่จบ ณ `stop_utc` นับในช่วง 30–40 · `stop_utc` ถูกบันทึกหลังสั่งปิดเล็กน้อย สตรีมที่ขาดก่อนเวลานั้นจึงตกในช่วง 0–30 ทั้งที่เกิดจากการปิดเครื่อง',
+          '- เกณฑ์นี้ต่างจากค่าในตารางความจุ: ตารางความจุใช้ SLO error rate < 1% ทั้งหน้าต่าง จึงได้ 0']
     write(S/'SERVING.md', L)
     return cap
 

@@ -1,6 +1,6 @@
 # SERVING · ความจุผู้ใช้พร้อมกัน · แทร็ก B
 
-> สร้างด้วย `tools/make_p7_docs.py` จาก `results/serving/summary.json` · `failover_raw.jsonl` · `failover_timeline.json`
+> สร้างด้วย `tools/make_p7_docs.py` จาก `results/serving/summary.json` · `summary-original.json` · `failover_raw.jsonl` · `failover_timeline.json`
 > เกณฑ์ผ่านต่อขั้น (`app/ai/loadgen/summarize.py`): p95 `ttft_ms` ≤ 2000 · p5 `speed_tps` ≥ 15 · error rate < 1% · นับคำขอที่เริ่มในช่วงวินาที 10–70 ของขั้น
 
 ## ค่าที่ตั้ง
@@ -12,6 +12,10 @@
 | c3 | 2 | 256 | 8001 + 8002 (least_conn) |
 
 ทุก config: vLLM · max-model-len 2048 · gpu-memory-utilization 0.90 · LoRA adapter `trained`
+
+NGINX (`results/serving/nginx*.conf` สำเนาจาก `app/ai/serve/`): ทุก upstream `max_fails=1 fail_timeout=30s`
+
+> ข้อความที่ใช้ยิงโหลด c1–c3 มาจากชุด validation 520 ข้อความ ไม่ใช่ชุดวัดผลลับตาม `ORDER` ที่โจทย์กำหนด · failover ใช้ชุดวัดผลลับ
 
 ## ความจุ
 
@@ -80,3 +84,15 @@
 - ผู้ใช้ 64 คน · คำขอทั้งหมด 2749 · ล้ม 32 (stream_broken 32)
 - คำขอที่ล้มจบในช่วงวินาที 30.1–30.1 นับจาก t0 · ก่อน/ถึงวินาที 40: 32 · หลังวินาที 40: 0
 - ในหน้าต่างวัด error rate = 1.77% (เกณฑ์ < 1%) → **ความจุ failover = 0** ตามเกณฑ์ (ไม่ผ่าน) แม้หลังวินาที 40 จะไม่มี error
+
+## Failover ตามเกณฑ์ของโจทย์ (`failover` ใน `summary.json`)
+
+| ช่วงที่คำขอเริ่ม (วินาทีจาก t0) | error | สตรีมขาด |
+|---|---:|---:|
+| 0–30 | 30 | 30 |
+| 30–40 | 2 | 2 |
+| 40–90 | 0 | 0 |
+
+- ผล: ผ่าน (โจทย์ให้ error ในช่วง 40–90 เป็น 0)
+- สตรีมที่ขาดทั้งหมดจบพร้อมกันตอนปิด GPU1 · การแบ่งช่วงใช้เวลาเริ่มคำขอ และคำขอที่ยังไม่จบ ณ `stop_utc` นับในช่วง 30–40 · `stop_utc` ถูกบันทึกหลังสั่งปิดเล็กน้อย สตรีมที่ขาดก่อนเวลานั้นจึงตกในช่วง 0–30 ทั้งที่เกิดจากการปิดเครื่อง
+- เกณฑ์นี้ต่างจากค่าในตารางความจุ: ตารางความจุใช้ SLO error rate < 1% ทั้งหน้าต่าง จึงได้ 0

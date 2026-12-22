@@ -35,7 +35,7 @@ edge = [t for t in status if re.match(r'TC-(R[1-4]|G\d+|PRI)-', t)] + ['TC-NFR-4
 edge_ok = sum(status[t] == 'ผ่าน' for t in edge)
 need = [f'FR-{i:02d}' for i in range(1, 16)] + [f'G{i}' for i in range(1, 13)] + [f'R{i}' for i in range(1, 5)]
 uncovered = [k for k in need if not any(status.get(t) in ('ผ่าน', 'ไม่ผ่าน') for t in trace.get(k, []))]
-sm = json.loads((HW/'results/serving/summary.json').read_text())['capacity']
+sm = json.loads((HW/'results/serving/summary-original.json').read_text())['capacity']
 mc = json.loads((HW/'results/train/model-card.json').read_text())
 b = score(load_jsonl(HW/'results/quality/baseline-val.jsonl')); t = score(load_jsonl(HW/'results/quality/trained-val.jsonl'))
 cost = sum(float(r['amount_usd']) for r in csv.DictReader((HW/'results/vast_billing.csv').open()))
@@ -79,11 +79,21 @@ L += ['', 'รายละเอียด: `results/serving/SERVING.md` · เ�
       '- setup ล้มหลายรอบ (brotli · ไม่มี gcc · DataParallel) → เทรนเริ่มใหม่ 4 ครั้ง เสียราว 25 นาที (บันทึกของผู้ควบคุมเซสชัน)',
       '- `fuser` ไม่ฆ่า vLLM EngineCore → load รอบแรกล้ม · แก้แล้วรันใหม่',
       '- `gpu-failover.gif` อัดใหม่หลัง failover run ขณะ 8002 ยัง down ไม่ใช่ระหว่าง 90 วิของการทดสอบ',
+      '- `results/serving/summary.json` แปลงเป็น schema ของโจทย์ด้วย `tools/make_schema_files.py` หลังลบเครื่อง (คำนวณจาก `loadgen_raw` เดิม ไม่ได้วัดใหม่ · ความจุเท่าเดิม) · ฉบับก่อนแปลงเก็บเป็น `summary-original.json` · sha256 ของ `summary.json` จึงไม่ตรงกับที่บันทึกใน heartbeat',
+      '- `gpu-e2e.gif` เห็นเฉพาะหน้า `/telemetry` ไม่เห็นหน้าส่งรายการและผลราย `request_id`',
+      '- GIF ฉาก GPU ตัดให้เหลือ 20 วิ ความเร็วเดิม (`gpu-failover` วินาที 5–25 · อีก 2 ไฟล์วินาที 0–20) · ฉบับเต็มอยู่ในประวัติ git ก่อน commit นี้ · `TC-FR06-1.gif` เติมขอบขาวจากกว้าง 720 เป็น 960 px',
+      '- เวลาใน `loadgen_raw` เป็นเลขวินาที epoch ไม่ใช่ข้อความ ISO',
+      '- `gpu-load.gif`: ตัวนับของทั้งสอง upstream คงที่ เพราะ loadgen ยิงตรงที่ NGINX ไม่ผ่านเว็บ ตัวนับในหน้า `/telemetry` นับเฉพาะงานของเว็บ',
+      '- โหลด c1–c3 ใช้ข้อความจากชุด validation 520 ข้อความ ไม่ใช่ชุดวัดผลลับตาม `ORDER` · failover ใช้ชุดวัดผลลับ',
+      '- `build-stamp` บนเครื่องเช่าแสดงรหัส commit เป็น `unknown` (ไม่ได้ส่งค่า commit เข้า container)',
+      '- `results/deploy/E2E.md` มี 20 รายการ (โจทย์ให้ 10 รายการแรกของ `ORDER`)',
+      '- `COMPARE.md` ไม่มี `id` ของชุดวัดผลลับที่ผิด เพราะดูครบแล้วไม่พบ (โจทย์ขออย่างน้อย 3)',
+      '- เพิ่มหลังลบเครื่องจากไฟล์ดิบเดิม: `curves.png` · `nginx*.conf` ใน `results/serving/` (สำเนาจาก `app/ai/serve/`) · จำนวนต่อหมวดใน `DATA-CARD.md` · `gpus`/`selected_checkpoint` ใน `train-config.json` · ไฟล์ที่แก้มี sha256 ไม่ตรงกับ heartbeat · ฉบับเดิมของสองไฟล์หลังอยู่ที่ `DATA-CARD-original.md` และ `train-config-original.json`',
       f'- timelapse ช่วง eval มี {frames} เฟรม · val eval รอบหลังรันโดยไม่มี capture (PHASE=serve)',
       '- ไม่มีไฟล์ Billing CSV จากหน้าเว็บ Vast · ใช้ใบแจ้งหนี้จาก API',
       f"- รอบ TC แรกมี {len(cls)} ข้อล้มจากสคริปต์/แผนทดสอบ ({' · '.join(f'{k} {v}' for k, v in kinds.items())}) ไม่ใช่เว็บ",
       f'- K7: `nginx_access.log` มี {len(extra)} request_id ที่ไม่อยู่ในไฟล์ผล predictions/loadgen (ในนี้ {e2e} รายการตรงกับตารางใน `results/deploy/E2E.md`) จึงไม่ 1:1 สมบูรณ์ · ฝั่งไฟล์ผลพบใน nginx ครบ',
-      '- K12 ใน PLAN.md ไม่มีนิยาม จึงไม่ได้ตรวจ · `selfcheck.py` ไม่ได้จับเวลา clone ใหม่ → health ภายใน 600 วิ', '',
+      '- K12 ใน PLAN.md ไม่มีนิยาม จึงไม่ได้ตรวจ · clone ใหม่จาก tag `hw-final` รุ่นก่อนหน้า → health 200 ใน 32 วิ (จับเวลาบนเครื่องผู้สอบ · `selfcheck.py` ไม่ได้ตรวจข้อนี้)', '',
       '## ข้อสรุปตาม Exit Criteria (TEST-PLAN ข้อ 5)', '', '| เกณฑ์ | ผล | ผ่าน |', '|---|---|---|']
 L += [f"| {a} | {v} | {'PASS' if p else 'FAIL'} |" for a, v, p in exit_rows]
 L += ['', f"**ข้อสรุป: {'ส่งมอบได้' if all(p for *_, p in exit_rows) else 'ส่งมอบไม่ได้'}** ตาม Exit Criteria ทั้ง {len(exit_rows)} ข้อ (โหมดจำลอง) · ส่วน Serving บน GPU ตัดสินแยก: c1–c3 มีขั้นที่ผ่าน SLO · กรณี failover ไม่ผ่าน"]

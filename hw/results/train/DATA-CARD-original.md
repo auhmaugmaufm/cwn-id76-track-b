@@ -1,0 +1,19 @@
+# Data card
+
+Source rows: 26872
+
+License: Not specified in source dataset
+
+## Category counts
+
+- ACCOUNT: 5986
+- CANCEL: 950
+- CONTACT: 1999
+- DELIVERY: 1994
+- FEEDBACK: 1997
+- INVOICE: 1999
+- ORDER: 3988
+- PAYMENT: 1998
+- REFUND: 2992
+- SHIPPING: 1970
+- SUBSCRIPTION: 999

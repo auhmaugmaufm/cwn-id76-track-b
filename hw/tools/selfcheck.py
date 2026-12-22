@@ -55,13 +55,21 @@ sh = {k: round(100*v/sum(g.values()), 1) for k, v in g.items()}
 chk('K8 c3: แต่ละ GPU ≥ 20%', set(sh) == PORT and min(sh.values()) >= 20, str(sh))
 # K10
 sys.path.insert(0, str(HW/'app/ai/loadgen')); from summarize import summarize
-sm = json.loads((S/'summary.json').read_text())
+sm = json.loads((S/'summary-original.json').read_text())
 with tempfile.TemporaryDirectory() as d: re_ = summarize(S/'loadgen_raw.jsonl', Path(d)/'s.json')
 key = lambda l: (l['config'], l['n'], l['run'])
 old = {key(l): l for l in sm['levels']}; new = {key(l): l for l in re_['levels']}
 bad = [k for k in new if k not in old or any(abs((new[k][m] or 0) - (old[k][m] or 0)) > .01*abs(new[k][m] or 0) for m in ('requests', 'errors', 'p95_ttft_ms', 'p5_speed_tps', 'tokens_per_s', 'throughput_rps', 'error_rate'))]
-chk('K10 summary.json คำนวณซ้ำจากดิบ ≤ 1%', not bad and len(new) == len(old), f'{len(new)} ขั้น · ไม่ตรง {bad}')
+chk('K10 summary-original.json คำนวณซ้ำจากดิบ ≤ 1%', not bad and len(new) == len(old), f'{len(new)} ขั้น · ไม่ตรง {bad}')
 chk('K10 ความจุตรงพอดี', re_['capacity'] == sm['capacity'], str(re_['capacity']))
+new_ = json.loads((S/'summary.json').read_text()); LV = [(c, l) for c in ('c1', 'c2', 'c3') for l in new_[c]['levels']]
+ol = {(l['config'], l['n'], l['run']): l for l in sm['levels']}
+MAP = (('requests', 'requests', 1), ('ttft_p95_ms', 'p95_ttft_ms', 1), ('speed_p5_tps', 'p5_speed_tps', 1), ('tokens_per_s', 'tokens_per_s', 1), ('throughput_rps', 'throughput_rps', 1), ('error_rate_pct', 'error_rate', 100))
+nb = [(c, l['n']) for c, l in LV if any(abs(l[n]-ol[c, l['n'], l['run']][o]*k) > .01*abs(ol[c, l['n'], l['run']][o]*k) for n, o, k in MAP) or l['pass'] != ol[c, l['n'], l['run']]['pass']]
+chk('summary.json (schema โจทย์) ตรงกับ summary-original ≤ 1%', not nb and len(LV) == sum(l['config'] != 'failover' for l in sm['levels']) and all(new_[c]['capacity'] == sm['capacity'][c] for c in ('c1', 'c2', 'c3')), f'{len(LV)} ขั้น · ไม่ตรง {nb}')
+fo = new_['failover']; chk('failover: error ช่วง 40–90 = 0', fo['pass'] and fo['errors_40_90'] == 0, str(fo))
+vp = jl(R/'train/val_predictions.jsonl'); src_ = jl(R/'quality/baseline-val.jsonl') + jl(R/'quality/trained-val.jsonl')
+chk('val_predictions.jsonl = baseline-val + trained-val และมี truth', vp == src_ and all(x.get('truth') for x in vp), f'{len(vp)}')
 # K2
 tl = [r for n in ('train-log', 'val-log') for r in csv.DictReader((R/f'train/{n}.csv').open())]
 badtag = sum(r['tag'] != TAG for r in tl) + sum(r.get('tag') != TAG for r in lg + preds + [r for v in runs.values() for r in v]) + sum(f[8] != TAG for f in ng.values())

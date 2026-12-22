@@ -1,0 +1,492 @@
+{
+ "run_id": "20261221-192944-gpyb",
+ "mode": "run",
+ "goal": "แทร็ก B SupportTriage: สร้างเว็บ + สคริปต์ GPU + เทสหน่วย ตาม hw/docs/DESIGN.md (บล็อก B01-B12 ตรงกับ hw/plan/blocks.json)",
+ "created": "2026-12-21T19:29:44+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 80,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "B01": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B01",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B01: สร้างโครง Next.js (App Router TS) ที่ /workspace/cwn76-b/hw/app/web/ โดยคัดลอกโครงจาก /workspace/ref/track-a-final/app/web แล้วปรับตาม DESIGN.md §2 (ER) §8 พอร์ต 3430 · db/schema.sql ตาม ER ของ B (รายการข้อความ ไม่ใช่ภาพ: ข้อความ ลำดับ หน่วย ด่วน สถานะ category intent reply conf ฯลฯ ตาม ER) · lib/db.ts migrate อัตโนมัติ · seed 4 บัญชี staff1(U1) staff2(U2) reviewer1 admin1 รหัส Hw-test-pass · เทส tests/migrate.test.ts seed.test.ts (npm install && npx vitest run) · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "depends_on": [],
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:29:56+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "สร้างโครง Next.js App Router TypeScript จากแทร็ก A และปรับ [schema.sql](/workspace/cwn76-b/hw/app/web/db/schema.sql) ให้เป็น ER ของแทร็ก B พร้อมเพิ่มการตรวจคอลัมน์ข้อความใน migration test และสร้างโฟลเดอร์ `app/items/[id]` กับ `app/api/items/[id]/stream` ไว้แล้ว `lib/db.ts` มี migration อัตโนมัติและ seed บัญชีทดสอบอยู่ในโครงที่คัดลอกมา\n\nการรัน Vitest แบบปกติติดข้อผิดพลาด Rosetta ระหว่างเริ่ม worker; รันแบบ single-thread ผ่านครบ 2 ไฟล์ 2 เทส\n\n\nDONE: `web/` โครง Next.js, `db/schema.sql`, migration test · TEST: `npm install && npx vitest run tests/migrate.test.ts tests/seed.test.ts --pool=threads --maxWorkers=1 --minWorkers=1` → ผ่าน 2 ไฟล์ 2 เทส",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B01.md",
+   "ended": "2026-12-21T19:32:08+07:00",
+   "duration_s": 132.1,
+   "review": null
+  },
+  "B02": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B02",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B02: lib/auth.ts · middleware.ts · สิทธิ์ G12 · build-stamp (ข้อความมองเห็น: STUDENT_TAG AI_MODE commit สั้น เวลา UTC instance id) · GET /api/health {\"status\":\"ok\"} · หน้า /login data-testid ตาม DESIGN.md §7 · admin login ไป /telemetry · เทส tests/access.test.ts · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:32:08+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "ตรวจแล้ว `lib/auth.ts`, `middleware.ts`, หน้า `/login`, `/api/health` และ `build-stamp` สอดคล้องกับสเปกที่อ่านมา: G12 จำกัด admin ไว้ที่ telemetry, login พา admin ไป `/telemetry`, test id ตรง DESIGN.md และ build stamp แสดงเป็นข้อความพร้อมเวลา UTC\n\nเพิ่มกรณีตรวจสิทธิ์ admin และขอบเขตหน่วยงาน staff ใน [access.test.ts](/workspace/cwn76-b/hw/app/web/tests/access.test.ts) แล้วรันเทสจริง: **ผ่าน 5 tests**\n\n\nDONE: web/tests/access.test.ts · TEST: `npm test -- tests/access.test.ts` → ผ่าน 5 tests",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B02.md",
+   "ended": "2026-12-21T19:33:25+07:00",
+   "duration_s": 77.0,
+   "review": null
+  },
+  "B03": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B03",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B03: ส่งชุดข้อความ G1 G2 G3 G6 ตาม DESIGN.md §6.1 (submit-text 1 บรรทัด = 1 ข้อความ · แยกด้วย \\n ตัดเฉพาะบรรทัดว่างท้ายสุด · ตรวจก่อน BEGIN · atomic) · G6 429 + Retry-After ตามสูตร DESIGN.md · หน้า /submit · ค่าเกณฑ์ผ่าน lib/rules.ts เท่านั้น (B05 สร้างไฟล์ ถ้ายังไม่มีให้ import จาก stub ที่ export ฟังก์ชันตามชื่อที่ DESIGN.md ระบุ) · เทสหน่วยค่าขอบทุกจุดใน TEST-DATA.md · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B02"
+    ],
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B02"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:33:26+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "ทำ B03 แล้ว: หน้า `/submit` ส่งข้อความแบบหนึ่งบรรทัดต่อรายการ, ตรวจ G1/G2/G3 ก่อนแตะฐานข้อมูล และบันทึกทั้งชุดใน transaction เดียว ส่วน G6 ล็อกคิว ตรวจ P และ rollback เมื่อเกิน 200 พร้อมตอบ 429 และ `Retry-After` ตามสูตรใน DESIGN §6.1 ค่าเกณฑ์ใช้ฟังก์ชันจาก `rules.ts`\n\n**ผลเทส**\n\n- `cd web && npm test -- --run tests/submit-rules.test.ts` — ผ่าน 5 tests\n- `cd web && npm test` — ไม่ผ่าน: 35 failed, 30 passed, 2 skipped; พบเทสเดิมที่อ้าง upload/`insertBatch`, ความล้มเหลวจาก schema ที่ยังมีโค้ดภาพเดิม, timeout หลายเทส และกติกา G6 ใน `rules.test.ts` ที่คาด cap 201 เมื่อ `BUG_MODE=1`\n- `cd web && npm run typecheck` — ไม่ผ่านจาก dispatcher ที่ส่ง `Answer` คนละรูปแบบ และเทสเก่าที่ยังอ้าง `submit-rules`/`insertBatch`\n\n\nDONE: web/app/submit/page.tsx, web/app/submit/submit-form.tsx, web/app/api/submit/route.ts, web/lib/text.ts, web/lib/submit.ts, web/lib/submit-rules.ts, web/lib/rules.ts, web/tests/submit-rules.test.ts · TEST: `cd web && npm test -- --run tests/submit-rules.test.ts` → ผ่าน 5 tests; full suite/typecheck ยังไม่ผ่านตามรายละเอียดข้างต้น",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B03.md",
+   "ended": "2026-12-21T19:36:48+07:00",
+   "duration_s": 202.1,
+   "review": null
+  },
+  "B04": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B04",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B04: Dispatcher Outbox ตาม DESIGN.md §5 §6.2 §6.3 §6.4 และ §3 sequence · เรียก NGINX AI_BASE_URL แบบสตรีม SSE (OpenAI-compatible, logprobs, §5.1–5.4) หา conf_pct จาก token หมวด (§5.3) · G4 ด่วน 4:1 + has_normal · seq · G5 ลองซ้ำพร้อม header X-Attempt · JSON แปลงไม่ได้ = ERROR ทันทีไม่ลองซ้ำ (ตามที่ DESIGN.md ระบุ) · poison → ERROR · หลาย worker ไม่หยิบซ้ำ · Test API reset/dispatcher pause · telemetry up/down §6.4 (30 วินาที) · เก็บ TTFT สำหรับ data-ttft-ms · เทสหน่วยการเลือกงานทุกสถานการณ์ใน TEST-DATA.md · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B03"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B03"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:36:48+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "value": "B04 เสร็จแล้ว: เปลี่ยน [dispatcher.ts](/workspace/cwn76-b/hw/app/web/lib/dispatcher.ts) ให้ประมวลผลข้อความผ่าน OpenAI-compatible SSE, คำนวณ `conf_pct` จาก logprobs, บันทึกร่างและ TTFT, ใช้ G4/G5 รวมถึงจบ JSON ที่ผิดเป็น `ERROR` ทันที เพิ่ม [SSE stream route](/workspace/cwn76-b/hw/app/web/app/api/items/[id]/stream/route.ts) และทำให้ endpoint pause รอ claim lock ก่อนตอบกลับ\n\nผลตรวจ: เทส G4 ผ่าน 6/6 และ production build ผ่าน ส่วน `npm test` รวมยังไม่ผ่านจากปัญหาเดิมในชุดงาน: `rules.test.ts` ขัดกับ cap 200 ใน DESIGN, `postgres.test.ts` อ้าง `insertBatch`/schema เก่า, `override.test.ts` อ้างคอลัมน์ `filename` และ `b11-review.test.ts` import `submit-rules` ที่ไม่มีอยู่\n\n\nDONE: `web/lib/dispatcher.ts`, `web/app/api/items/[id]/stream/route.ts`, `web/app/api/test/dispatcher/route.ts`, `web/lib/rules.ts` · TEST: `npm test -- tests/selection.test.ts` → ผ่าน 6/6; `npm run build` → ผ่าน; `npm test` → ล้มจากปัญหาเดิมในชุดทดสอบกลุ่มอื่น",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B04.md",
+   "ended": "2026-12-21T19:41:59+07:00",
+   "duration_s": 310.8,
+   "review": null
+  },
+  "B05": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B05",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B05: (งานนี้เท่านั้นที่เปิด /workspace/cwn76-b/hw/docs/BUGS-SECRET.md ได้) web/lib/rules.ts ไฟล์เดียว: ค่าเกณฑ์ R1–R4 + G7 ของ B ทั้งหมด + BUG_MODE=1 ตาม BUGS-SECRET.md (BUG_MODE=0 ถูกต้องตามโจทย์) · ห้ามเขียนรายละเอียดบั๊กในคอมเมนต์หรือชื่อฟังก์ชัน ใช้ชื่อกลาง ๆ · เทส tests/rules.test.ts ครอบทุกแถว TEST-DATA ส่วน 2 ทั้งสองโหมด · export ฟังก์ชันที่ B03 ต้องใช้ (G1–G3 ค่าขอบ) ด้วย · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B01"
+    ],
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B01"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:32:08+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "แก้ [rules.ts](/workspace/cwn76-b/hw/app/web/lib/rules.ts) ให้ใช้กติกา SupportTriage, ลำดับ G7, ค่า BUG_MODE และ export ขอบเขตพร้อมตัวตรวจ G1–G3 แล้วปรับ [rules.test.ts](/workspace/cwn76-b/hw/app/web/tests/rules.test.ts) ให้ครอบคลุมข้อมูลส่วน 2 ทั้งสองโหมด\n\n\nDONE: `web/lib/rules.ts`, `web/tests/rules.test.ts` · TEST: `npm test -- --run tests/rules.test.ts` → ผ่าน 6 testsใน 1 test file",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B05.md",
+   "ended": "2026-12-21T19:34:10+07:00",
+   "duration_s": 121.9,
+   "review": null
+  },
+  "B06": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "doc",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B06",
+    "account": "any",
+    "kind": "doc",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B06: หน้า /results และ /items/[id] (reply-draft สตรีม SSE ไปเบราว์เซอร์ DESIGN.md §5.4 + data-ttft-ms) · override G8 (เหตุผล ≥10 code point: แก้ผลด่วน=9 แก้ผลด่วนจ=10) · แอตทริบิวต์ result-row ทุกตัวตาม DESIGN.md §7 ส่วนที่ 4 มองเห็น/อ่านได้ · เทสหน่วย G8 · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B04",
+     "B05"
+    ],
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B04",
+    "B05"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T19:41:59+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "B06 เสร็จทางโค้ด และเทส G8 ผ่านจริง แต่ผมยังไม่ได้รันเว็บจริงเปิด `/results` กับ `/items/[id]` ในเบราว์เซอร์ จึงยังไม่เห็นสตรีม SSE ทำงานจริง\n\n- **`/results`**:\n  - เขียนใหม่ให้ตรง schema ของ B (เดิมยังเป็นโครงแทร็ก A)\n  - `result-row` มีแอตทริบิวต์ครบตาม §7 ส่วนที่ 4: `data-item` (ใช้ `item_no`), `data-unit`, `data-urgent`, `data-status`, `data-original-status`, `data-seq`, `data-attempts`, `data-upstream`, `data-request-id`\n  - ค่าทั้งหมดแสดงเป็นข้อความในตารางด้วย พร้อมลิงก์ไป `/items/:id`\n  - staff เห็นเฉพาะหน่วยตัวเอง และปุ่ม `override-open` ขึ้นเฉพาะ reviewer\n- **`/items/[id]`**:\n  - หน้าใหม่ แสดง `reply-draft` พร้อม `data-ttft-ms`\n  - ส่วน client ต่อ EventSource ไปที่ `/api/items/:id/stream` อัปเดตข้อความตาม event `draft` และปิดเมื่อได้ `final`\n  - staff เปิดรายการของหน่วยอื่นไม่ได้ (404)\n  - ผมเพิ่มการตรวจ session กับสิทธิ์หน่วยให้ route สตรีม (401/403) เพราะของเดิมไม่ตรวจเลย\n- **G8**:\n  - `lib/override.ts` มีตรรกะนับ code point อยู่แล้ว (`แก้ผลด่วน` = 9 ปฏิเสธ, `แก้ผลด่วนจ` = 10 รับ)\n  - ผมย้ายค่าเกณฑ์ 10 ไปอยู่ใน `lib/rules.ts` ที่เดียวตามบทเรียนแทร็ก A\n  - ผมแก้ `tests/override.test.ts` ให้ใช้ schema ของ B เพราะ INSERT เดิมใช้คอลัมน์ `filename` กับ `image` ของแทร็ก A ส่วนกรณีทดสอบไม่ได้แก้\n\n**ผลเทส:** `npx vitest run tests/override.test.ts` → 1 ไฟล์ 28 เทสผ่านหมด (ขอบ 9/10/11, ทุกคู่เปลี่ยนสถานะในกลุ่ม OK/WARN/ALERT/INVALID, ERROR/QUEUED/PROCESSING แก้ไม่ได้, `original_status` ไม่เปลี่ยน)\n\n**ที่ยังค้าง:** `npx tsc --noEmit` ยังมี error ในไฟล์เทสของบล็อกอื่น (`b11-review.test.ts`, `postgres.test.ts`) ซึ่งผมไม่ได้แตะ ไฟล์ที่ผมเขียนหรือแก้ไม่มี error\n\n\nDONE: web/app/results/page.tsx · web/app/items/[id]/page.tsx · web/app/items/[id]/reply-draft.tsx · web/app/api/items/[id]/stream/route.ts · web/lib/rules.ts · web/lib/override.ts · web/tests/override.test.ts · TEST: cd /workspace/cwn76-b/hw/app/web && npx vitest run tests/override.test.ts → 28 passed (ยังไม่ได้รันเว็บจริง/SSE ในเบราว์เซอร์)",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B06.md",
+   "ended": "2026-12-21T19:43:05+07:00",
+   "duration_s": 65.8,
+   "review": null
+  },
+  "B07": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "doc",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B07",
+    "account": "any",
+    "kind": "doc",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B07: หน้า /report + CSV G9 G10 G11 (ok_rate ปัดครึ่งขึ้น · total = OK+WARN+ALERT+INVALID+ERROR · แถวต่อทีม · data-* ตาม §7) · หน้า /telemetry (แถว upstream-row มองเห็นข้อความ) · เทสหน่วย · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B06"
+    ],
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B06"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T19:43:05+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "ผ่านเฉพาะส่วนของ B07 ส่วนเทสรวมยังมี 1 เคสแดงของงานอื่น (`rules.test.ts` ที่ B03 แจ้งไว้แล้ว)\n\nหน้า `/report`, CSV และหน้า `/telemetry` มีโค้ดอยู่แล้ว และตรง DESIGN §7 ทุกข้อ (แถวต่อทีม, data-* ครบ, แถว upstream-row เห็นข้อความ) ผมแก้จุดที่ผิดสเปกจุดเดียว: เกณฑ์สีแดง G10 ในโค้ดเดิมเป็น 70.0 แต่สเปกคือ < 60.0\n\n- **เกณฑ์ G10:** ย้ายค่าไปไว้ใน `lib/rules.ts` เป็น `G10_RED_BELOW_TENTHS = 600` และให้ `lib/report.ts` อ่านจากที่นั่น ตามกติกาให้ค่าเกณฑ์อยู่ในไฟล์เดียว\n- **เทส:** แก้ `tests/report.test.ts` ให้ตรงสเปกที่ 59.9 → red, 60.0 และ 60.1 → none และเพิ่มเคสแถวทีมว่างได้ `NA`, เคส 33.3 → red และเคส CSV ตรงกับแถวรายงาน\n- **เทสที่รัน:** `npx vitest run tests/report.test.ts tests/rules.test.ts` → รวม 13 เทส ผ่าน 12 แดง 1 เคส\n- **เคสที่แดง:** `rules.test.ts:67` คาดว่าโหมดบั๊กยอมให้เพิ่มรายการเมื่อคิวเต็ม 200 (cap 201) ขณะที่ DESIGN §6.1 กำหนด cap คงที่ 200 ผมไม่ได้แก้เทสนี้เพราะไม่ใช่งานของ B07\n- **`tsc --noEmit`:** ไม่มี error จากไฟล์ของ B07 (ตรวจเฉพาะบรรทัดที่เกี่ยวกับ report, telemetry และ rules.ts)\n\nที่ยังไม่ได้ทำ: `app/layout.tsx` ยังเป็นของแทร็ก A คือ title เป็น \"BloodCount\" และ `STUDENT_TAG` ตัวเริ่มต้นเป็น `hw-76a-vul8gd` ซึ่งอยู่นอกงานนี้ จึงไม่ได้แก้\n\n\nDONE: web/lib/rules.ts · web/lib/report.ts · web/tests/report.test.ts · TEST: npx vitest run tests/report.test.ts tests/rules.test.ts → report.test.ts ผ่านทั้งหมด · rules.test.ts แดง 1 เคส (cap 201 ของ B03 ไม่เกี่ยวกับ B07)",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B07.md",
+   "ended": "2026-12-21T19:43:47+07:00",
+   "duration_s": 42.1,
+   "review": null
+  },
+  "B08": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B08",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B08: (1) nginx/templates/default.conf.template ตาม DESIGN.md §5.6 (least_conn · proxy_next_upstream error timeout non_idempotent · proxy_connect_timeout 2s · max_fails=1 fail_timeout=30s · proxy_buffering off · log_format hw ช่องสุดท้าย tag · log ที่ hw/app/logs/nginx_access.log · client_max_body_size 200m · ตรวจ key จาก env ผ่าน envsubst) (2) mock-ai/server.py สตรีม SSE ตาม DESIGN.md §7 ส่วนที่ 3: ส่วนนำ [[<CATEGORY>:<conf_pct>:<reply_len>]] · ไม่มี = ORDER/90/120 · logprob token หมวด = ln((conf_pct+0.5)/100) · reply = x ×reply_len ส่งทีละ 10 ตัวห่าง 100 ms · หน่วง MOCK_DELAY_MS · poison → 500 · fail2 → 500 เมื่อ X-Attempt ≤ 2 · stream_options.include_usage (3) docker-compose.yml (web db nginx mock-ai-0 mock-ai-1 · ส่ง VAST_INSTANCE_ID COMMIT_SHORT) + .env.example ตาม DESIGN.md §7 ส่วนที่ 1 (STUDENT_TAG=hw-76b-g4jy8g) · clone ใหม่ + cp .env.example .env ต้องรันได้ · (4) pytest ของ mock ผ่าน (venv /workspace/venv-b) · docker compose config ไม่ error · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "depends_on": [],
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:29:56+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "สร้างไฟล์ NGINX, mock AI พร้อม SSE, compose และ `.env.example` แล้ว รวมถึงทดสอบ mock ใหม่ 3 กรณี\n\n- `/workspace/venv-b/bin/python -m pytest -q mock-ai/test_server.py` → **3 passed**\n- `cp .env.example .env && docker compose config -q` → **ผ่าน**\n- `python3 -m py_compile mock-ai/server.py` → **ผ่าน**\n\n**CONFLICT:** B08 ระบุ `client_max_body_size 200m` แต่ DESIGN.md §5.6 ระบุ `32m`; ไฟล์ใช้ `200m` ตามคำขอ B08\n\n\nDONE: nginx/templates/default.conf.template, mock-ai/server.py, mock-ai/test_server.py, mock-ai/Dockerfile, docker-compose.yml, .env.example, shared/mock_prefix.json · TEST: pytest → 3 passed; docker compose config -q → ผ่าน",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B08.md",
+   "ended": "2026-12-21T19:32:09+07:00",
+   "duration_s": 132.7,
+   "review": null
+  },
+  "B09": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B09",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B09: สคริปต์เทรน/วัดผลของ B ตาม /workspace/cwn76-b/SPEC-GPU-B.md (ส่วน 4.2 แทร็ก B และ 4.3) และ DESIGN.md §5.7 ที่ /workspace/cwn76-b/hw/app/ai/: train/make_split.py · train/prompt.md + prompt.py · train/train.py (LoRA bf16 ไม่มี GPU ให้เทสได้ด้วยโมเดลเล็ก/ข้ามส่วน GPU · csv schema ตาม spec) · eval/run_eval.py · eval/score_val.py (macro_f1_category 3 ตำแหน่ง · acc_intent · json_valid_pct) · tests/ pytest: ตัวอย่าง 6 ข้อความได้ macro_f1 0.656 (ดูตัวอย่างใน PROBLEM.md/TEST-DATA.md) · SEED ต้องได้ 1313586036 จาก nonce g4jy8geud7qr · ORDER · make_split 8,000/800 ไม่มี i mod 10 = 9 (ถ้าไม่มี dataset ให้เทสด้วยข้อมูลจำลองโครงเดียวกัน) · ยืมแนวจาก /workspace/ref/track-a-final/app/ai/eval และ train (A) · ห้ามใช้ชุด test/แถว i mod 10 = 9 · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "depends_on": [],
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:29:56+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "medium",
+   "value": "สร้างสคริปต์ split, prompt, LoRA train, eval, score และ pytest ใต้ [ai/](</workspace/cwn76-b/hw/app/ai/>) โดย split ใช้กอง train `i mod 10 = 0–7` และ validation `i mod 10 = 8` ตามเอกสาร พร้อมกันแถว `i mod 10 = 9` ออก\n\nรันเทสจริงแล้ว: `5 passed in 0.08s` และ `py_compile` ผ่าน สคริปต์เทรน GPU ยังไม่ได้รัน เพราะต้องใช้ชุดข้อมูลและสภาพแวดล้อมโมเดล\n\n\nDONE: สร้างไฟล์ใน `hw/app/ai/{train,eval,tests}` · TEST: `/workspace/venv-b/bin/python -m pytest -q` → 5 passed; `py_compile` → ผ่าน",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B09.md",
+   "ended": "2026-12-21T19:33:37+07:00",
+   "duration_s": 220.5,
+   "review": null
+  },
+  "B10": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "code",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B10",
+    "account": "any",
+    "kind": "code",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B10: serve + loadgen + dashboard + runbook ของ B ตาม /workspace/cwn76-b/SPEC-GPU-B.md และ DESIGN.md §5.5 §5.7: ที่ /workspace/cwn76-b/hw/app/ai/ และ /workspace/cwn76-b/hw/app/dashboard/ และ /workspace/cwn76-b/hw/: serve/serve.sh (vLLM 8001 GPU0 · 8002 GPU1 · --enable-lora --lora-modules trained=<adapter> · --max-num-seqs 256 --gpu-memory-utilization 0.90 --max-model-len 2048 · c1 max-num-seqs 1 · ไม่ใช้ sudo · ulimit -n 65535) · serve/nginx.conf nginx_c1.conf nginx_c2.conf (DESIGN.md §5.5 · key ผ่าน include /etc/nginx/hw_key.conf ไม่ commit) · loadgen/loadgen.py (closed-loop สตรีม stream_options.include_usage · t_first = chunk แรกที่มีข้อความ · ttft_ms speed_tps stream_broken · completion_tokens<2 = error · ข้ามไฟล์ ._*) · summarize.py · run_failover.py (kill พอร์ต 8002 ด้วย fuser) · dashboard/ (หน้า 4 ช่อง · agent.py · capture.py · record_gif ฯลฯ ให้ปรับจาก /workspace/ref/track-a-final/app/dashboard ที่ใช้งานได้จริงแล้ว แก้ path/พอร์ต/ชื่อไฟล์ผลของ B) · ai/setup_remote.sh (venv --system-site-packages · uv pip vllm peft trl ฯลฯ · ส่ง HF_TOKEN ทาง env แล้ว unset · ไม่ sudo) · hw/RUNBOOK-GPU.md: ปรับจาก /workspace/ref/track-a-final/RUNBOOK-GPU.md ให้เป็นค่าจริงของ B (tag hw-76b-g4jy8g nonce g4jy8geud7qr examinee 76b · vLLM · LoRA · พอร์ต 8001/8002 · เพดานงบ B $1.50) ครบทุก phase และทุกบรรทัดคัดลอกวางได้ · เทส pytest: percentile SEED ORDER summarize ด้วยข้อมูลจำลอง · bash -n ทุกบล็อกใน RUNBOOK · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B08",
+     "B09"
+    ],
+    "difficulty": 3,
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08",
+    "B09"
+   ],
+   "planned": "cyolo1",
+   "started": "2026-12-21T19:33:37+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "value": "ทำ B10 แล้ว: เพิ่ม vLLM serving และ NGINX สำหรับพอร์ต 8001/8002, loadgen แบบสตรีม, summarize, failover, dashboard และ runbook ของ Track B\n\nไฟล์หลัก: [serve.sh](/workspace/cwn76-b/hw/app/ai/serve/serve.sh), [loadgen.py](/workspace/cwn76-b/hw/app/ai/loadgen/loadgen.py), [summarize.py](/workspace/cwn76-b/hw/app/ai/loadgen/summarize.py), [dashboard/agent.py](/workspace/cwn76-b/hw/app/dashboard/agent.py), [RUNBOOK-GPU.md](/workspace/cwn76-b/hw/RUNBOOK-GPU.md)\n\nตรวจแล้ว:\n\n- pytest: **8 passed**, มี Starlette deprecation warning 1 รายการ\n- `bash -n`: ผ่านทั้ง **24 บล็อก** ใน runbook และสคริปต์ setup/serve\n- ยังไม่ได้ทดสอบการให้บริการบน GPU จริง\n\nDONE: serve, NGINX, loadgen, summarize, failover, dashboard, runbook และเทส · TEST: pytest + bash -n → ผ่าน",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B10.md",
+   "ended": "2026-12-21T19:44:59+07:00",
+   "duration_s": 681.9,
+   "review": null
+  },
+  "B11": {
+   "status": "ok",
+   "spec": "any",
+   "kind": null,
+   "type": "review",
+   "pinned": false,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "B11",
+    "type": "review",
+    "worker": "yolo1",
+    "reviewer": "cyolo1",
+    "max_rounds": 2,
+    "depends_on": [
+     "B07"
+    ],
+    "difficulty": 3,
+    "criteria": "ตรวจเทียบ DESIGN.md และ REQUIREMENTS.md: ชื่อ data-testid ตรงทุกตัว · พอร์ต/ชื่อ service ตรง · กติกา G1-G12 และ R1-R4 ทำถูกที่ค่าขอบ (ใช้ TEST-DATA.md) · G2 ไม่ตรวจ magic bytes · B04 เลือกงานไม่ซ้ำเมื่อหลาย worker · ไม่มีฟีเจอร์นอกสเปก · ไม่มี secret ในโค้ด",
+    "prompt": "ตรวจโค้ดบล็อก B03-B07 ใน /workspace/cwn76-b/hw/app/web/ เทียบสเปก /workspace/cwn76-b/hw/docs/DESIGN.md และ REQUIREMENTS.md · เขียนรายงานปัญหา (ไฟล์:บรรทัด · ระดับ · วิธีแก้) ที่ /workspace/cwn76-b/hw/test/CODE-REVIEW-B11.md · worker แก้ปัญหาระดับสูงทุกข้อในโค้ด แล้วรันเทสหน่วยซ้ำให้ผ่าน · ห้ามเพิ่มฟีเจอร์",
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "timeout": 3600,
+    "account": "any",
+    "board": true
+   },
+   "depends_on": [
+    "B07"
+   ],
+   "started": "2026-12-21T19:43:47+07:00",
+   "account": "cyolo1",
+   "model": "gpt-6-luna",
+   "effort": "high",
+   "rounds": 1,
+   "value": "I reviewed B03–B07 and wrote the report to `hw/test/CODE-REVIEW-B11.md`. I found 4 high, 3 medium and 6 low issues, and fixed all the high and medium ones. The web unit tests now pass: **11/11 files, 74 passed, 2 skipped**. `tsc --noEmit` is clean and `npm run build` succeeds. Before the fixes, 7 test files were red and tsc had 5 errors.\n\nThe one fix I couldn't fully verify is the Docker change (H2). Docker on this machine can't run containers, so B12 needs to confirm it with a real `docker compose up -d --build`.\n\n**High (all fixed):**\n- **H1 · G6 ignored `BUG_MODE`** (`lib/rules.ts:20`): B03 removed the G6 bug mode, which FR-13 and V17 require (BUG_MODE=1 must break 3 rules at their boundaries). The accept limit is now `200 + MODE`, and the `Retry-After` formula still uses 200.\n- **H2 · Neither image contained `shared/mock_prefix.json`.** The Docker build context was `./web` and `./mock-ai`, so `lib/text.ts` would make `/api/submit` return 500 on every request, and mock-ai would crash on import. I changed both build contexts to `hw/app`, added `COPY shared /shared` to both Dockerfiles, and added `hw/app/.dockerignore`. This touches mock-ai (B08) because it is the same root cause.\n  - What I could check: `docker compose config` passes, and a COPY-only image built from the new context contains `/shared/mock_prefix.json` and keeps out `node_modules`, `.next` and `.env`.\n- **H3 · admin1 could open `/items/:id` and read customer messages** (breaks G12). I added `/items/` to the middleware rule and a role check in the item page and the SSE route.\n- **H4 · Test suite red.** `b11-review.test.ts` and `postgres.test.ts` still used Track A modules, so the G4/G5/G6 database tests never ran. I rewrote both for Track B. I also raised the test timeout to 30s, because the PGlite-based tests (migrate, seed, report, override) only timed out when run in parallel.\n\n**Medium (fixed):**\n- **M1:** Submit trimmed every trailing blank line; DESIGN §6.1 allows dropping only one.\n- **M2:** `/login` and `/submit` were prerendered as static pages, so the UTC time in `build-stamp` was frozen at build time.\n- **M3:** The layout still used Track A's default `STUDENT_TAG` and the BloodCount name.\n\n**Low (not fixed, listed in the report):** these are cleanup items, such as the leftover `filename` field and `lib/answer.ts`, the cookie name `bloodcount_session`, and the stream reader not being cancelled after `[DONE]`.\n\nThe 2 skipped tests need a real PostgreSQL (`TEST_DATABASE_URL`), which this machine doesn't have. I added no new features.\n\n\nDONE",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B11.md",
+   "ended": "2026-12-21T19:55:22+07:00",
+   "duration_s": 694.1,
+   "review": "APPROVED รอบ 1 โดย cyolo1"
+  },
+  "B12": {
+   "status": "ok",
+   "spec": "any",
+   "kind": "doc",
+   "type": "task",
+   "pinned": false,
+   "difficulty": 2,
+   "spec_node": {
+    "id": "B12",
+    "account": "any",
+    "kind": "doc",
+    "prompt": "อ่านกติกา /workspace/cwn76-b/RULES-FOR-AGENTS-B.md ก่อน (โดยเฉพาะส่วน \"บทเรียนจากแทร็ก A\" และโค้ดอ้างอิง /workspace/ref/track-a-final/app ที่ยืมโครงได้) แล้วทำบล็อก B12: เขียน Playwright smoke V1–V17 ที่ /workspace/cwn76-b/hw/test/e2e/v-smoke.spec.ts ตาม DESIGN.md §7 ส่วนที่ 5 (ปรับจาก /workspace/ref/track-a-final ถ้ามี) · playwright.config.ts · fixtures ข้อความตาม TEST-DATA.md (ใช้ส่วนนำ [[CAT:conf:len]]) · ยังไม่ต้องรัน spec แต่ npx playwright test --list ต้องผ่าน · ยึด /workspace/cwn76-b/hw/docs/DESIGN.md ของแทร็ก B เป็นสเปก · ห้ามเปลี่ยนชื่อ data-testid พอร์ต service field และห้ามเพิ่มฟีเจอร์นอกสเปก · ต้องรันเทสจริงและแสดงผล · บรรทัดสุดท้ายรูปแบบ DONE/BLOCKED",
+    "depends_on": [
+     "B08",
+     "B11"
+    ],
+    "cwd": "/workspace/cwn76-b/hw/app",
+    "difficulty": 2,
+    "timeout": 3600,
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "B08",
+    "B11"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T19:55:22+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "medium",
+   "value": "สร้าง spec แล้ว และ `npx playwright test --list` ผ่าน (17 เทส) แต่ยังไม่ได้รันกับเว็บจริง ตามคำสั่ง \"ยังไม่ต้องรัน spec\" ส่วน `npx tsc --noEmit` ผ่านโดยไม่มี error\n\nข้อควรรู้:\n- **โครงเทส:** เขียน V1–V17 ใหม่ โดยยืมโครงจาก `v-smoke.spec.ts` ของแทร็ก A ที่ `/workspace/cwn76-a/hw/test/e2e/` ฉบับใน `/workspace/ref/track-a-final` ไม่มี spec ฉบับแทร็ก A เปลี่ยนจากส่งไฟล์ภาพเป็นพิมพ์ข้อความลง `submit-text` และส่งชุดทาง API ด้วย JSON `{lines, urgent}`\n- **fixtures:** เป็นไฟล์ TS (`fixtures.ts`) ที่ใช้ส่วนนำ `[[CAT:conf:len]]` ครอบคลุม R1–R4 และ G7\n- **V17:** รันเมื่อตั้ง `BUG_BASE_URL` (เว็บที่ `BUG_MODE=1`) ถ้าไม่ตั้งจะถูกข้าม ตัวเทสตรวจ R1–R4, G1, G3 และ G6 แล้วคาดว่าผิดอย่างน้อย 3 ข้อ ผมไม่ได้เปิด `BUGS-SECRET.md`\n- **V16:** ใช้ `docker compose stop mock-ai-1` ข้ามได้ด้วย `SKIP_DOCKER=1`\n- **การรัน:** ใช้ Docker ในเครื่องนี้ไม่ได้ จึงยังไม่ได้ยืนยัน `docker compose up -d --build` และยังไม่ได้รัน spec ใครมีเครื่องที่รัน Docker ได้ต้องรัน `npx playwright test` จาก `/workspace/cwn76-b/hw/test` เมื่อเว็บขึ้นแล้ว\n- **log ของ nginx:** เดาตำแหน่งคอลัมน์จาก `log_format hw` ใน `default.conf.template` คือ upstream คอลัมน์ 3, status คอลัมน์ 6 และ URI ขึ้นต้นด้วย `/v1/` ส่วน URI จริงที่ nginx ส่งต่อยังไม่ได้ตรวจ\n\nไฟล์ที่สร้างทั้งหมดอยู่ใน `/workspace/cwn76-b/hw/test`: `e2e/v-smoke.spec.ts`, `e2e/fixtures.ts`, `playwright.config.ts`, `package.json`, `tsconfig.json`\n\n\nDONE: /workspace/cwn76-b/hw/test/e2e/v-smoke.spec.ts, e2e/fixtures.ts, playwright.config.ts, package.json, tsconfig.json · TEST: `npx tsc --noEmit && npx playwright test --list` → ผ่าน, Total: 17 tests in 1 file (ยังไม่ได้รัน spec จริง ตามคำสั่ง · Docker ใช้ไม่ได้บนโฮสต์นี้)",
+   "error": "",
+   "out": "/workspace/.agent-team/20261221-192944-gpyb/out/B12.md",
+   "ended": "2026-12-21T19:57:34+07:00",
+   "duration_s": 132.1,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 3.7s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T19:29:51+07:00",
+    "source": "/usage",
+    "session_pct": 2,
+    "session_resets": "Dec 22, 12:20am (Asia/Bangkok)",
+    "week_pct": 19,
+    "week_resets": "Dec 27, 8am (Asia/Bangkok)"
+   }
+  },
+  "cyolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 6.7s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "cyolo1",
+    "source": "sessions rollout",
+    "as_of": "2026-12-21T11:28:06+07:00",
+    "primary": {
+     "used_percent": 0.0,
+     "window_minutes": 43200,
+     "resets": "2027-01-20 11:28"
+    },
+    "week_pct": 0,
+    "plan": "free"
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1",
+  "cyolo1"
+ ]
+}

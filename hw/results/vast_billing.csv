@@ -1,0 +1,5 @@
+source,instance_id,type,description,quantity,rate,amount_usd,timestamp
+"vastai show invoices --raw (API, not website export)",67141418,charge,Instance 67141418 GPU  charge:    hours * $/hr,1.815,0.4267,0.774,1797811200
+"vastai show invoices --raw (API, not website export)",67141418,charge,Instance 67141418 storage charge: hours * $/hr,1.833,0.0185,0.034,1797811200
+"vastai show invoices --raw (API, not website export)",67141418,charge,Instance 67141418 download charge,11.800,0.005,0.063,1797811200
+"vastai show invoices --raw (API, not website export)",67141418,charge,Instance 67141418 upload charge,0.210,0.007,0.001,1797811200

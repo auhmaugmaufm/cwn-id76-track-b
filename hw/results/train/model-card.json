@@ -1,0 +1,13 @@
+{
+  "tag": "hw-76b-g4jy8g",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "method": "LoRA",
+  "train_seconds": 2315.66,
+  "files": [
+    {
+      "name": "weights/adapter.tar.gz",
+      "sha256": "486a68d353fb942995d801b789685e731cea776653c95e9643994d892fb704fb",
+      "bytes": 124531399
+    }
+  ]
+}

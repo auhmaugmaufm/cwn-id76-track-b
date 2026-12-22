@@ -62,7 +62,8 @@
 - `build-stamp` บนเครื่องเช่าแสดงรหัส commit เป็น `unknown` (ไม่ได้ส่งค่า commit เข้า container)
 - `results/deploy/E2E.md` มี 20 รายการ (โจทย์ให้ 10 รายการแรกของ `ORDER`)
 - `COMPARE.md` ไม่มี `id` ของชุดวัดผลลับที่ผิด เพราะดูครบแล้วไม่พบ (โจทย์ขออย่างน้อย 3)
-- เพิ่มหลังลบเครื่องจากไฟล์ดิบเดิม: `curves.png` · `nginx*.conf` ใน `results/serving/` (สำเนาจาก `app/ai/serve/`) · จำนวนต่อหมวดใน `DATA-CARD.md` · `gpus`/`selected_checkpoint` ใน `train-config.json` · ไฟล์ที่แก้มี sha256 ไม่ตรงกับ heartbeat · ฉบับเดิมของสองไฟล์หลังอยู่ที่ `DATA-CARD-original.md` และ `train-config-original.json`
+- เพิ่มหลังลบเครื่องจากไฟล์ดิบเดิม: `curves.png` · `nginx*.conf` ใน `results/serving/` (สำเนาจาก `app/ai/serve/`) · จำนวนต่อหมวดใน `DATA-CARD.md` · `DATA-CARD.md` ที่แก้มี sha256 ไม่ตรงกับ heartbeat · ฉบับเดิมอยู่ที่ `DATA-CARD-original.md`
+- `train-config.json` คงฉบับที่เขียนบนเครื่องเช่า (sha256 ตรงกับ heartbeat) จึงไม่มีช่อง `gpus` (ใช้ 1 ใบ) และ `selected_checkpoint` (ใช้ adapter ที่ step สุดท้าย · ดู `model-card.json`)
 - timelapse ช่วง eval มี 13 เฟรม · val eval รอบหลังรันโดยไม่มี capture (PHASE=serve)
 - ไม่มีไฟล์ Billing CSV จากหน้าเว็บ Vast · ใช้ใบแจ้งหนี้จาก API
 - รอบ TC แรกมี 10 ข้อล้มจากสคริปต์/แผนทดสอบ (script 9 · plan 1) ไม่ใช่เว็บ

@@ -26,7 +26,7 @@ def model_card():
     sha = hashlib.sha256(f.read_bytes()).hexdigest()
     hb = (Path(A.ev)/'heartbeat.jsonl').read_text()
     assert sha in hb, 'adapter sha not found in heartbeat.jsonl'
-    mc = {'tag': cfg['tag'], 'base_model': cfg['base_model'], 'method': cfg['method'], 'train_seconds': cfg['elapsed_seconds'], 'best_epoch': float(min(csv.DictReader((R/'train/val-log.csv').open()), key=lambda r: float(r['val_loss']))['epoch']), 'selected_checkpoint': cfg['selected_checkpoint'],
+    mc = {'tag': cfg['tag'], 'base_model': cfg['base_model'], 'method': cfg['method'].lower(), 'train_seconds': cfg['elapsed_seconds'], 'best_epoch': float(min(csv.DictReader((R/'train/val-log.csv').open()), key=lambda r: float(r['val_loss']))['epoch']), 'selected_checkpoint': f"adapter at final step {cfg['max_steps']} (no best-checkpoint selection)",
           'files': [{'name': 'weights/adapter.tar.gz', 'sha256': sha, 'bytes': f.stat().st_size}]}
     (R/'train/model-card.json').write_text(json.dumps(mc, indent=2) + '\n')
     return mc

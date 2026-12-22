@@ -88,11 +88,6 @@ def track_b():
     b.plot([int(r['step']) for r in vl], [float(r['val_metric']) for r in vl], 'o-', color='tab:green')
     b.set_xlabel('step'); b.set_ylabel('val_metric (macro F1, <= 40 rows)'); b.set_ylim(0, 1.05)
     fig.tight_layout(); fig.savefig(T/'curves.png', dpi=90); plt.close(fig)
-    oc = T/'train-config-original.json'
-    if not oc.exists(): shutil.copyfile(T/'train-config.json', oc)
-    cfg = json.loads(oc.read_text()); cfg['method'] = cfg['method'].lower(); cfg['gpus'] = 1  # เทรนด้วย CUDA_VISIBLE_DEVICES=0
-    cfg['selected_checkpoint'] = f"adapter at final step {cfg['max_steps']} (no best-checkpoint selection)"
-    (T/'train-config.json').write_text(json.dumps(cfg, indent=2)+'\n')
     orig = T/'DATA-CARD-original.md'
     if not orig.exists(): shutil.copyfile(T/'DATA-CARD.md', orig)
     cat = {int(r['id']): r['category'] for r in csv.DictReader((T/'training.csv').open(encoding='utf-8'))}

@@ -1,7 +1,7 @@
 {
   "tag": "hw-76b-g4jy8g",
   "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-  "method": "lora",
+  "method": "LoRA",
   "lora_rank": 16,
   "epochs": 1.2,
   "batch_size": 8,
@@ -22,7 +22,5 @@
     "down_proj"
   ],
   "prompt": "prompt.md",
-  "elapsed_seconds": 2315.66,
-  "gpus": 1,
-  "selected_checkpoint": "adapter at final step 1200 (no best-checkpoint selection)"
+  "elapsed_seconds": 2315.66
 }
